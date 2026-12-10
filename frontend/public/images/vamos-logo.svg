@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" fill="none">
+  <defs>
+    <linearGradient id="lotusMain" x1="260" y1="12" x2="260" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D90368"/>
+      <stop offset="55%" stop-color="#F72585"/>
+      <stop offset="100%" stop-color="#9E0B4F"/>
+    </linearGradient>
+    <linearGradient id="lotusInner" x1="260" y1="44" x2="260" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF85C0"/>
+      <stop offset="100%" stop-color="#E60073"/>
+    </linearGradient>
+    <linearGradient id="wingGradL" x1="40" y1="108" x2="220" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C0A2E"/>
+      <stop offset="60%" stop-color="#D90368"/>
+      <stop offset="100%" stop-color="#A1006B"/>
+    </linearGradient>
+    <linearGradient id="wingGradR" x1="480" y1="108" x2="300" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C0A2E"/>
+      <stop offset="60%" stop-color="#D90368"/>
+      <stop offset="100%" stop-color="#A1006B"/>
+    </linearGradient>
+    <linearGradient id="swooshRed" x1="130" y1="196" x2="380" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="70%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </linearGradient>
+    <linearGradient id="swooshGreen" x1="170" y1="204" x2="385" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="75%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#052E16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer side petals -->
+  <path d="M260 120 C215 112 172 86 158 46 C188 52 222 76 246 112 Z" fill="url(#lotusMain)" stroke="#8A063E" stroke-width="1.5"/>
+  <path d="M260 120 C305 112 348 86 362 46 C332 52 298 76 274 112 Z" fill="url(#lotusMain)" stroke="#8A063E" stroke-width="1.5"/>
+
+  <!-- Mid-outer petals -->
+  <path d="M260 120 C222 106 196 72 192 28 C218 42 242 74 254 114 Z" fill="url(#lotusMain)" stroke="#8A063E" stroke-width="1.5"/>
+  <path d="M260 120 C298 106 324 72 328 28 C302 42 278 74 266 114 Z" fill="url(#lotusMain)" stroke="#8A063E" stroke-width="1.5"/>
+
+  <!-- Mid-inner petals -->
+  <path d="M260 120 C236 96 226 56 232 22 C248 44 256 76 260 116 Z" fill="url(#lotusMain)" stroke="#8A063E" stroke-width="1.5"/>
+  <path d="M260 120 C284 96 294 56 288 22 C272 44 264 76 260 116 Z" fill="url(#lotusMain)" stroke="#8A063E" stroke-width="1.5"/>
+
+  <!-- Center main petal -->
+  <path d="M260 10 C286 48 288 92 260 122 C232 92 234 48 260 10 Z" fill="url(#lotusMain)" stroke="#8A063E" stroke-width="1.8"/>
+  <!-- Inner bright bud -->
+  <path d="M260 44 C276 68 276 98 260 118 C244 98 244 68 260 44 Z" fill="url(#lotusInner)" stroke="#FFD1E8" stroke-width="1.2"/>
+  <path d="M260 58 C269 74 269 96 260 112 C251 96 251 74 260 58 Z" fill="#FF9ED2" opacity="0.75"/>
+
+  <!-- Lower base petals & ornamental wings -->
+  <path d="M254 118 C220 116 175 102 146 76 C164 102 198 118 246 122 Z" fill="url(#wingGradL)"/>
+  <path d="M266 118 C300 116 345 102 374 76 C356 102 322 118 274 122 Z" fill="url(#wingGradR)"/>
+
+  <path d="M242 120 C175 122 108 102 48 112 C104 92 172 108 238 116 Z" fill="url(#wingGradL)"/>
+  <path d="M278 120 C345 122 412 102 472 112 C416 92 348 108 282 116 Z" fill="url(#wingGradR)"/>
+
+  <!-- Ornamental swirls & paisleys -->
+  <path d="M180 118 C162 130 144 124 148 112 C152 104 164 106 162 114" stroke="#9D174D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M340 118 C358 130 376 124 372 112 C368 104 356 106 358 114" stroke="#9D174D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M220 124 C205 138 188 136 190 126" stroke="#A21CAF" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M300 124 C315 138 332 136 330 126" stroke="#A21CAF" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="260" cy="130" r="3" fill="#D90368"/>
+  <circle cx="242" cy="128" r="2" fill="#A21CAF"/>
+  <circle cx="278" cy="128" r="2" fill="#A21CAF"/>
+
+  <!-- Wordmark -->
+  <text
+    x="260"
+    y="174"
+    text-anchor="middle"
+    font-family="Georgia, 'Playfair Display', serif"
+    font-size="46"
+    font-weight="500"
+    letter-spacing="0.5"
+    fill="#18181B"
+  >vamos a la india</text>
+
+  <!-- Red & Green Sweeping Swooshes -->
+  <path d="M134 204 C205 178 308 178 380 198 C306 186 212 186 134 204 Z" fill="url(#swooshRed)"/>
+  <path d="M168 212 C232 188 320 188 386 204 C318 194 236 196 168 212 Z" fill="url(#swooshGreen)"/>
+</svg>

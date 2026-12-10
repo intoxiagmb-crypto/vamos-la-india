@@ -1,0 +1,491 @@
+SERVICES = [
+    {
+        "code": "airport_meet_briefing",
+        "default_type": "included",
+        "es": "Recibimiento en el aeropuerto y reunión informativa.",
+        "hi": "हवाई अड्डे पर स्वागत और यात्रा जानकारी बैठक।",
+    },
+    {
+        "code": "airport_transfers",
+        "default_type": "included",
+        "es": "Recibimiento en el aeropuerto y traslado al aeropuerto internacional para tomar su vuelo de salida.",
+        "hi": "आगमन और प्रस्थान के लिए अंतरराष्ट्रीय हवाई अड्डे पर स्थानांतरण।",
+    },
+    {
+        "code": "private_car",
+        "default_type": "included",
+        "es": "Coche privado en todos los destinos.",
+        "hi": "सभी गंतव्यों में निजी कार सेवा।",
+    },
+    {
+        "code": "toyota_etios_ac",
+        "default_type": "included",
+        "es": "Todos los traslados en coche con aire acondicionado marca Toyota Etios o similar.",
+        "hi": "वातानुकूलित टोयोटा इटियोस या समकक्ष कार में सभी स्थानांतरण।",
+    },
+    {
+        "code": "rep_taxes",
+        "default_type": "included",
+        "es": "Todos los impuestos y recibimiento en el aeropuerto por nuestro representante.",
+        "hi": "सभी कर और हमारे प्रतिनिधि द्वारा हवाई अड्डे पर स्वागत।",
+    },
+    {
+        "code": "hotel_accommodation",
+        "default_type": "included",
+        "es": "Alojamiento en los hoteles mencionados o similares.",
+        "hi": "निर्दिष्ट या समकक्ष होटलों में आवास।",
+    },
+    {
+        "code": "daily_breakfast",
+        "default_type": "included",
+        "es": "Desayuno diario en el hotel.",
+        "hi": "होटल में दैनिक नाश्ता।",
+    },
+    {
+        "code": "spanish_guide",
+        "default_type": "included",
+        "es": "Guía de habla española en todos los destinos asignados.",
+        "hi": "सभी निर्धारित गंतव्यों में स्पेनिश भाषी गाइड।",
+    },
+    {
+        "code": "amber_elephant_ride",
+        "default_type": "included",
+        "es": "Subida en elefante al Fuerte Amber en Jaipur.",
+        "hi": "जयपुर के आमेर किले में हाथी की सवारी।",
+    },
+    {
+        "code": "chandni_chowk_rickshaw",
+        "default_type": "included",
+        "es": "Paseo en rickshaw (tricicleta) en Delhi Antigua para conocer las calles de Chandni Chowk.",
+        "hi": "पुरानी दिल्ली की चांदनी चौक की गलियों में रिक्शा की सवारी।",
+    },
+    {
+        "code": "ganges_boat_ride",
+        "default_type": "included",
+        "es": "Paseo en barco por el río Ganges en Varanasi.",
+        "hi": "वाराणसी में गंगा नदी में नौका विहार।",
+    },
+    {
+        "code": "ganges_aarti",
+        "default_type": "included",
+        "es": "Ceremonia nocturna (Aarti) dedicada al río Ganges en Varanasi.",
+        "hi": "वाराणसी में गंगा नदी की संध्या आरती।",
+    },
+    {
+        "code": "bagore_ki_haveli_dance",
+        "default_type": "included",
+        "es": "Espectáculo de danza tradicional en Bagore ki Haveli (Udaipur).",
+        "hi": "उदयपुर में बागोर की हवेली में पारंपरिक नृत्य कार्यक्रम।",
+    },
+    {
+        "code": "thar_camel_safari",
+        "default_type": "included",
+        "es": "Safari de camello en el Desierto de Thar en Jaisalmer.",
+        "hi": "जैसलमेर में थार मरुस्थल में ऊँट सफारी।",
+    },
+    {
+        "code": "pichola_boat_ride",
+        "default_type": "included",
+        "es": "Paseo en barco por el Lago Pichola en Udaipur.",
+        "hi": "उदयपुर में पिछोला झील में नौका विहार।",
+    },
+    {
+        "code": "flights_del_vns_del",
+        "default_type": "included",
+        "es": "Tarifa de los vuelos internos (Delhi – Varanasi – Delhi).",
+        "hi": "आंतरिक उड़ानें (दिल्ली – वाराणसी – दिल्ली)।",
+    },
+    {
+        "code": "flights_hjr_vns_del",
+        "default_type": "included",
+        "es": "Tarifa de los vuelos internos (Khajuraho – Varanasi) y (Varanasi – Delhi).",
+        "hi": "आंतरिक उड़ानें (खजुराहो – वाराणसी) और (वाराणसी – दिल्ली)।",
+    },
+    {
+        "code": "flights_del_ktm_del",
+        "default_type": "included",
+        "es": "Tarifa de los vuelos internos/regionales (Delhi – Katmandú – Delhi).",
+        "hi": "क्षेत्रीय उड़ानें (दिल्ली – काठमांडू – दिल्ली)।",
+    },
+    {
+        "code": "flights_del_atq_del",
+        "default_type": "included",
+        "es": "Tarifa de los vuelos domésticos (Delhi – Amritsar – Delhi).",
+        "hi": "घरेलू उड़ानें (दिल्ली – अमृतसर – दिल्ली)।",
+    },
+    {
+        "code": "flights_bom_ixu_del",
+        "default_type": "included",
+        "es": "Tarifa de los vuelos domésticos (Mumbai – Aurangabad y Aurangabad – Delhi).",
+        "hi": "घरेलू उड़ानें (मुंबई – औरंगाबाद और औरंगाबाद – दिल्ली)।",
+    },
+    {
+        "code": "rishikesh_aarti",
+        "default_type": "included",
+        "es": "Ceremonia nocturna dedicada al río Ganges en Rishikesh.",
+        "hi": "ऋषिकेश में गंगा नदी की संध्या आरती।",
+    },
+    {
+        "code": "rishikesh_yoga_meditation",
+        "default_type": "included",
+        "es": "Clases de Yoga y Meditación en Rishikesh.",
+        "hi": "ऋषिकेश में योग और ध्यान कक्षाएँ।",
+    },
+    {
+        "code": "flights_udr_del",
+        "default_type": "included",
+        "es": "Tarifa del vuelo interno (Udaipur – Delhi).",
+        "hi": "आंतरिक उड़ान (उदयपुर – दिल्ली)।",
+    },
+    {
+        "code": "flights_bom_maa_cok_bom",
+        "default_type": "included",
+        "es": "Tarifa de los vuelos domésticos incluidos en el itinerario (Mumbai – Chennai y Cochin – Mumbai).",
+        "hi": "घरेलू उड़ानें (मुंबई – चेन्नई और कोचीन – मुंबई)।",
+    },
+    {
+        "code": "hotel_with_houseboat",
+        "default_type": "included",
+        "es": "Alojamiento en los hoteles mencionados o similares (incluye 1 noche en casa flotante en Alleppey).",
+        "hi": "निर्दिष्ट या समकक्ष होटलों में आवास (अलेप्पी में 1 रात हाउसबोट सहित)।",
+    },
+    {
+        "code": "fuel_tolls_driver",
+        "default_type": "included",
+        "es": "Combustible, impuestos de circulación, aparcamiento, peajes y gastos del conductor.",
+        "hi": "ईंधन, रोड टैक्स, पार्किंग, टोल और ड्राइवर का खर्च।",
+    },
+    {
+        "code": "govt_taxes",
+        "default_type": "included",
+        "es": "Impuestos gubernamentales aplicables.",
+        "hi": "लागू सरकारी कर।",
+    },
+    # Excluded services
+    {
+        "code": "intl_airfare_visa",
+        "default_type": "excluded",
+        "es": "Tarifa aérea internacional, tasas de aeropuerto y tasas de visado.",
+        "hi": "अंतरराष्ट्रीय हवाई किराया, हवाई अड्डा शुल्क और वीज़ा शुल्क।",
+    },
+    {
+        "code": "intl_airfare_visa_india_nepal",
+        "default_type": "excluded",
+        "es": "Tarifa aérea internacional, tasas de aeropuerto y tasas de visado (India y Nepal).",
+        "hi": "अंतरराष्ट्रीय हवाई किराया, हवाई अड्डा शुल्क और वीज़ा शुल्क (भारत और नेपाल)।",
+    },
+    {
+        "code": "monument_tickets",
+        "default_type": "excluded",
+        "es": "Entradas a los monumentos y sitios turísticos.",
+        "hi": "स्मारकों और पर्यटन स्थलों के प्रवेश टिकट।",
+    },
+    {
+        "code": "monument_and_safari_tickets",
+        "default_type": "excluded",
+        "es": "Entradas a los monumentos y safaris (si no se especifica lo contrario).",
+        "hi": "स्मारकों और सफारी के प्रवेश टिकट (यदि अन्यथा निर्दिष्ट न हो)।",
+    },
+    {
+        "code": "monument_and_park_tickets",
+        "default_type": "excluded",
+        "es": "Entradas a los monumentos y parques nacionales.",
+        "hi": "स्मारकों और राष्ट्रीय उद्यानों के प्रवेश टिकट।",
+    },
+    {
+        "code": "tips_personal",
+        "default_type": "excluded",
+        "es": "Propinas y gastos personales.",
+        "hi": "टिप और व्यक्तिगत खर्च।",
+    },
+    {
+        "code": "medical_travel_insurance",
+        "default_type": "excluded",
+        "es": "Seguro médico y de viaje.",
+        "hi": "चिकित्सा और यात्रा बीमा।",
+    },
+    {
+        "code": "other_unmentioned",
+        "default_type": "excluded",
+        "es": "Cualquier otro servicio no mencionado expresamente en las inclusiones.",
+        "hi": "कोई भी अन्य सेवा जो समावेशन में उल्लिखित नहीं है।",
+    },
+]
+
+ADDONS = [
+    {
+        "code": "chokhi_dhani_dinner",
+        "category": "cultural",
+        "pricing_type": "per_person",
+        "duration": "3-4 horas",
+        "related_service_code": None,
+        "image_url": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+        "es": {
+            "name": "Cena y Experiencia Cultural en Chokhi Dhani (Jaipur)",
+            "description": "Visita opcional mencionada en el itinerario de Jaipur para disfrutar de la gastronomía tradicional rajastaní y ambiente folclórico.",
+        },
+        "hi": {
+            "name": "चोखी ढाणी रात्रिभोज और सांस्कृतिक अनुभव (जयपुर)",
+            "description": "जयपुर यात्रा कार्यक्रम में उल्लिखित वैकल्पिक अनुभव, जहाँ पारंपरिक राजस्थानी भोजन और लोक संस्कृति का आनंद लिया जा सकता है।",
+        },
+    },
+    {
+        "code": "himalaya_scenic_flight",
+        "category": "sightseeing",
+        "pricing_type": "per_person",
+        "duration": "1 hora aprox.",
+        "related_service_code": None,
+        "image_url": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80",
+        "es": {
+            "name": "Vuelo Panorámico sobre el Himalaya (Katmandú)",
+            "description": "Experiencia opcional desde Katmandú para admirar desde el aire la grandeza de las cumbres del Himalaya.",
+        },
+        "hi": {
+            "name": "हिमालय के ऊपर दर्शनीय उड़ान (काठमांडू)",
+            "description": "काठमांडू से हिमालय की भव्य चोटियों को आकाश से निहारने का वैकल्पिक अनुभव।",
+        },
+    },
+    {
+        "code": "monument_entry_package",
+        "category": "sightseeing",
+        "pricing_type": "per_person",
+        "duration": "Todo el circuito",
+        "related_service_code": None,
+        "image_url": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80",
+        "es": {
+            "name": "Gestión de Entradas a Monumentos",
+            "description": "Las entradas a los monumentos no están incluidas en el precio base; solicita añadirlas a tu presupuesto personalizado.",
+        },
+        "hi": {
+            "name": "स्मारक प्रवेश टिकट प्रबंधन",
+            "description": "स्मारकों के प्रवेश टिकट मूल पैकेज में शामिल नहीं हैं; आप इन्हें अपने कस्टम कोटेशन में शामिल करने का अनुरोध कर सकते हैं।",
+        },
+    },
+    {
+        "code": "hotel_category_upgrade",
+        "category": "hotel_upgrade",
+        "pricing_type": "per_night",
+        "duration": "Todas las noches",
+        "related_service_code": None,
+        "image_url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+        "es": {
+            "name": "Mejora de Categoría de Hotel / Heritage Palace",
+            "description": "Solicita opciones de alojamiento en hoteles boutique o palacios históricos según disponibilidad en cada destino.",
+        },
+        "hi": {
+            "name": "होटल श्रेणी उन्नयन / हेरिटेज पैलेस",
+            "description": "उपलब्धता के अनुसार प्रत्येक गंतव्य में बुटीक होटल या ऐतिहासिक महल होटल का विकल्प चुनें।",
+        },
+    },
+    {
+        "code": "indian_cooking_experience",
+        "category": "cooking",
+        "pricing_type": "per_person",
+        "duration": "2-3 horas",
+        "related_service_code": None,
+        "image_url": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=900&q=80",
+        "es": {
+            "name": "Experiencia de Cocina Tradicional India",
+            "description": "Descubre los secretos de las especias y recetas locales junto a anfitriones en Delhi o Jaipur.",
+        },
+        "hi": {
+            "name": "पारंपरिक भारतीय पाक कला अनुभव",
+            "description": "दिल्ली या जयपुर में स्थानीय मेजबानों के साथ भारतीय मसालों और पारंपरिक व्यंजनों को बनाने का अनुभव।",
+        },
+    },
+    {
+        "code": "photography_session",
+        "category": "photography",
+        "pricing_type": "per_booking",
+        "duration": "2 horas",
+        "related_service_code": None,
+        "image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80",
+        "es": {
+            "name": "Sesión Fotográfica Profesional",
+            "description": "Fotógrafo local para capturar tus mejores recuerdos en Jaipur, Agra o Udaipur.",
+        },
+        "hi": {
+            "name": "पेशेवर फोटोग्राफी सत्र",
+            "description": "जयपुर, आगरा या उदयपुर में आपकी यात्रा की यादगार तस्वीरें कैद करने के लिए स्थानीय फोटोग्राफर।",
+        },
+    },
+    {
+        "code": "ranthambore_safari_tickets",
+        "category": "sightseeing",
+        "pricing_type": "per_person",
+        "duration": "Por safari (Canter / Jeep)",
+        "related_service_code": None,
+        "image_url": "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=80",
+        "es": {
+            "name": "Permisos de Canter Safari o Jeep Safari en Ranthambore",
+            "description": "Las entradas de safari no están incluidas en el precio base; solicita añadirlas a tu presupuesto personalizado.",
+        },
+        "hi": {
+            "name": "रणथंभौर कैंटर या जीप सफारी परमिट",
+            "description": "सफारी प्रवेश टिकट मूल पैकेज में शामिल नहीं हैं; इन्हें अपने कस्टम कोटेशन में जोड़ने का अनुरोध करें।",
+        },
+    },
+]
+
+FAQS = [
+    {
+        "order": 1,
+        "es": {
+            "question": "¿Qué incluye el precio base de los circuitos?",
+            "answer": "Todos nuestros circuitos incluyen recibimiento en el aeropuerto, traslados en vehículo privado con aire acondicionado, alojamiento con desayuno diario, guía de habla española en todos los destinos asignados, combustible, peajes e impuestos gubernamentales, además de las experiencias especificadas en cada itinerario (como el paseo en rickshaw en Chandni Chowk o la subida en elefante al Fuerte Amber).",
+        },
+        "hi": {
+            "question": "पैकेज की मूल कीमत में क्या-क्या शामिल है?",
+            "answer": "हमारे सभी पैकेजों में हवाई अड्डे पर स्वागत, वातानुकूलित निजी वाहन, दैनिक नाश्ते के साथ होटल आवास, सभी निर्धारित गंतव्यों में स्पेनिश भाषी गाइड, ईंधन, टोल, सरकारी कर और प्रत्येक यात्रा कार्यक्रम में उल्लिखित अनुभव (जैसे चांदनी चौक में रिक्शा सवारी और आमेर किले में हाथी की सवारी) शामिल हैं।",
+        },
+    },
+    {
+        "order": 2,
+        "es": {
+            "question": "¿Las entradas a los monumentos están incluidas?",
+            "answer": "No. En todos los paquetes publicados, las entradas a los monumentos y sitios turísticos figuran en el apartado 'Precio No Incluye'. Puedes solicitar incluirlas en tu presupuesto personalizado al escribirnos por WhatsApp.",
+        },
+        "hi": {
+            "question": "क्या स्मारकों के प्रवेश टिकट शामिल हैं?",
+            "answer": "नहीं। सभी पैकेजों में स्मारकों और पर्यटन स्थलों के प्रवेश टिकट 'कीमत में शामिल नहीं' अनुभाग में सूचीबद्ध हैं। आप व्हाट्सएप पर संपर्क करके इन्हें अपने कस्टम कोटेशन में जोड़ने का अनुरोध कर सकते हैं।",
+        },
+    },
+    {
+        "order": 3,
+        "es": {
+            "question": "¿Puedo personalizar mi viaje o añadir días extra?",
+            "answer": "Sí. Nuestros itinerarios pueden adaptarse a tus fechas, número de viajeros e intereses. Haz clic en cualquier botón de WhatsApp para planificar tu viaje a medida.",
+        },
+        "hi": {
+            "question": "क्या मैं अपनी यात्रा को कस्टमाइज़ कर सकता हूँ या अतिरिक्त दिन जोड़ सकता हूँ?",
+            "answer": "हाँ। हमारे यात्रा कार्यक्रम आपकी तिथियों, यात्रियों की संख्या और रुचियों के अनुसार कस्टमाइज़ किए जा सकते हैं। अपनी पसंद की यात्रा की योजना बनाने के लिए किसी भी व्हाट्सएप बटन पर क्लिक करें।",
+        },
+    },
+    {
+        "order": 4,
+        "es": {
+            "question": "¿Cuentan con guías de habla española?",
+            "answer": "Sí, todos nuestros circuitos incluyen guía de habla española en todos los destinos asignados.",
+        },
+        "hi": {
+            "question": "क्या स्पेनिश भाषी गाइड उपलब्ध हैं?",
+            "answer": "हाँ, हमारे सभी पैकेजों में सभी निर्धारित गंतव्यों पर स्पेनिश भाषी गाइड शामिल हैं।",
+        },
+    },
+    {
+        "order": 5,
+        "es": {
+            "question": "¿Cómo solicito una cotización personalizada?",
+            "answer": "Selecciona el circuito y las experiencias opcionales que te interesen y pulsa 'Consultar por WhatsApp'. Se abrirá WhatsApp con tu mensaje listo para que lo envíes directamente a nuestro equipo en Delhi.",
+        },
+        "hi": {
+            "question": "मैं कस्टम कोटेशन कैसे प्राप्त कर सकता हूँ?",
+            "answer": "अपना पसंदीदा पैकेज और अतिरिक्त अनुभव चुनें और 'व्हाट्सएप पर पूछताछ करें' पर क्लिक करें। आपका संदेश पहले से तैयार होकर व्हाट्सएप में खुल जाएगा, जिसे आप हमारी दिल्ली टीम को भेज सकते हैं।",
+        },
+    },
+    {
+        "order": 6,
+        "es": {
+            "question": "¿Qué tipo de transporte se proporciona?",
+            "answer": "Proporcionamos coche privado con aire acondicionado (Toyota Etios o similar según el programa), con combustible, peajes, aparcamiento y gastos del conductor incluidos.",
+        },
+        "hi": {
+            "question": "यात्रा के दौरान किस प्रकार का परिवहन प्रदान किया जाता है?",
+            "answer": "हम ईंधन, टोल, पार्किंग और ड्राइवर के खर्च सहित वातानुकूलित निजी कार (टोयोटा इटियोस या समकक्ष) प्रदान करते हैं।",
+        },
+    },
+    {
+        "order": 7,
+        "es": {
+            "question": "¿Los vuelos internacionales y visados están incluidos?",
+            "answer": "No. La tarifa aérea internacional, tasas de aeropuerto, visados (India y Nepal) y seguro médico/de viaje no están incluidos en el precio.",
+        },
+        "hi": {
+            "question": "क्या अंतरराष्ट्रीय उड़ानें और वीज़ा शामिल हैं?",
+            "answer": "नहीं। अंतरराष्ट्रीय हवाई किराया, हवाई अड्डा कर, वीज़ा शुल्क (भारत और नेपाल) तथा चिकित्सा/यात्रा बीमा पैकेज में शामिल नहीं हैं।",
+        },
+    },
+]
+
+GALLERY_IMAGES = [
+    {
+        "category": "agra",
+        "image_url": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
+        "alt_es": "Taj Mahal al amanecer en Agra",
+        "alt_hi": "आगरा में सूर्योदय के समय ताजमहल",
+        "caption_es": "Taj Mahal — Agra",
+        "caption_hi": "ताजमहल — आगरा",
+        "tour_slug": "triangulo-de-oro",
+        "destination_slug": "agra",
+    },
+    {
+        "category": "jaipur",
+        "image_url": "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
+        "alt_es": "Palacio de los Vientos en Jaipur, la Ciudad Rosada",
+        "alt_hi": "गुलाबी शहर जयपुर में हवा महल",
+        "caption_es": "La Ciudad Rosada — Jaipur",
+        "caption_hi": "गुलाबी शहर — जयपुर",
+        "tour_slug": "triangulo-de-oro",
+        "destination_slug": "jaipur",
+    },
+    {
+        "category": "delhi",
+        "image_url": "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80",
+        "alt_es": "Puerta de la India en Nueva Delhi",
+        "alt_hi": "नई दिल्ली में इंडिया गेट",
+        "caption_es": "Nueva Delhi — Puerta de la India",
+        "caption_hi": "नई दिल्ली — इंडिया गेट",
+        "tour_slug": "triangulo-de-oro",
+        "destination_slug": "delhi",
+    },
+    {
+        "category": "varanasi",
+        "image_url": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=80",
+        "alt_es": "Ghats sagrados del río Ganges en Varanasi",
+        "alt_hi": "वाराणसी में गंगा नदी के पावन घाट",
+        "caption_es": "Ghats de Varanasi — Río Ganges",
+        "caption_hi": "वाराणसी के घाट — गंगा नदी",
+        "tour_slug": "triangulo-de-oro-varanasi",
+        "destination_slug": "varanasi",
+    },
+    {
+        "category": "rajasthan",
+        "image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
+        "alt_es": "Arquitectura dorada en Rajastán",
+        "alt_hi": "राजस्थान की स्वर्ण वास्तुकला",
+        "caption_es": "Desierto de Thar y Ciudades Reales — Rajastán",
+        "caption_hi": "थार मरुस्थल और शाही शहर — राजस्थान",
+        "tour_slug": "majestuoso-rajasthan",
+        "destination_slug": "jaisalmer",
+    },
+    {
+        "category": "rajasthan",
+        "image_url": "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1200&q=80",
+        "alt_es": "Lago Pichola en Udaipur",
+        "alt_hi": "उदयपुर में पिछोला झील",
+        "caption_es": "Lago Pichola — Udaipur",
+        "caption_hi": "पिछोला झील — उदयपुर",
+        "tour_slug": "majestuoso-rajasthan",
+        "destination_slug": "udaipur",
+    },
+    {
+        "category": "nepal",
+        "image_url": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+        "alt_es": "Estupa y espiritualidad en el valle de Katmandú, Nepal",
+        "alt_hi": "काठमांडू घाटी, नेपाल में बौद्ध स्तूप",
+        "caption_es": "Valle de Katmandú — Nepal",
+        "caption_hi": "काठमांडू घाटी — नेपाल",
+        "tour_slug": "triangulo-de-oro-nepal",
+        "destination_slug": "kathmandu",
+    },
+    {
+        "category": "rajasthan",
+        "image_url": "https://images.unsplash.com/photo-1575994532957-773da2f83eb1?auto=format&fit=crop&w=1200&q=80",
+        "alt_es": "Vista de la Ciudad Azul de Jodhpur",
+        "alt_hi": "नीले शहर जोधपुर का दृश्य",
+        "caption_es": "La Ciudad Azul — Jodhpur",
+        "caption_hi": "नीला शहर — जोधपुर",
+        "tour_slug": "majestuoso-rajasthan",
+        "destination_slug": "jodhpur",
+    },
+]
