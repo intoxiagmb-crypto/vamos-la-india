@@ -224,7 +224,7 @@ TOURS_PART1 = [
         "category": "spiritual",
         "is_featured": True,
         "display_order": 2,
-        "hero_image_url": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1600&q=80",
+        "hero_image_url": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1600&q=80",
         "destination_slugs": ["delhi", "agra", "fatehpur-sikri", "jaipur", "varanasi"],
         "included_services": [
             "airport_transfers",

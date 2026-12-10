@@ -9,9 +9,25 @@ import type {
   TourListItem,
   WebsiteSettingsData,
 } from "./types";
+import fallbackJson from "./fallback-data.json";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+
+type FallbackLocaleData = {
+  tours: TourListItem[];
+  tourDetails: Record<string, TourDetailItem>;
+  destinations: DestinationItem[];
+  addons: AddonItem[];
+  faqs: FAQItem[];
+  gallery: GalleryItem[];
+};
+
+const fallbackMap = fallbackJson as unknown as Record<Locale, FallbackLocaleData>;
+
+function getFallback(locale: Locale): FallbackLocaleData {
+  return fallbackMap[locale] || fallbackMap.es;
+}
 
 async function fetchJson<T>(path: string, fallback: T): Promise<T> {
   try {
@@ -30,43 +46,64 @@ export async function getTours(
   params?: Record<string, string>
 ): Promise<TourListItem[]> {
   const qs = new URLSearchParams({ language: locale, ...(params || {}) });
-  return fetchJson<TourListItem[]>(`/tours/?${qs.toString()}`, []);
+  let fb = getFallback(locale).tours;
+  if (params?.destination) {
+    fb = fb.filter((t) =>
+      t.destinations.some((d) => d.slug === params.destination)
+    );
+  }
+  return fetchJson<TourListItem[]>(`/tours/?${qs.toString()}`, fb);
 }
 
 export async function getTourDetail(
   slug: string,
   locale: Locale
 ): Promise<TourDetailItem | null> {
+  const fb = getFallback(locale).tourDetails[slug] || null;
   return fetchJson<TourDetailItem | null>(
     `/tours/${encodeURIComponent(slug)}/?language=${locale}`,
-    null
+    fb
   );
 }
 
 export async function getDestinations(locale: Locale): Promise<DestinationItem[]> {
-  return fetchJson<DestinationItem[]>(`/destinations/?language=${locale}`, []);
+  return fetchJson<DestinationItem[]>(
+    `/destinations/?language=${locale}`,
+    getFallback(locale).destinations
+  );
 }
 
 export async function getDestinationDetail(
   slug: string,
   locale: Locale
 ): Promise<DestinationItem | null> {
+  const fb =
+    getFallback(locale).destinations.find((d) => d.slug === slug) || null;
   return fetchJson<DestinationItem | null>(
     `/destinations/${encodeURIComponent(slug)}/?language=${locale}`,
-    null
+    fb
   );
 }
 
 export async function getAddons(locale: Locale): Promise<AddonItem[]> {
-  return fetchJson<AddonItem[]>(`/addons/?language=${locale}`, []);
+  return fetchJson<AddonItem[]>(
+    `/addons/?language=${locale}`,
+    getFallback(locale).addons
+  );
 }
 
 export async function getFaqs(locale: Locale): Promise<FAQItem[]> {
-  return fetchJson<FAQItem[]>(`/faqs/?language=${locale}`, []);
+  return fetchJson<FAQItem[]>(
+    `/faqs/?language=${locale}`,
+    getFallback(locale).faqs
+  );
 }
 
 export async function getGallery(locale: Locale): Promise<GalleryItem[]> {
-  return fetchJson<GalleryItem[]>(`/gallery/?language=${locale}`, []);
+  return fetchJson<GalleryItem[]>(
+    `/gallery/?language=${locale}`,
+    getFallback(locale).gallery
+  );
 }
 
 export async function getTestimonials(): Promise<TestimonialItem[]> {

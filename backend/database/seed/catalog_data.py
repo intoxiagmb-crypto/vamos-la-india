@@ -440,7 +440,7 @@ GALLERY_IMAGES = [
     },
     {
         "category": "varanasi",
-        "image_url": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=80",
+        "image_url": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=80",
         "alt_es": "Ghats sagrados del río Ganges en Varanasi",
         "alt_hi": "वाराणसी में गंगा नदी के पावन घाट",
         "caption_es": "Ghats de Varanasi — Río Ganges",

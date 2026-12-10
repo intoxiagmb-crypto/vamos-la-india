@@ -137,7 +137,7 @@ const SLIDES: BannerSlide[] = [
   {
     id: "varanasi-ganges",
     image:
-      "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1800&q=85",
     hrefSlug: "triangulo-de-oro-varanasi",
     stampValue: "04",
     es: {

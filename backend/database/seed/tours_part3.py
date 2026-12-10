@@ -221,7 +221,7 @@ TOURS_PART3 = [
         "category": "spiritual",
         "is_featured": True,
         "display_order": 7,
-        "hero_image_url": "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=1600&q=80",
+        "hero_image_url": "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1600&q=80",
         "destination_slugs": ["delhi", "jaipur", "fatehpur-sikri", "agra", "haridwar", "rishikesh"],
         "included_services": [
             "airport_meet_briefing",

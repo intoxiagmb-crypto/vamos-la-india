@@ -70,7 +70,7 @@ DESTINATIONS = [
         "country": "India",
         "is_featured": False,
         "display_order": 4,
-        "hero_image_url": "https://images.unsplash.com/photo-1624461036169-27a66a951a89?auto=format&fit=crop&w=1400&q=80",
+        "hero_image_url": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1400&q=80",
         "map_url": "https://maps.google.com/?q=Fatehpur+Sikri,India",
         "es": {
             "name": "Fatehpur Sikri",
@@ -92,7 +92,7 @@ DESTINATIONS = [
         "country": "India",
         "is_featured": True,
         "display_order": 5,
-        "hero_image_url": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1400&q=80",
+        "hero_image_url": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1400&q=80",
         "map_url": "https://maps.google.com/?q=Varanasi,India",
         "es": {
             "name": "Varanasi",
@@ -356,7 +356,7 @@ DESTINATIONS = [
         "country": "India",
         "is_featured": True,
         "display_order": 17,
-        "hero_image_url": "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=1400&q=80",
+        "hero_image_url": "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1400&q=80",
         "map_url": "https://maps.google.com/?q=Rishikesh,India",
         "es": {
             "name": "Rishikesh",
