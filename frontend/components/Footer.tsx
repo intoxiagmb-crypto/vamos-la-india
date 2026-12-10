@@ -19,11 +19,45 @@ export function Footer({ locale, settings, tours, destinations }: FooterProps) {
   const contactBase = locale === "es" ? `${base}/contacto` : `${base}/contact`;
   const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }));
 
+  const fallbackTours = [
+    { slug: "triangulo-de-oro", title: locale === "hi" ? "स्वर्ण त्रिभुज यात्रा" : locale === "en" ? "Golden Triangle" : "Triángulo de Oro" },
+    { slug: "triangulo-de-oro-varanasi", title: locale === "hi" ? "स्वर्ण त्रिभुज और वाराणसी" : locale === "en" ? "Golden Triangle with Varanasi" : "Triángulo de Oro con Varanasi" },
+    { slug: "viaje-clasico-mistico", title: locale === "hi" ? "क्लासिक और रहस्यमयी भारत" : locale === "en" ? "Classic & Mystical Journey" : "Viaje Clásico y Místico" },
+    { slug: "majestuoso-rajasthan", title: locale === "hi" ? "शाही राजस्थान" : locale === "en" ? "Majestic Rajasthan" : "Majestuoso Rajasthan" },
+    { slug: "triangulo-de-oro-nepal", title: locale === "hi" ? "स्वर्ण त्रिभुज और नेपाल" : locale === "en" ? "Golden Triangle with Nepal" : "Triángulo de Oro con Nepal" },
+  ];
+
+  const fallbackDestinations = [
+    { slug: "delhi", name: locale === "hi" ? "दिल्ली" : "Delhi" },
+    { slug: "agra", name: locale === "hi" ? "आगरा" : "Agra" },
+    { slug: "jaipur", name: locale === "hi" ? "जयपुर" : "Jaipur" },
+    { slug: "varanasi", name: locale === "hi" ? "वाराणसी" : "Varanasi" },
+    { slug: "udaipur", name: locale === "hi" ? "उदयपुर" : "Udaipur" },
+    { slug: "jaisalmer", name: locale === "hi" ? "जैसलमेर" : "Jaisalmer" },
+    { slug: "kathmandu", name: locale === "hi" ? "काठमांडू" : locale === "en" ? "Kathmandu" : "Katmandú" },
+    { slug: "alleppey", name: locale === "hi" ? "अलेप्पी" : "Alleppey" },
+  ];
+
+  const footerTours = tours.length > 0 ? tours.slice(0, 5) : fallbackTours;
+  const footerDestinations = destinations.length > 0 ? destinations.slice(0, 8) : fallbackDestinations;
+
   return (
     <footer className="site-footer">
       <div className="travel-container footer-invitation">
-        <div><p className="eyebrow text-lime">INDIA &amp; NEPAL · VAMOS A LA INDIA</p><h2>{locale === "hi" ? "सफ़र अभी बाकी है।" : "Nos vemos en el camino."}</h2></div>
-        <Link href={contactBase} className="travel-button travel-button-lime shrink-0">{t.nav.contact}<ArrowUpRight size={18} /></Link>
+        <div>
+          <p className="eyebrow text-lime">INDIA &amp; NEPAL · VAMOS A LA INDIA</p>
+          <h2>
+            {locale === "hi"
+              ? "सफ़र अभी बाकी है।"
+              : locale === "en"
+              ? "See you on the road."
+              : "Nos vemos en el camino."}
+          </h2>
+        </div>
+        <Link href={contactBase} className="travel-button travel-button-lime shrink-0">
+          <span>{t.nav.contact}</span>
+          <ArrowUpRight size={18} />
+        </Link>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
@@ -65,23 +99,23 @@ export function Footer({ locale, settings, tours, destinations }: FooterProps) {
             {t.footer.popularTours}
           </h4>
           <ul className="space-y-2.5 text-sm text-muted">
-            {tours.slice(0, 5).map((tour) => (
+            {footerTours.map((tour) => (
               <li key={tour.slug}>
-                <Link href={`${toursBase}/${tour.slug}`} className="hover:text-charcoal transition">
+                <Link href={`${toursBase}/${tour.slug}`} className="hover:text-lime transition">
                   {tour.title}
                 </Link>
               </li>
             ))}
           </ul>
-          <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-charcoal mt-6 mb-3">
+          <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-white mt-6 mb-3">
             {t.footer.destinations}
           </h4>
-          <div className="flex flex-wrap gap-1.5 text-xs text-charcoal/80">
-            {destinations.slice(0, 8).map((d) => (
+          <div className="flex flex-wrap gap-1.5 text-xs">
+            {footerDestinations.map((d) => (
               <Link
                 key={d.slug}
                 href={`${destBase}/${d.slug}`}
-                className="px-2.5 py-1 rounded-full bg-ivory border border-black/5 hover:border-plum hover:text-plum transition"
+                className="px-2.5 py-1 rounded-full bg-white/10 text-white/90 border border-white/15 hover:border-lime hover:text-lime transition"
               >
                 {d.name}
               </Link>
