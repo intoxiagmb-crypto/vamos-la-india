@@ -19,7 +19,7 @@ import { buildWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { TourCard } from "@/components/TourCard";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { ContactInquiryForm } from "@/components/ContactInquiryForm";
+import { ContactSection } from "@/components/ContactSection";
 import { FadeInSection } from "@/components/FadeInSection";
 import { HeroSearchBar } from "@/components/HeroSearchBar";
 import { HeroBannerSlider } from "@/components/HeroBannerSlider";
@@ -71,11 +71,11 @@ export default async function HomePage({
       getTestimonials(),
     ]);
 
-  const toursBase = locale === "hi" ? `/${locale}/tours` : `/${locale}/circuitos`;
-  const destBase = locale === "hi" ? `/${locale}/destinations` : `/${locale}/destinos`;
-  const aboutBase = locale === "hi" ? `/${locale}/about` : `/${locale}/nosotros`;
-  const expBase = locale === "hi" ? `/${locale}/experiences` : `/${locale}/experiencias`;
-  const galleryBase = locale === "hi" ? `/${locale}/gallery` : `/${locale}/galeria`;
+  const toursBase = locale === "es" ? `/${locale}/circuitos` : `/${locale}/tours`;
+  const destBase = locale === "es" ? `/${locale}/destinos` : `/${locale}/destinations`;
+  const aboutBase = locale === "es" ? `/${locale}/nosotros` : `/${locale}/about`;
+  const expBase = locale === "es" ? `/${locale}/experiencias` : `/${locale}/experiences`;
+  const galleryBase = locale === "es" ? `/${locale}/galeria` : `/${locale}/gallery`;
 
   const generalWaUrl = buildWhatsAppUrl(
     settings,
@@ -85,7 +85,17 @@ export default async function HomePage({
   const featuredDestinations = destinations.slice(0, 4);
 
   const includedExperiences =
-    locale === "hi"
+    locale === "en"
+      ? [
+          "Visit the Taj Mahal in Agra",
+          "Take a rickshaw ride through Chandni Chowk in Old Delhi",
+          "Explore Amber Fort in Jaipur",
+          "Enjoy a camel safari in the Thar Desert near Jaisalmer",
+          "Experience Ganga Aarti and a boat ride in Varanasi",
+          "Take a Lake Pichola boat ride and enjoy folk dance at Bagore ki Haveli",
+          "Discover temples and stupas in Nepal’s Kathmandu Valley",
+        ]
+      : locale === "hi"
       ? [
           "ताजमहल का दर्शन (आगरा)",
           "पुरानी दिल्ली के चांदनी चौक में रिक्शा की सवारी",
@@ -123,10 +133,10 @@ export default async function HomePage({
 
       <section className="travel-section">
         <FadeInSection className="travel-container">
-          <SectionHeading eyebrow={t.destinations.eyebrow} title={locale === "hi" ? "आपकी अगली कहानी, यहाँ से।" : "Tu próxima historia empieza aquí."} description={t.destinations.subtitle}>
+          <SectionHeading eyebrow={t.destinations.eyebrow} title={locale === "hi" ? "आपकी अगली कहानी, यहाँ से।" : locale === "en" ? "Your next story starts here." : "Tu próxima historia empieza aquí."} description={t.destinations.subtitle}>
             <Link href={destBase} className="travel-link">{t.nav.destinations}<ArrowUpRight size={17} /></Link>
           </SectionHeading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="home-destinations grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {featuredDestinations.map((dest, index) => (
               <Link key={dest.slug} href={`${destBase}/${dest.slug}`} className="destination-postcard group">
                 <div className="destination-postcard-image">
@@ -144,11 +154,11 @@ export default async function HomePage({
         <FadeInSection className="travel-container journal-banner-inner">
           <div className="journal-photo">
             <Image src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1000&q=85" alt="Taj Mahal, Agra" fill sizes="(max-width: 768px) 90vw, 45vw" className="object-cover" />
-            <TravelStamp value="दिल से" label={locale === "hi" ? "दिल्ली से, आपके लिए" : "DE DELHI, CON AMOR"} tone="petal" className="[&_strong]:!text-2xl" />
+            <TravelStamp value="दिल से" label={locale === "hi" ? "दिल्ली से, आपके लिए" : locale === "en" ? "FROM DELHI, WITH LOVE" : "DE DELHI, CON AMOR"} tone="petal" className="[&_strong]:!text-2xl" />
           </div>
           <div>
             <p className="eyebrow"><span aria-hidden="true">✳</span> {t.intro.eyebrow}</p>
-            <h2 className="display-heading">{locale === "hi" ? "पर्यटक नहीं। कहानी का हिस्सा बनें।" : "No solo visites. Forma parte."}</h2>
+            <h2 className="display-heading">{locale === "hi" ? "पर्यटक नहीं। कहानी का हिस्सा बनें।" : locale === "en" ? "Be part of the story." : "No solo visites. Forma parte."}</h2>
             <p className="text-sm leading-relaxed mt-6 mb-4">{t.intro.p1}</p>
             <p className="text-sm leading-relaxed text-plum/75 mb-7">{t.intro.p2}</p>
             <Link href={aboutBase} className="travel-button travel-button-light">{t.intro.cta}<ArrowUpRight size={16} /></Link>
@@ -158,18 +168,19 @@ export default async function HomePage({
 
       <section className="travel-section">
         <FadeInSection className="travel-container">
-          <SectionHeading eyebrow={t.tours.eyebrow} title={locale === "hi" ? "यादगार सफ़र, आपके नाम।" : "Grandes viajes. Mejores historias."} description={t.tours.subtitle}>
+          <SectionHeading eyebrow={t.tours.eyebrow} title={locale === "hi" ? "यादगार सफ़र, आपके नाम।" : locale === "en" ? "Great journeys. Lasting stories." : "Grandes viajes. Mejores historias."} description={t.tours.subtitle}>
             <Link href={toursBase} className="travel-link">{t.tours.viewAll}<ArrowUpRight size={17} /></Link>
           </SectionHeading>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="home-tour-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {tours.map((tour) => <TourCard key={tour.slug} tour={tour} locale={locale} settings={settings} />)}
           </div>
+          <Link href={toursBase} className="home-all-tours">{t.tours.viewAll}<ArrowUpRight size={18} aria-hidden="true" /></Link>
         </FadeInSection>
       </section>
 
       <section className="experiences-section travel-section">
         <FadeInSection className="travel-container">
-          <SectionHeading eyebrow={t.experiences.eyebrow} title={locale === "hi" ? "छोटे पल। गहरी यादें।" : "Momentos que se quedan contigo."} description={t.experiences.subtitle}>
+          <SectionHeading eyebrow={t.experiences.eyebrow} title={locale === "hi" ? "छोटे पल। गहरी यादें।" : locale === "en" ? "Moments that stay with you." : "Momentos que se quedan contigo."} description={t.experiences.subtitle}>
             <Link href={expBase} className="travel-link">{t.nav.experiences}<ArrowUpRight size={17} /></Link>
           </SectionHeading>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -187,7 +198,7 @@ export default async function HomePage({
 
       <section className="travel-section">
         <FadeInSection className="travel-container">
-          <SectionHeading eyebrow={t.gallery.eyebrow} title={locale === "hi" ? "यहाँ से एक पोस्टकार्ड।" : "Postales de un viaje inolvidable."} description={t.gallery.subtitle}>
+          <SectionHeading eyebrow={t.gallery.eyebrow} title={locale === "hi" ? "यहाँ से एक पोस्टकार्ड।" : locale === "en" ? "Postcards from an unforgettable journey." : "Postales de un viaje inolvidable."} description={t.gallery.subtitle}>
             <Link href={galleryBase} className="travel-link">{t.nav.gallery}<ArrowUpRight size={17} /></Link>
           </SectionHeading>
           <GalleryGrid images={gallery.slice(0, 8)} locale={locale} showFilters={false} />
@@ -217,17 +228,7 @@ export default async function HomePage({
         </FadeInSection>
       </section>
 
-      <section className="contact-section travel-section">
-        <FadeInSection className="travel-container grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
-          <div>
-            <p className="eyebrow"><span aria-hidden="true">✳</span>{t.contact.eyebrow}</p>
-            <h2 className="display-heading">{locale === "hi" ? "चलें, एक नई कहानी लिखें।" : "¿Y si tu próxima aventura empieza hoy?"}</h2>
-            <p className="text-sm leading-relaxed mt-6 mb-8">{t.contact.subtitle}</p>
-            <TravelStamp value="Vamos!" label="INDIA & NEPAL" tone="lime" className="!w-36 [&_strong]:!text-3xl ml-4" />
-          </div>
-          <ContactInquiryForm locale={locale} settings={settings} tours={tours} />
-        </FadeInSection>
-      </section>
+      <ContactSection locale={locale} settings={settings} tours={tours} />
     </div>
   );
 }

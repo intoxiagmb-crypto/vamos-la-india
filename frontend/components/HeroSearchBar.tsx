@@ -77,7 +77,7 @@ export function HeroSearchBar({ locale, destinations }: HeroSearchBarProps) {
         <Users className="w-4 h-4 text-plum shrink-0" />
         <div className="min-w-0 flex-1">
           <label htmlFor="hero-travelers" className="block text-[11px] font-semibold uppercase tracking-wider text-muted">
-            {isHi ? "यात्री" : "Viajeros"}
+            {isHi ? "यात्री" : isEn ? "Travelers" : "Viajeros"}
           </label>
           <select
             id="hero-travelers"
@@ -85,10 +85,10 @@ export function HeroSearchBar({ locale, destinations }: HeroSearchBarProps) {
             onChange={(e) => setTravelers(e.target.value)}
             className="w-full bg-transparent text-sm font-semibold text-charcoal focus:outline-none cursor-pointer"
           >
-            <option value="1">1 {isHi ? "वयस्क" : "Viajero"}</option>
-            <option value="2">2 {isHi ? "वयस्क" : "Viajeros"}</option>
-            <option value="4">4 {isHi ? "यात्री" : "Viajeros"}</option>
-            <option value="6+">6+ {isHi ? "यात्री" : "Viajeros"}</option>
+            <option value="1">1 {isHi ? "यात्री" : isEn ? "traveler" : "viajero"}</option>
+            <option value="2">2 {isHi ? "यात्री" : isEn ? "travelers" : "viajeros"}</option>
+            <option value="4">4 {isHi ? "यात्री" : isEn ? "travelers" : "viajeros"}</option>
+            <option value="6+">6+ {isHi ? "यात्री" : isEn ? "travelers" : "viajeros"}</option>
           </select>
         </div>
       </div>
@@ -97,7 +97,7 @@ export function HeroSearchBar({ locale, destinations }: HeroSearchBarProps) {
         type="submit"
         className="w-full bg-charcoal hover:bg-plum text-white px-6 py-4 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 transition shadow-sm"
       >
-        <span>{isHi ? "पैकेज खोजें" : "Explorar Circuitos"}</span>
+        <span>{isHi ? "पैकेज खोजें" : isEn ? "Explore tours" : "Explorar circuitos"}</span>
         <ArrowRight className="w-4 h-4" />
       </button>
     </form>

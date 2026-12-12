@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/TravelDesign";
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getSettings, getTours } from "@/lib/api";
 import type { Locale } from "@/lib/types";
 import { getMessages } from "@/messages";
@@ -42,7 +43,7 @@ export async function ContactContent({ locale }: { locale: Locale }) {
               rel="noopener noreferrer"
               className="w-full inline-flex items-center justify-center gap-2 bg-plum hover:bg-plum-light text-white py-3 px-5 rounded-full font-semibold text-sm transition"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-5 h-5 shrink-0" />
               <span>{t.nav.whatsappCta}</span>
             </a>
           </div>

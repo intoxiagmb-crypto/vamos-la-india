@@ -1,8 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { MessageCircle } from "lucide-react";
+import { useId, useRef, useState } from "react";
+import type { FormEvent, InputHTMLAttributes } from "react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import type { Locale, TourListItem, WebsiteSettingsData } from "@/lib/types";
+import { validateContactInquiry } from "@/lib/contact-inquiry";
+import type { ContactInquiryErrors, ContactInquiryValues } from "@/lib/contact-inquiry";
 import { getMessages } from "@/messages";
 import { buildWhatsAppMessage, buildWhatsAppUrl, logWhatsAppClick } from "@/lib/whatsapp";
 
@@ -12,198 +16,142 @@ interface ContactInquiryFormProps {
   tours: TourListItem[];
 }
 
-export function ContactInquiryForm({
-  locale,
-  settings,
-  tours,
-}: ContactInquiryFormProps) {
-  const t = getMessages(locale);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [country, setCountry] = useState("");
-  const [phone, setPhone] = useState("");
-  const [tourSlug, setTourSlug] = useState("");
-  const [travelDate, setTravelDate] = useState("");
-  const [travelers, setTravelers] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
+const initialValues: ContactInquiryValues = {
+  name: "", country: "", email: "", phone: "", tourSlug: "", travelDate: "", travelers: "", message: "",
+};
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim()) {
-      setError(t.contact.errName);
-      return;
-    }
-    if (!country.trim()) {
-      setError(t.contact.errCountry);
-      return;
-    }
-    if (!message.trim()) {
-      setError(t.contact.errMessage);
-      return;
-    }
-    setError("");
+export function ContactInquiryForm({ locale, settings, tours }: ContactInquiryFormProps) {
+  const t = getMessages(locale).contact;
+  const id = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [values, setValues] = useState<ContactInquiryValues>(initialValues);
+  const [errors, setErrors] = useState<ContactInquiryErrors>({});
 
-    const selectedTour = tours.find((item) => item.slug === tourSlug);
+  function update(field: keyof ContactInquiryValues, value: string) {
+    setValues((previous) => ({ ...previous, [field]: value }));
+    setErrors((previous) => ({ ...previous, [field]: undefined }));
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const nextErrors = validateContactInquiry(values);
+    for (const field of ["travelDate", "travelers"] as const) {
+      const input = formRef.current?.elements.namedItem(field) as HTMLInputElement | null;
+      if (input?.validity.badInput) nextErrors[field] = field === "travelDate" ? "errDate" : "errTravelers";
+    }
+    setErrors(nextErrors);
+    const firstError = Object.keys(nextErrors)[0];
+    if (firstError) {
+      (formRef.current?.elements.namedItem(firstError) as HTMLElement | null)?.focus();
+      return;
+    }
+
+    const selectedTour = tours.find((item) => item.slug === values.tourSlug);
     const composedExtra = [
-      message.trim(),
-      `${t.contact.country.replace(" *", "")}: ${country.trim()}`,
-      email.trim() ? `Email: ${email.trim()}` : "",
-      phone.trim() ? `Tel: ${phone.trim()}` : "",
-    ]
-      .filter(Boolean)
-      .join(" | ");
-
-    const waText = buildWhatsAppMessage(settings, {
+      values.message.trim(),
+      `${t.countryLabel}: ${values.country.trim()}`,
+      values.email.trim() ? `${t.emailLabel}: ${values.email.trim()}` : "",
+      values.phone.trim() ? `${t.phoneLabel}: ${values.phone.trim()}` : "",
+    ].filter(Boolean).join("\n");
+    const dateLocale = locale === "hi" ? "hi-IN" : locale === "es" ? "es-ES" : "en-GB";
+    const travelDate = values.travelDate
+      ? new Intl.DateTimeFormat(dateLocale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${values.travelDate}T00:00:00Z`))
+      : undefined;
+    const message = buildWhatsAppMessage(settings, {
       locale,
       tourName: selectedTour?.title,
       tourCode: selectedTour?.code,
       duration: selectedTour?.duration_label,
-      travelDate: travelDate.trim() || undefined,
-      travelers: travelers.trim() || undefined,
-      customerName: name.trim(),
+      travelDate,
+      travelers: values.travelers.trim() || undefined,
+      customerName: values.name.trim(),
       customerMessage: composedExtra,
     });
 
     logWhatsAppClick(selectedTour?.slug, locale, "contact-form");
-    window.open(buildWhatsAppUrl(settings, waText), "_blank", "noopener,noreferrer");
-  };
+    window.open(buildWhatsAppUrl(settings, message), "_blank", "noopener,noreferrer");
+  }
+
+  function fieldError(field: keyof ContactInquiryValues) {
+    const key = errors[field];
+    return key ? <p id={`${id}-${field}-error`} className="inquiry-error" role="alert">{t[key]}</p> : null;
+  }
+
+  function inputField(
+    field: Exclude<keyof ContactInquiryValues, "tourSlug" | "message">,
+    label: string,
+    options: InputHTMLAttributes<HTMLInputElement> = {},
+  ) {
+    return (
+      <div className="inquiry-field">
+        <label htmlFor={`${id}-${field}`}>
+          {label} {options.required ? <span aria-hidden="true">*</span> : <span className="inquiry-optional">({t.optional})</span>}
+        </label>
+        <input
+          {...options}
+          id={`${id}-${field}`}
+          name={field}
+          value={values[field]}
+          onChange={(event) => update(field, event.target.value)}
+          aria-invalid={!!errors[field]}
+          aria-describedby={errors[field] ? `${id}-${field}-error` : undefined}
+        />
+        {fieldError(field)}
+      </div>
+    );
+  }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-ivory rounded-xl border border-plum/30 p-6 sm:p-8 shadow-soft space-y-5"
-    >
-      {error && (
-        <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
-          {error}
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="contact-name" className="block text-xs font-semibold text-charcoal mb-1.5">
-            {t.contact.name}
-          </label>
-          <input
-            type="text"
-            id="contact-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-xl border border-charcoal/15 px-3.5 py-2.5 text-sm focus:outline-none focus:border-plum"
-          />
-        </div>
-        <div>
-          <label htmlFor="contact-country" className="block text-xs font-semibold text-charcoal mb-1.5">
-            {t.contact.country}
-          </label>
-          <input
-            type="text"
-            id="contact-country"
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
-            className="w-full rounded-xl border border-charcoal/15 px-3.5 py-2.5 text-sm focus:outline-none focus:border-plum"
-          />
-        </div>
+    <form ref={formRef} onSubmit={handleSubmit} noValidate lang={locale} className="inquiry-form" aria-labelledby={`${id}-title`}>
+      <div className="inquiry-form-heading">
+        <h3 id={`${id}-title`}>{t.formTitle}</h3>
+        <p>{t.formIntro}</p>
+        <p className="inquiry-required-note">{t.requiredNote}</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="contact-email" className="block text-xs font-semibold text-charcoal mb-1.5">
-            {t.contact.email}
-          </label>
-          <input
-            type="email"
-            id="contact-email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl border border-charcoal/15 px-3.5 py-2.5 text-sm focus:outline-none focus:border-plum"
-          />
+      <fieldset className="inquiry-group">
+        <legend><span aria-hidden="true">01</span>{t.personalDetails}</legend>
+        <div className="inquiry-fields">
+          {inputField("name", t.name, { required: true, autoComplete: "name", placeholder: t.namePlaceholder })}
+          {inputField("country", t.country, { required: true, autoComplete: "country-name", placeholder: t.countryPlaceholder })}
+          {inputField("email", t.email, { type: "email", autoComplete: "email", placeholder: t.emailPlaceholder })}
+          {inputField("phone", t.phone, { type: "tel", autoComplete: "tel", placeholder: t.phonePlaceholder })}
         </div>
-        <div>
-          <label htmlFor="contact-phone" className="block text-xs font-semibold text-charcoal mb-1.5">
-            {t.contact.phone}
-          </label>
-          <input
-            type="tel"
-            id="contact-phone"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="w-full rounded-xl border border-charcoal/15 px-3.5 py-2.5 text-sm focus:outline-none focus:border-plum"
-          />
+      </fieldset>
+
+      <fieldset className="inquiry-group">
+        <legend><span aria-hidden="true">02</span>{t.tripDetails}</legend>
+        <div className="inquiry-field inquiry-tour">
+          <label htmlFor={`${id}-tourSlug`}>{t.tour} <span className="inquiry-optional">({t.optional})</span></label>
+          <div className="inquiry-select">
+            <select id={`${id}-tourSlug`} name="tourSlug" value={values.tourSlug} onChange={(event) => update("tourSlug", event.target.value)}>
+              <option value="">{t.generalOption}</option>
+              {tours.map((tour) => <option key={tour.slug} value={tour.slug}>{tour.title} ({tour.duration_label})</option>)}
+            </select>
+            <ChevronDown size={17} aria-hidden="true" />
+          </div>
         </div>
-      </div>
-
-      <div>
-        <label htmlFor="contact-tour" className="block text-xs font-semibold text-charcoal mb-1.5">
-          {t.contact.tour}
-        </label>
-        <select
-          id="contact-tour"
-            value={tourSlug}
-          onChange={(e) => setTourSlug(e.target.value)}
-          className="w-full rounded-xl border border-charcoal/15 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-plum"
-        >
-          <option value="">{t.contact.generalOption}</option>
-          {tours.map((item) => (
-            <option key={item.slug} value={item.slug}>
-              {item.title} ({item.duration_label})
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="contact-travelDate" className="block text-xs font-semibold text-charcoal mb-1.5">
-            {t.contact.travelDate}
-          </label>
-          <input
-            type="date"
-            id="contact-travelDate"
-            value={travelDate}
-            onChange={(e) => setTravelDate(e.target.value)}
-            className="w-full rounded-xl border border-charcoal/15 px-3.5 py-2.5 text-sm focus:outline-none focus:border-plum"
-          />
+        <div className="inquiry-fields">
+          {inputField("travelDate", t.travelDate, { type: "date", lang: locale })}
+          {inputField("travelers", t.travelers, { type: "number", inputMode: "numeric", min: 1, max: 50, step: 1, placeholder: t.travelersPlaceholder })}
         </div>
-        <div>
-          <label htmlFor="contact-travelers" className="block text-xs font-semibold text-charcoal mb-1.5">
-            {t.contact.travelers}
-          </label>
-          <input
-            type="number"
-            min={1}
-            max={50}
-            id="contact-travelers"
-            value={travelers}
-            onChange={(e) => setTravelers(e.target.value)}
-            className="w-full rounded-xl border border-charcoal/15 px-3.5 py-2.5 text-sm focus:outline-none focus:border-plum"
-          />
+        <div className="inquiry-field inquiry-message">
+          <label htmlFor={`${id}-message`}>{t.message} <span aria-hidden="true">*</span></label>
+          <textarea id={`${id}-message`} name="message" required rows={4} value={values.message}
+            placeholder={t.messagePlaceholder} onChange={(event) => update("message", event.target.value)}
+            aria-invalid={!!errors.message} aria-describedby={errors.message ? `${id}-message-error` : undefined} />
+          {fieldError("message")}
         </div>
+      </fieldset>
+
+      <div className="inquiry-submit-area">
+        <button type="submit" className="inquiry-submit">
+          <WhatsAppIcon className="h-5 w-5 shrink-0" />
+          <span>{t.submit}</span>
+          <ArrowUpRight size={18} className="shrink-0" aria-hidden="true" />
+        </button>
+        <p>{t.disclaimer}</p>
       </div>
-
-      <div>
-        <label htmlFor="contact-message" className="block text-xs font-semibold text-charcoal mb-1.5">
-          {t.contact.message}
-        </label>
-        <textarea
-          rows={4}
-          id="contact-message"
-            value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          className="w-full rounded-xl border border-charcoal/15 px-3.5 py-2.5 text-sm focus:outline-none focus:border-plum"
-        />
-      </div>
-
-      <p className="text-xs text-muted">{t.contact.disclaimer}</p>
-
-      <button
-        type="submit"
-        className="w-full inline-flex items-center justify-center gap-2 bg-plum hover:bg-plum-dark text-white py-3.5 px-6 rounded-full font-semibold text-sm shadow-md transition"
-      >
-        <MessageCircle className="w-4 h-4 text-lime" />
-        <span>{t.contact.submit}</span>
-      </button>
     </form>
   );
 }

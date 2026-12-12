@@ -41,10 +41,10 @@ export default async function LocaleLayout({
           </Script>
         </>
       )}
-      <a href="#main-content" className="skip-link">{locale === "hi" ? "मुख्य सामग्री पर जाएं" : "Saltar al contenido"}</a>
+      <a href="#main-content" className="skip-link">{locale === "hi" ? "मुख्य सामग्री पर जाएं" : locale === "en" ? "Skip to content" : "Saltar al contenido"}</a>
       <TravelRibbon locale={locale} />
       <Header locale={locale} settings={settings} />
-      <main id="main-content" className="min-h-screen pt-[122px]">{children}</main>
+      <main id="main-content" className="site-main min-h-screen">{children}</main>
       <Footer
         locale={locale}
         settings={settings}

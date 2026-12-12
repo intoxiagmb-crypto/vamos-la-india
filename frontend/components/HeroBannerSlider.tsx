@@ -1,17 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   MapPin,
+  Pause,
+  Play,
 } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { TravelStamp } from "./TravelDesign";
+import { getMessages } from "@/messages";
 
 interface SlideCopy {
   eyebrow: string;
@@ -376,27 +379,40 @@ const SLIDES: BannerSlide[] = [
 
 export function HeroBannerSlider({ locale }: { locale: Locale }) {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const t = getMessages(locale).mobile;
 
   useEffect(() => {
+    if (paused || reducedMotion) return;
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % SLIDES.length);
-    }, 5000);
+      if (!document.hidden) setIndex((prev) => (prev + 1) % SLIDES.length);
+    }, 7000);
     return () => clearInterval(timer);
-  }, []);
+  }, [paused, reducedMotion]);
 
   const current = SLIDES[index];
   const copy = current[locale] || current.es;
   const toursBase = locale === "es" ? `/${locale}/circuitos` : `/${locale}/tours`;
   const ctaHref = current.hrefSlug ? `${toursBase}/${current.hrefSlug}` : toursBase;
 
-  const goPrev = () => setIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
-  const goNext = () => setIndex((prev) => (prev + 1) % SLIDES.length);
+  const goPrev = () => { setPaused(true); setIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length); };
+  const goNext = () => { setPaused(true); setIndex((prev) => (prev + 1) % SLIDES.length); };
 
   return (
     <section
       className="home-hero scallop-edge overflow-hidden"
       aria-roledescription="carousel"
-      aria-label="Featured travel destinations"
+      aria-label={t.carousel}
+      onTouchStart={(event) => { touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
+      onTouchEnd={(event) => {
+        if (!touchStart.current) return;
+        const dx = event.changedTouches[0].clientX - touchStart.current.x;
+        const dy = event.changedTouches[0].clientY - touchStart.current.y;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) goNext(); else goPrev(); }
+        touchStart.current = null;
+      }}
     >
       {/* Animated Ken Burns Background */}
       <AnimatePresence mode="sync">
@@ -405,12 +421,14 @@ export function HeroBannerSlider({ locale }: { locale: Locale }) {
           initial={{ opacity: 0, scale: 1.06 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.15, ease: "easeOut" }}
+          transition={{ duration: reducedMotion ? 0 : 1.15, ease: "easeOut" }}
           className="absolute inset-0"
         >
           <img
             src={current.image}
             alt={copy.location}
+            fetchPriority={index === 0 ? "high" : "auto"}
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <motion.div
@@ -451,13 +469,13 @@ export function HeroBannerSlider({ locale }: { locale: Locale }) {
 
       {/* Animated Center Copy */}
       <div className="hero-copy">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={`${current.id}-${locale}`}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: reducedMotion ? 0 : 0.5, ease: "easeOut" }}
           >
             <p className="eyebrow">
               <span aria-hidden="true">✳</span> {copy.eyebrow}
@@ -479,7 +497,7 @@ export function HeroBannerSlider({ locale }: { locale: Locale }) {
       <button
         type="button"
         onClick={goPrev}
-        aria-label="Previous slide"
+        aria-label={t.previous}
         className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/20 hover:bg-white/90 text-white hover:text-charcoal backdrop-blur-md border border-white/30 items-center justify-center transition"
       >
         <ChevronLeft className="w-5 h-5" />
@@ -487,32 +505,39 @@ export function HeroBannerSlider({ locale }: { locale: Locale }) {
       <button
         type="button"
         onClick={goNext}
-        aria-label="Next slide"
+        aria-label={t.next}
         className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/20 hover:bg-white/90 text-white hover:text-charcoal backdrop-blur-md border border-white/30 items-center justify-center transition"
       >
         <ChevronRight className="w-5 h-5" />
       </button>
 
       {/* Bottom Interactive 10-Slide Progress Pills */}
-      <div className="absolute bottom-14 md:bottom-16 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/15 max-w-[92vw] overflow-x-auto">
+      <div className="hero-pagination">
         {SLIDES.map((s, idx) => {
           const active = idx === index;
           return (
             <button
               key={s.id}
               type="button"
-              onClick={() => setIndex(idx)}
-              aria-label={`Slide ${idx + 1}: ${s[locale].location}`}
-              className={`relative h-2 rounded-full transition-all duration-300 ${
-                active ? "w-8 bg-[#E4F26E]" : "w-2 bg-white/50 hover:bg-white/80"
-              }`}
-            />
+              onClick={() => { setPaused(true); setIndex(idx); }}
+              aria-label={`${t.slide} ${idx + 1}: ${s[locale].location}`}
+              aria-current={active ? "true" : undefined}
+              className="hero-dot"
+            ><span /></button>
           );
         })}
         <span className="ml-2 text-[10px] font-bold tracking-widest text-white/90 whitespace-nowrap">
           {String(index + 1).padStart(2, "0")} / {SLIDES.length}
         </span>
       </div>
+      <div className="hero-mobile-controls">
+        <button type="button" onClick={goPrev} aria-label={t.previous}><ChevronLeft size={20} aria-hidden="true" /></button>
+        <span aria-live={paused ? "polite" : "off"}>{index + 1} / {SLIDES.length}</span>
+        <button type="button" onClick={goNext} aria-label={t.next}><ChevronRight size={20} aria-hidden="true" /></button>
+      </div>
+      {!reducedMotion && <button type="button" className="hero-pause" onClick={() => setPaused((value) => !value)} aria-label={paused ? t.play : t.pause}>
+        {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+      </button>}
 
       <div className="hero-location">
         <MapPin size={13} /> {copy.location}

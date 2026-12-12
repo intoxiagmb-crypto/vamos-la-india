@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "@/components/TravelImage";
-import { ArrowUpRight, Clock, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import type { Locale, TourListItem, WebsiteSettingsData } from "@/lib/types";
 import { getMessages } from "@/messages";
 import { buildWhatsAppMessage, buildWhatsAppUrl, logWhatsAppClick } from "@/lib/whatsapp";
@@ -42,7 +43,7 @@ export function TourCard({ tour, locale, settings }: TourCardProps) {
         {tour.highlights.length > 0 && <ul className="flex flex-wrap gap-1.5 mb-6">{tour.highlights.slice(0, 2).map((hl) => <li key={hl} className="text-[9px] border border-plum/15 rounded-full px-2.5 py-1 max-w-full truncate">{hl}</li>)}</ul>}
         <div className="tour-card-actions">
           <Link href={detailUrl} className="inline-flex items-center gap-2">{t.tours.viewDetails}<ArrowUpRight size={16} /></Link>
-          <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => logWhatsAppClick(tour.slug, locale, "tour-card")} className="inline-flex items-center gap-2 bg-plum text-ivory rounded-full px-3 py-2.5" aria-label={`${t.tours.inquireWhatsapp}: ${tour.title}`}><MessageCircle size={13} /><span>{locale === "hi" ? "पूछताछ करें" : "Consultar"}</span></a>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => logWhatsAppClick(tour.slug, locale, "tour-card")} className="inline-flex items-center gap-2 bg-plum text-ivory rounded-full px-3 py-2.5" aria-label={`${t.tours.inquireWhatsapp}: ${tour.title}`}><WhatsAppIcon className="w-4 h-4 shrink-0" /><span>{t.mobile.inquire}</span></a>
         </div>
       </div>
     </article>

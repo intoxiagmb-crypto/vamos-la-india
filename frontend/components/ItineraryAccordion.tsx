@@ -37,14 +37,14 @@ export function ItineraryAccordion({ days, locale }: ItineraryAccordionProps) {
           <button
             type="button"
             onClick={expandAll}
-            className="px-3.5 py-1.5 rounded-full border border-plum/40 text-plum hover:bg-plum hover:text-white transition"
+            className="min-h-11 px-3.5 py-2 rounded-full border border-plum/40 text-plum hover:bg-plum hover:text-white transition"
           >
             {t.tourDetail.expandAll}
           </button>
           <button
             type="button"
             onClick={collapseAll}
-            className="px-3.5 py-1.5 rounded-full border border-charcoal/15 text-muted hover:text-charcoal transition"
+            className="min-h-11 px-3.5 py-2 rounded-full border border-charcoal/15 text-muted hover:text-charcoal transition"
           >
             {t.tourDetail.collapseAll}
           </button>
@@ -70,7 +70,7 @@ export function ItineraryAccordion({ days, locale }: ItineraryAccordionProps) {
                     {t.tourDetail.dayPrefix} {String(day.day_number).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-charcoal truncate">
+                    <h3 className="font-serif text-base sm:text-lg font-bold text-charcoal break-words">
                       {day.title}
                     </h3>
                     {(day.start_destination || day.end_destination) && (

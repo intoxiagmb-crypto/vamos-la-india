@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ArrowUpRight, Globe, Menu, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowUpRight, ChevronRight, Globe, Menu, X } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import type { Locale, WebsiteSettingsData } from "@/lib/types";
 import { getMessages } from "@/messages";
 import { buildWhatsAppMessage, buildWhatsAppUrl, logWhatsAppClick } from "@/lib/whatsapp";
@@ -16,6 +17,8 @@ interface HeaderProps {
 export function Header({ locale, settings }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const router = useRouter();
   const pathname = usePathname() || `/${locale}`;
   const t = getMessages(locale);
 
@@ -31,12 +34,19 @@ export function Header({ locale, settings }: HeaderProps) {
   }, [pathname]);
 
   useEffect(() => {
-    if (!mobileOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileOpen(false);
+    const dialog = dialogRef.current;
+    if (!mobileOpen || !dialog) return;
+    dialog.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 1200px)");
+    const onResize = () => { if (desktop.matches) setMobileOpen(false); };
+    desktop.addEventListener("change", onResize);
+    return () => {
+      desktop.removeEventListener("change", onResize);
+      document.body.style.overflow = previousOverflow;
+      dialog.close();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
   const base = `/${locale}`;
@@ -96,7 +106,7 @@ export function Header({ locale, settings }: HeaderProps) {
   return (
     <header className={`site-header ${scrolled || mobileOpen ? "is-solid" : isLegal ? "is-paper" : ""}`}>
       <div className="header-inner">
-        <nav className="header-links" aria-label={locale === "hi" ? "मुख्य नेविगेशन" : "Navegación principal"}>
+        <nav className="header-links" aria-label={t.mobile.navigation}>
           {navItems.filter((item) => [toursBase, destBase, expBase].includes(item.href)).map((item) => (
             <Link key={item.href} href={item.href} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>
           ))}
@@ -109,7 +119,7 @@ export function Header({ locale, settings }: HeaderProps) {
           />
         </Link>
         <div className="header-actions">
-          <nav className="header-links !flex-none" aria-label={locale === "hi" ? "और जानकारी" : "Más información"}>
+          <nav className="header-links !flex-none" aria-label={t.mobile.moreInfo}>
             <Link href={aboutBase} aria-current={active(aboutBase) ? "page" : undefined}>{t.nav.about}</Link>
             <Link href={galleryBase} aria-current={active(galleryBase) ? "page" : undefined}>{t.nav.gallery}</Link>
           </nav>
@@ -126,28 +136,44 @@ export function Header({ locale, settings }: HeaderProps) {
           </Link>
         </div>
         <div className="mobile-controls">
-          <div className="flex items-center gap-1.5 text-xs font-bold">
-            <Link href={switchLocalePath("es")} className={locale === "es" ? "underline" : "opacity-75"} onClick={() => setMobileOpen(false)}>ES</Link>
-            <span aria-hidden="true">/</span>
-            <Link href={switchLocalePath("en")} className={locale === "en" ? "underline" : "opacity-75"} onClick={() => setMobileOpen(false)}>EN</Link>
-            <span aria-hidden="true">/</span>
-            <Link href={switchLocalePath("hi")} className={locale === "hi" ? "underline" : "opacity-75"} onClick={() => setMobileOpen(false)}>हिन्दी</Link>
-          </div>
-          <button type="button" aria-label={mobileOpen ? (locale === "hi" ? "मेनू बंद करें" : "Cerrar menú") : (locale === "hi" ? "मेनू खोलें" : "Abrir menú")} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen((prev) => !prev)}>
-            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+          <label className="mobile-language">
+            <Globe size={16} aria-hidden="true" />
+            <span className="sr-only">{t.mobile.language}</span>
+            <select value={locale} onChange={(event) => router.push(switchLocalePath(event.target.value as Locale))}>
+              <option value="es" lang="es">ES</option>
+              <option value="en" lang="en">EN</option>
+              <option value="hi" lang="hi">हिन्दी</option>
+            </select>
+          </label>
+          <button type="button" aria-label={t.mobile.openMenu} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(true)}>
+            <Menu size={22} aria-hidden="true" />
           </button>
         </div>
       </div>
-      {mobileOpen && (
-        <nav id="mobile-navigation" className="mobile-nav" aria-label={locale === "hi" ? "मोबाइल नेविगेशन" : "Navegación móvil"}>
+      <dialog ref={dialogRef} id="mobile-navigation" className="mobile-menu" aria-labelledby="mobile-menu-title" onClose={() => setMobileOpen(false)}
+        onClick={(event) => {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (event.target === event.currentTarget && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) setMobileOpen(false);
+        }}>
+        <div className="mobile-menu-heading">
+          <h2 id="mobile-menu-title">{t.mobile.menu}</h2>
+          <button type="button" onClick={() => setMobileOpen(false)} aria-label={t.mobile.closeMenu} autoFocus><X size={22} aria-hidden="true" /></button>
+        </div>
+        <nav className="mobile-menu-links" aria-label={t.mobile.navigation}>
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>
+            <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} aria-current={active(item.href) ? "page" : undefined}><span>{item.label}</span><ChevronRight size={18} aria-hidden="true" /></Link>
           ))}
-          <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => { logWhatsAppClick(undefined, locale, "mobile-header"); setMobileOpen(false); }}>
-            {t.nav.whatsappCta} ↗
-          </a>
         </nav>
-      )}
+        <div className="mobile-menu-languages" aria-label={t.mobile.language}>
+          {(["es", "en", "hi"] as const).map((language) => <Link key={language} href={switchLocalePath(language)} lang={language} aria-current={locale === language ? "true" : undefined} onClick={() => setMobileOpen(false)}>{language === "es" ? "Español" : language === "en" ? "English" : "हिन्दी"}</Link>)}
+        </div>
+        <div className="mobile-menu-contact">
+          <Link href={contactBase} onClick={() => setMobileOpen(false)}>{t.mobile.planTrip}<ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => { logWhatsAppClick(undefined, locale, "mobile-header"); setMobileOpen(false); }}>
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />{t.nav.whatsappCta}
+          </a>
+        </div>
+      </dialog>
     </header>
   );
 }

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/lib/types";
 
 export function TravelRibbon({ locale }: { locale: Locale }) {
-  const label = locale === "hi" ? "स्थानीय लोगों के साथ, अनोखी यात्राएँ" : "VIAJES CON ALMA · CREADOS POR LOCALES";
+  const label = locale === "hi" ? "स्थानीय लोगों के साथ, अनोखी यात्राएँ" : locale === "en" ? "JOURNEYS WITH SOUL · CREATED BY LOCALS" : "VIAJES CON ALMA · CREADOS POR LOCALES";
   return (
     <div className="travel-ribbon">
       <div className="travel-ribbon-track">

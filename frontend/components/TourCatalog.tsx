@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search } from "lucide-react";
+import { Search, SlidersHorizontal, ChevronDown } from "lucide-react";
 import type { DestinationItem, Locale, TourListItem, WebsiteSettingsData } from "@/lib/types";
 import { getMessages } from "@/messages";
 import { TourCard } from "./TourCard";
@@ -29,6 +29,7 @@ export function TourCatalog({
   const [destination, setDestination] = useState(initialDest);
   const [duration, setDuration] = useState("all");
   const [sortBy, setSortBy] = useState("order");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     const d = searchParams?.get("destination");
@@ -66,8 +67,8 @@ export function TourCatalog({
 
   return (
     <div>
-      <div className="bg-white rounded-xl border border-plum/20 p-4 sm:p-5 shadow-soft mb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-        <div className="relative lg:col-span-2">
+      <div id="tour-filters" className={`catalog-filters ${filtersOpen ? "is-open" : ""} bg-white rounded-xl border border-plum/20 p-4 sm:p-5 shadow-soft mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3`}>
+        <div className="catalog-search relative lg:col-span-2">
           <Search className="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -78,8 +79,12 @@ export function TourCatalog({
             className="w-full pl-11 pr-4 py-2.5 rounded-full border border-black/10 bg-ivory/60 text-sm focus:outline-none focus:border-charcoal"
           />
         </div>
+        <button type="button" className="catalog-filter-toggle" aria-expanded={filtersOpen} aria-controls="catalog-category catalog-destination catalog-order" onClick={() => setFiltersOpen((value) => !value)}>
+          <SlidersHorizontal size={18} aria-hidden="true" />{t.mobile.filters}<ChevronDown size={18} aria-hidden="true" />
+        </button>
 
         <select
+          id="catalog-category"
           aria-label={t.tours.allCategories}
           value={category}
           onChange={(e) => setCategory(e.target.value)}
@@ -93,6 +98,7 @@ export function TourCatalog({
         </select>
 
         <select
+          id="catalog-destination"
           aria-label={t.tours.allDestinations}
           value={destination}
           onChange={(e) => setDestination(e.target.value)}
@@ -106,7 +112,7 @@ export function TourCatalog({
           ))}
         </select>
 
-        <div className="flex gap-2 sm:col-span-2 lg:col-span-2">
+        <div id="catalog-order" className="catalog-order flex gap-2 sm:col-span-2 lg:col-span-2">
           <select
             aria-label={t.tours.allDurations}
           value={duration}
@@ -129,6 +135,10 @@ export function TourCatalog({
             <option value="days_desc">{t.tours.sortDurationDesc}</option>
           </select>
         </div>
+      </div>
+      <div className="catalog-results">
+        <p role="status">{filtered.length} {t.mobile.results}</p>
+        {(search || category !== "all" || destination !== "all" || duration !== "all" || sortBy !== "order") && <button type="button" onClick={() => { setSearch(""); setCategory("all"); setDestination("all"); setDuration("all"); setSortBy("order"); }}>{t.mobile.reset}</button>}
       </div>
 
       {filtered.length === 0 ? (
