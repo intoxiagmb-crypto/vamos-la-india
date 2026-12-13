@@ -4,7 +4,7 @@ Prepared 14 December 2026. Feature branch: `feat/global-seo-aeo-geo`, based on `
 
 ## Production blocker and configuration
 
-The pre-change public crawl found localhost canonicals, noindex on every HTML page, disallow-all robots and an empty sitemap. Correct these in the **frontend production environment**, not a repository-root `.env`. The code now defaults to the requested public domain and rejects a Vercel production configuration that omits an explicit HTTPS origin/indexing choice. Preview indexing remains disabled. Environment changes require a rebuild.
+The pre-change public crawl found localhost canonicals, noindex on every HTML page, disallow-all robots and an empty sitemap. Correct these in the **frontend production environment**, not a repository-root `.env`. The code defaults to the requested public domain. Following the build failure on commit `8159db5`, missing SEO variables no longer abort a Vercel production build: indexing defaults to enabled only for Vercel production. Explicit `SEO_INDEXABLE=false` still disables it; preview/development/custom staging remain blocked even with `true`. Non-Vercel hosts require explicit `SEO_INDEXABLE=true`. Invalid supplied origins and nonboolean indexing values are still rejected. Environment changes require a rebuild.
 
 ```dotenv
 NEXT_PUBLIC_SITE_URL=https://www.vamosalaindia.com
