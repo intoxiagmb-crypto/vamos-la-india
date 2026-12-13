@@ -58,6 +58,7 @@ export async function TravelGuideContent({ locale }: { locale: Locale }) {
         <ul className="list-disc pl-5 space-y-3">{copy.checklist.map((item) => <li key={item}>{item}</li>)}</ul>
       </section>
       <div className="flex flex-wrap gap-4">
+        <Link className="travel-button border border-plum" href={pagePath(locale, "blog")}>{locale === "es" ? "Leer el blog de viajes" : locale === "hi" ? "यात्रा ब्लॉग पढ़ें" : "Read the travel blog"}</Link>
         <Link className="travel-button travel-button-plum" href={pagePath(locale, "contact")}>{copy.contact}</Link>
         <Link className="travel-button border border-plum" href={pagePath(locale, "tours")}>{copy.allTours}</Link>
       </div>

@@ -5,11 +5,13 @@ const origin = process.env.SEO_EXPECTED_ORIGIN || 'https://www.vamosalaindia.com
 const indexable = process.env.SEO_EXPECT_INDEXABLE === 'true';
 const data = JSON.parse(fs.readFileSync(new URL('../lib/fallback-data.json', import.meta.url)));
 const locales = ['es','en','hi'];
+const blogPosts = JSON.parse(fs.readFileSync(new URL('../lib/blog/en.json', import.meta.url)));
 const segments = { es: ['', 'circuitos','destinos','experiencias','nosotros','galeria','contacto','guia-de-viaje'], en: ['', 'tours','destinations','experiences','about','gallery','contact','travel-guide'], hi: ['', 'tours','destinations','experiences','about','gallery','contact','travel-guide'] };
 const decode = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1].toLowerCase(), decode(m[2])]));
 const request = (path, options = {}) => fetch(`${base}${path}`, { signal: AbortSignal.timeout(60000), headers: {'user-agent':'Googlebot'}, ...options });
 const paths = locales.flatMap(l => [
+  `/${l}/blog`, ...blogPosts.map(post => `/${l}/blog/${post.slug}`),
   ...segments[l].map(s => `/${l}${s ? `/${s}` : ''}`),
   ...data[l].tours.map(t => `/${l}/${segments[l][1]}/${t.slug}`),
   ...[...data[l].destinations.map(d => d.slug),'rajasthan','nepal'].map(s => `/${l}/${segments[l][2]}/${s}`),
@@ -36,6 +38,15 @@ for (const path of paths) {
   for (const schema of schemas) {
     assert.equal(schema['@context'], 'https://schema.org');
     assert.ok(!schema.aggregateRating && !schema.review);
+    if (schema['@type'] === 'BlogPosting') {
+      assert.equal(schema.url, `${origin}${path}`);
+      assert.equal(schema.inLanguage, path.split('/')[1]);
+      assert.equal(schema.mainEntityOfPage['@id'], `${origin}${path}`);
+      assert.ok(html.includes(`<time dateTime="${schema.datePublished}"`) || html.includes(`<time datetime="${schema.datePublished}"`));
+      const visible = decode(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ''));
+      assert.ok(visible.includes(schema.headline));
+      assert.equal((html.match(/class="journal-point"/g) || []).length, 10);
+    }
     if (schema['@type'] === 'TouristTrip') {
       const days = schema.itinerary.itemListElement;
       assert.equal(schema.itinerary['@type'], 'ItemList');
@@ -69,7 +80,7 @@ for (const [alias,target] of [['/es/tours','/es/circuitos'],['/en/circuitos/chan
   const location = new URL(res.headers.get('location'),base); assert.equal(location.pathname,target);
   if (alias !== '/') assert.equal(location.search,'?utm_source=audit');
 }
-for (const path of ['/xx','/en/tours/not-a-real-tour','/hi/destinations/not-a-place']) assert.equal((await request(path)).status,404,path);
+for (const path of ['/xx','/en/blog/not-a-real-post','/en/tours/not-a-real-tour','/hi/destinations/not-a-place']) assert.equal((await request(path)).status,404,path);
 const robots = await (await request('/robots.txt')).text();
 const sitemap = await (await request('/sitemap.xml')).text();
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);

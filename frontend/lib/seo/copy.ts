@@ -4,6 +4,7 @@ import type { PageKey } from "../routes";
 type Copy = Record<PageKey, readonly [string, string]>;
 export const pageCopy: Record<Locale, Copy> = {
   es: {
+    blog: ["Blog de viajes a India: agencias, Rajastán y Agra", "Guías para comparar agencias de viajes a India, preparar un circuito por Rajastán y visitar Agra. Consejos, fuentes y preguntas antes de reservar."],
     home: ["Viajes a India en español | Vamos a La India", "Operador turístico en Delhi para viajes por India y Nepal. Compara rutas, itinerarios y servicios y solicita una propuesta para tu viaje en español."],
     tours: ["Circuitos por India y Nepal", "Compara circuitos por el Tríangulo Dorado, Rajastán, Varanasi, Kerala, el Himalaya y Nepal. Consulta días, rutas y servicios de cada paquete."],
     destinations: ["Destinos para viajar por India y Nepal", "Explora Delhi, Agra, Jaipur, Varanasi, Rajastán, Kerala y Nepal. Descubre sus lugares de interés y los circuitos que visitan cada destino."],
@@ -16,6 +17,7 @@ export const pageCopy: Record<Locale, Copy> = {
     terms: ["Condiciones de los viajes", "Información sobre itinerarios, presupuestos personalizados, disponibilidad y confirmación de servicios con Vamos a La India."],
   },
   en: {
+    blog: ["India Travel Blog: Companies, Rajasthan & Agra", "Compare India travel companies, choose a tour operator and plan Rajasthan and Agra trips with practical guides, official sources and booking checklists."],
     home: ["India & Nepal Tour Operator | Vamos a La India", "Delhi-based tour operator for cultural journeys in India and Nepal. Compare itineraries, destinations and included services, then request a travel proposal."],
     tours: ["India & Nepal Tour Packages", "Compare Golden Triangle, Rajasthan, Varanasi, Kerala, Himalayan and Nepal tour packages. Explore day-by-day routes, duration and included services."],
     destinations: ["India & Nepal Travel Destinations", "Explore Delhi, Agra, Jaipur, Varanasi, Rajasthan, Kerala and Nepal. Discover attractions and find itineraries visiting each destination."],
@@ -28,6 +30,7 @@ export const pageCopy: Record<Locale, Copy> = {
     terms: ["Tour Terms", "Information about itineraries, tailored quotations, availability and service confirmation with Vamos a La India."],
   },
   hi: {
+    blog: ["भारत यात्रा ब्लॉग: ट्रैवल कंपनियाँ, राजस्थान और आगरा", "भारत की ट्रैवल कंपनियों की तुलना, एजेंसी चुनने के सवाल और राजस्थान व आगरा की यात्रा के उपयोगी लेख पढ़ें। स्रोत और संबंधित टूर भी देखें।"],
     home: ["भारत और नेपाल टूर ऑपरेटर | Vamos a La India", "दिल्ली स्थित टूर ऑपरेटर के साथ भारत और नेपाल की सांस्कृतिक यात्राएँ। यात्रा कार्यक्रम, गंतव्य और शामिल सेवाएँ देखें और अपनी यात्रा का प्रस्ताव माँगें।"],
     tours: ["भारत और नेपाल के टूर पैकेज", "स्वर्ण त्रिभुज, राजस्थान, वाराणसी, केरल, हिमालय और नेपाल के टूर पैकेज की तुलना करें। हर यात्रा की अवधि, दिनवार कार्यक्रम और सेवाएँ देखें।"],
     destinations: ["भारत और नेपाल के पर्यटन स्थल", "दिल्ली, आगरा, जयपुर, वाराणसी, राजस्थान, केरल और नेपाल के पर्यटन स्थल जानें। हर गंतव्य से जुड़े यात्रा कार्यक्रम देखें।"],

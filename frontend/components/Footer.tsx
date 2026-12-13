@@ -53,6 +53,7 @@ export function Footer({ locale, settings, tours, destinations }: FooterProps) {
     { href: locale === "es" ? `${base}/experiencias` : `${base}/experiences`, label: t.nav.experiences },
     { href: locale === "es" ? `${base}/galeria` : `${base}/gallery`, label: t.nav.gallery },
     { href: contactBase, label: t.nav.contact },
+    { href: pagePath(locale, "blog"), label: locale === "hi" ? "ब्लॉग" : "Blog" },
     { href: pagePath(locale, "guide"), label: guideCopy[locale].link },
   ];
 
