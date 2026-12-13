@@ -14,20 +14,20 @@ class VamosAPITests(TestCase):
     def setUp(self):
         self.client = APIClient()
 
-    def test_thirteen_tours_seeded_bilingual(self):
+    def test_fourteen_tours_seeded_bilingual(self):
         res_es = self.client.get("/api/tours/?language=es")
         res_hi = self.client.get("/api/tours/?language=hi")
         self.assertEqual(res_es.status_code, 200)
         self.assertEqual(res_hi.status_code, 200)
-        self.assertEqual(len(res_es.data), 13)
-        self.assertEqual(len(res_hi.data), 13)
+        self.assertEqual(len(res_es.data), 14)
+        self.assertEqual(len(res_hi.data), 14)
 
     def test_draft_tour_hidden_from_public_api(self):
         tour = Tour.objects.get(slug="triangulo-de-oro")
         tour.status = "draft"
         tour.save()
         res = self.client.get("/api/tours/?language=es")
-        self.assertEqual(len(res.data), 12)
+        self.assertEqual(len(res.data), 13)
         detail = self.client.get("/api/tours/triangulo-de-oro/?language=es")
         self.assertEqual(detail.status_code, 404)
 
@@ -46,6 +46,7 @@ class VamosAPITests(TestCase):
             "descubrir-esencia-de-la-india": 9,
             "real-rajasthan": 10,
             "grandes-templos-con-playas": 14,
+            "chandigarh-shimla-manali": 8,
         }
         for slug, days_count in expected.items():
             res = self.client.get(f"/api/tours/{slug}/?language=es")
@@ -62,6 +63,36 @@ class VamosAPITests(TestCase):
         )
         with self.assertRaises(ValidationError):
             TourAddon.objects.create(tour=tour, addon=addon)
+
+    def test_himalaya_package_route_and_translations(self):
+        expected_titles = {
+            "es": "Chandigarh – Shimla – Manali",
+            "en": "Chandigarh – Shimla – Manali Tour",
+            "hi": "चंडीगढ़ – शिमला – मनाली यात्रा",
+        }
+        for language, title in expected_titles.items():
+            with self.subTest(language=language):
+                response = self.client.get(
+                    f"/api/tours/chandigarh-shimla-manali/?language={language}"
+                )
+                self.assertEqual(response.status_code, 200)
+                data = response.data
+                self.assertEqual(data["title"], title)
+                self.assertEqual((data["nights"], data["days"]), (7, 8))
+                self.assertEqual(
+                    [d["slug"] for d in data["destinations"]],
+                    ["chandigarh", "shimla", "manali", "amritsar"],
+                )
+                self.assertEqual(
+                    [d["day_number"] for d in data["itinerary_days"]],
+                    list(range(1, 9)),
+                )
+                self.assertTrue(all(d["description"] for d in data["itinerary_days"]))
+                self.assertEqual(data["itinerary_days"][-1]["accommodation"], "—")
+
+        for destination in ("chandigarh", "shimla", "manali", "amritsar"):
+            response = self.client.get(f"/api/tours/?destination={destination}&language=en")
+            self.assertIn("VAI-14", [tour["code"] for tour in response.data])
 
     def test_public_endpoints_ok(self):
         for endpoint in (

@@ -80,9 +80,9 @@ const SLIDES: BannerSlide[] = [
       line1: "AMANECER EN",
       line2: "MÁRMOL ETERNO.",
       description:
-        "Contempla el incomparable Taj Mahal al alba y recorre la grandeza mogol del Triángulo de Oro.",
+        "Contempla el incomparable Taj Mahal al alba y recorre la grandeza mogol del Tríangulo Dorado.",
       location: "TAJ MAHAL, AGRA",
-      cta: "VER TRIÁNGULO DE ORO",
+      cta: "VER TRÍANGULO DORADO",
     },
     en: {
       eyebrow: "WONDER OF THE WORLD · AGRA",
@@ -284,7 +284,7 @@ const SLIDES: BannerSlide[] = [
       line1: "TRAS LA HUELLA",
       line2: "DEL TIGRE REAL.",
       description:
-        "Combina el Triángulo de Oro con safaris en Jeep o Canter por los bosques salvajes del Parque Nacional de Ranthambore.",
+        "Combina el Tríangulo Dorado con safaris en Jeep o Canter por los bosques salvajes del Parque Nacional de Ranthambore.",
       location: "RANTHAMBORE, INDIA",
       cta: "VER SAFARI DE TIGRES",
     },

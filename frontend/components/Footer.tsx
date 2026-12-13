@@ -21,11 +21,11 @@ export function Footer({ locale, settings, tours, destinations }: FooterProps) {
   const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }));
 
   const fallbackTours = [
-    { slug: "triangulo-de-oro", title: locale === "hi" ? "स्वर्ण त्रिभुज यात्रा" : locale === "en" ? "Golden Triangle" : "Triángulo de Oro" },
-    { slug: "triangulo-de-oro-varanasi", title: locale === "hi" ? "स्वर्ण त्रिभुज और वाराणसी" : locale === "en" ? "Golden Triangle with Varanasi" : "Triángulo de Oro con Varanasi" },
+    { slug: "triangulo-de-oro", title: locale === "hi" ? "स्वर्ण त्रिभुज यात्रा" : locale === "en" ? "Golden Triangle" : "Tríangulo Dorado" },
+    { slug: "triangulo-de-oro-varanasi", title: locale === "hi" ? "स्वर्ण त्रिभुज और वाराणसी" : locale === "en" ? "Golden Triangle with Varanasi" : "Tríangulo Dorado con Varanasi" },
     { slug: "viaje-clasico-mistico", title: locale === "hi" ? "क्लासिक और रहस्यमयी भारत" : locale === "en" ? "Classic & Mystical Journey" : "Viaje Clásico y Místico" },
     { slug: "majestuoso-rajasthan", title: locale === "hi" ? "शाही राजस्थान" : locale === "en" ? "Majestic Rajasthan" : "Majestuoso Rajasthan" },
-    { slug: "triangulo-de-oro-nepal", title: locale === "hi" ? "स्वर्ण त्रिभुज और नेपाल" : locale === "en" ? "Golden Triangle with Nepal" : "Triángulo de Oro con Nepal" },
+    { slug: "triangulo-de-oro-nepal", title: locale === "hi" ? "स्वर्ण त्रिभुज और नेपाल" : locale === "en" ? "Golden Triangle with Nepal" : "Tríangulo Dorado con Nepal" },
   ];
 
   const fallbackDestinations = [

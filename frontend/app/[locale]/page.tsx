@@ -43,7 +43,7 @@ export async function generateMetadata({
       ? "दिल्ली स्थित टूर ऑपरेटर। स्वर्ण त्रिभुज, वाराणसी, राजस्थान और नेपाल के प्रामाणिक सांस्कृतिक पैकेज।"
       : isEn
       ? "Delhi-based tour operator offering curated cultural journeys across the Golden Triangle, Varanasi, Rajasthan, South India, and Nepal."
-      : "Operador turístico con sede en Delhi, India. Descubre nuestros circuitos en español por el Triángulo de Oro, Varanasi, Rajastán y Nepal.",
+      : "Operador turístico con sede en Delhi, India. Descubre nuestros circuitos en español por el Tríangulo Dorado, Varanasi, Rajastán y Nepal.",
     alternates: {
       canonical: `/${locale}`,
       languages: { es: "/es", en: "/en", hi: "/hi" },

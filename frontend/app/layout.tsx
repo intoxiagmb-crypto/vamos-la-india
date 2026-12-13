@@ -18,7 +18,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Vamos a La India | Viajes Culturales por India y Nepal",
   description:
-    "Operador turístico con sede en Delhi, India. Circuitos culturales en español por el Triángulo de Oro, Varanasi, Rajastán y Nepal.",
+    "Operador turístico con sede en Delhi, India. Circuitos culturales en español por el Tríangulo Dorado, Varanasi, Rajastán y Nepal.",
 };
 
 export default function RootLayout({

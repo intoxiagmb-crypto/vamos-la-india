@@ -29,11 +29,12 @@ from tours_part1 import TOURS_PART1  # noqa: E402
 from tours_part2 import TOURS_PART2  # noqa: E402
 from tours_part3 import TOURS_PART3  # noqa: E402
 from tours_part4 import TOURS_PART4  # noqa: E402
+from tours_part5 import TOURS_PART5, HIMALAYA_DESTINATIONS  # noqa: E402
 from english_translations import seed_english_content  # noqa: E402
 
 
 class Command(BaseCommand):
-    help = "Seed Vamos a La India database with all 5 PDF tours, 14 destinations, services, add-ons, FAQs, gallery, and settings."
+    help = "Seed Vamos a La India database with tours, destinations, services, add-ons, FAQs, gallery, and settings."
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -43,7 +44,7 @@ class Command(BaseCommand):
 
         self.stdout.write("Seeding Destinations...")
         dest_map = {}
-        for item in DESTINATIONS:
+        for item in DESTINATIONS + HIMALAYA_DESTINATIONS:
             dest, _ = Destination.objects.update_or_create(
                 slug=item["slug"],
                 defaults={
@@ -56,7 +57,7 @@ class Command(BaseCommand):
                     "is_deleted": False,
                 },
             )
-            for lang in ("es", "hi"):
+            for lang in (lang for lang in ("es", "hi", "en") if lang in item):
                 tr = item[lang]
                 DestinationTranslation.objects.update_or_create(
                     destination=dest,
@@ -115,7 +116,7 @@ class Command(BaseCommand):
 
         self.stdout.write("Seeding Tours & Itineraries...")
         tour_map = {}
-        for tdata in TOURS_PART1 + TOURS_PART2 + TOURS_PART3 + TOURS_PART4:
+        for tdata in TOURS_PART1 + TOURS_PART2 + TOURS_PART3 + TOURS_PART4 + TOURS_PART5:
             tour, _ = Tour.objects.update_or_create(
                 code=tdata["code"],
                 defaults={
@@ -133,7 +134,7 @@ class Command(BaseCommand):
             )
             tour_map[tdata["slug"]] = tour
 
-            for lang in ("es", "hi"):
+            for lang in (lang for lang in ("es", "hi", "en") if lang in tdata):
                 tr = tdata[lang]
                 TourTranslation.objects.update_or_create(
                     tour=tour,
@@ -152,7 +153,7 @@ class Command(BaseCommand):
                 )
 
             TourHighlight.objects.filter(tour=tour).delete()
-            for lang in ("es", "hi"):
+            for lang in (lang for lang in ("es", "hi", "en") if lang in tdata):
                 for idx, text in enumerate(tdata[lang]["highlights"], start=1):
                     TourHighlight.objects.create(
                         tour=tour,
@@ -206,7 +207,7 @@ class Command(BaseCommand):
                         "is_deleted": False,
                     },
                 )
-                for lang in ("es", "hi"):
+                for lang in (lang for lang in ("es", "hi", "en") if lang in day_data):
                     dtr = day_data[lang]
                     ItineraryDayTranslation.objects.update_or_create(
                         itinerary=day_obj,
@@ -270,7 +271,7 @@ class Command(BaseCommand):
             language="es",
             defaults={
                 "meta_title": "Vamos a La India | Circuitos Culturales por India y Nepal",
-                "meta_description": "Operador turístico con sede en Delhi, India. Descubre nuestros circuitos en español por el Triángulo de Oro, Varanasi, Rajastán y Nepal.",
+                "meta_description": "Operador turístico con sede en Delhi, India. Descubre nuestros circuitos en español por el Tríangulo Dorado, Varanasi, Rajastán y Nepal.",
                 "canonical_path": "/es",
             },
         )
@@ -285,4 +286,4 @@ class Command(BaseCommand):
         )
 
         seed_english_content()
-        self.stdout.write(self.style.SUCCESS("Seed completed: 13 tours, 29 destinations, services, add-ons, FAQs, gallery (ES/HI/EN)."))
+        self.stdout.write(self.style.SUCCESS("Seed completed: 14 tours, 32 destinations, services, add-ons, FAQs, gallery (ES/HI/EN)."))
