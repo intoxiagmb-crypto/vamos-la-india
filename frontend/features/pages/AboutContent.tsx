@@ -13,7 +13,7 @@ export async function AboutContent({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
   const settings = await getSettings();
   const toursBase = locale === "es" ? `/${locale}/circuitos` : `/${locale}/tours`;
-  const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }));
+  const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }), locale);
 
   return (
     <div className="pb-20 bg-ivory min-h-screen">

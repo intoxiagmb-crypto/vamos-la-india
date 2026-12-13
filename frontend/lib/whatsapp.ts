@@ -115,15 +115,15 @@ export function buildWhatsAppMessage(
 
 export function buildWhatsAppUrl(
   settings: WebsiteSettingsData,
-  message: string
+  message: string,
+  locale: Locale = "es"
 ): string {
-  const digits = (settings.whatsapp_full_number || settings.whatsapp_number || "").replace(
-    /\D/g,
-    ""
-  );
+  const local = (settings.whatsapp_number || "").replace(/\D/g, "");
+  const code = (settings.whatsapp_country_code || "").replace(/\D/g, "");
+  const digits = settings.whatsapp_full_number?.replace(/\D/g, "") || (local && code && !local.startsWith(code) ? `${code}${local}` : local);
   const encoded = encodeURIComponent(message);
-  if (!digits) {
-    return `https://wa.me/?text=${encoded}`;
+  if (!/^[1-9]\d{6,14}$/.test(digits)) {
+    return locale === "es" ? "/es/contacto#contact" : `/${locale}/contact#contact`;
   }
   return `https://wa.me/${digits}?text=${encoded}`;
 }

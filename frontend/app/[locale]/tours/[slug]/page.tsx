@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: {
   return pageMetadata(locale, "tours", {
     title: `${tour.title} · ${tour.duration_label}`,
     description: tour.short_description,
-    slug, image: tour.image,
+    slug: tour.slug, image: tour.image, availableLocales: tour.available_locales || ["es"],
   });
 }
 

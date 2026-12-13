@@ -2,7 +2,7 @@ export const BRAND = "Vamos a La India";
 
 function configuredOrigin() {
   const value = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!value) return "http://localhost:3000";
+  if (!value) return "https://www.vamosalaindia.com";
   const url = new URL(value);
   if (!["https:", "http:"].includes(url.protocol) || url.username || url.password || url.pathname !== "/" || url.search || url.hash) {
     throw new Error("NEXT_PUBLIC_SITE_URL must be an http(s) origin without a path, credentials, query or fragment.");

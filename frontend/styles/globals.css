@@ -438,3 +438,8 @@
   .mobile-contact-bar { padding-inline: 10px; gap: 8px; }
   .mobile-contact-bar a { font-size: 11px; }
 }
+
+/* Keep touch targets stable when focus changes scroll a long enquiry page. */
+@media (pointer: coarse) {
+  html { scroll-behavior: auto; }
+}

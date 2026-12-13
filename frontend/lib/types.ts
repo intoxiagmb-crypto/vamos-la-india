@@ -7,6 +7,7 @@ export function parseLocale(raw?: string): Locale {
 }
 
 export interface DestinationItem {
+  available_locales?: Locale[];
   id: number;
   slug: string;
   country: string;
@@ -87,6 +88,7 @@ export interface TestimonialItem {
 }
 
 export interface TourListItem {
+  available_locales?: Locale[];
   id: number;
   code: string;
   slug: string;

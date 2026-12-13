@@ -1,3 +1,4 @@
+from apps.core.translation_availability import tour_locales
 from rest_framework import serializers
 from apps.core.models import get_translation_with_fallback
 from apps.destinations.serializers import DestinationSerializer
@@ -5,6 +6,11 @@ from .models import Tour, TourService
 
 
 class TourListSerializer(serializers.ModelSerializer):
+    available_locales = serializers.SerializerMethodField()
+
+    def get_available_locales(self, obj):
+        return tour_locales(obj)
+
     title = serializers.SerializerMethodField()
     subtitle = serializers.SerializerMethodField()
     duration_label = serializers.SerializerMethodField()
@@ -17,6 +23,7 @@ class TourListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tour
         fields = [
+            "available_locales",
             "id",
             "code",
             "slug",

@@ -6,7 +6,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(parseLocale(locale), "privacy", { noindex: true });
 }
 
-import type { Locale } from "@/lib/types";
 
 export default async function PrivacidadPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

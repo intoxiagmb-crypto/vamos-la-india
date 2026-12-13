@@ -66,3 +66,21 @@ export function tourListSchema(tours: TourListItem[], locale: Locale) {
     itemListElement: tours.map((tour, index) => ({ "@type": "ListItem", position: index + 1,
       name: tour.title, url: absoluteUrl(pagePath(locale, "tours", tour.slug)) })) };
 }
+
+export function articleSchema(locale: Locale, headline: string, description: string, dateModified: string) {
+  const url = absoluteUrl(pagePath(locale, "guide"));
+  return { "@context": "https://schema.org", "@type": "Article", "@id": `${url}#article`,
+    headline, description, inLanguage: locale, dateModified,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    author: { "@type": "Organization", "@id": organizationId, name: BRAND, url: absoluteUrl(pagePath(locale, "about")) },
+    publisher: { "@id": organizationId },
+    image: { "@type": "ImageObject", url: absoluteUrl("/images/himalaya.jpg"), caption: { es: "Cordillera del Himalaya", en: "Himalayan mountain range", hi: "हिमालय की पर्वत शृंखला" }[locale] },
+  };
+}
+
+export function detailPageSchema(locale: Locale, page: "tours" | "destinations", item: { slug: string; title?: string; name?: string; short_description?: string; description?: string }) {
+  const url = absoluteUrl(pagePath(locale, page, item.slug));
+  return { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url,
+    name: item.title || item.name, description: item.short_description || item.description, inLanguage: locale,
+    isPartOf: { "@id": websiteId }, mainEntity: { "@id": `${url}#${page === "tours" ? "trip" : "destination"}` } };
+}

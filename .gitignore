@@ -21,3 +21,7 @@ frontend/tsconfig.tsbuildinfo
 # OS & Logs
 .DS_Store
 *.log
+
+# Local browser test artifacts
+frontend/test-results/
+frontend/playwright-report/

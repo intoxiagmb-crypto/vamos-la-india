@@ -6,7 +6,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(parseLocale(locale), "terms", { noindex: true });
 }
 
-import type { Locale } from "@/lib/types";
 
 export default async function TerminosPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

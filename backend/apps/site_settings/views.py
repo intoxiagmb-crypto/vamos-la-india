@@ -106,7 +106,7 @@ class SearchView(APIView):
                 | Q(translations__short_description__icontains=q)
             )
             .distinct()
-            .prefetch_related("translations", "highlights", "destination_links__destination__translations")
+            .prefetch_related("translations", "highlights", "itinerary_days__translations", "destination_links__destination__translations")
         )
         destinations = (
             Destination.objects.filter(status=PublishStatus.PUBLISHED, is_deleted=False)

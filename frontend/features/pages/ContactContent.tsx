@@ -12,7 +12,7 @@ import { ContactInquiryForm } from "@/components/ContactInquiryForm";
 export async function ContactContent({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
   const [settings, tours] = await Promise.all([getSettings(), getTours(locale)]);
-  const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }));
+  const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }), locale);
 
   return (
     <div className="pb-20 bg-ivory min-h-screen">

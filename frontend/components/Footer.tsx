@@ -1,6 +1,7 @@
 import { pagePath } from "@/lib/routes";
 import { guideCopy } from "@/lib/seo/guide-copy";
 import Link from "next/link";
+import Image from "@/components/TravelImage";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import type { DestinationItem, Locale, TourListItem, WebsiteSettingsData } from "@/lib/types";
@@ -20,7 +21,7 @@ export function Footer({ locale, settings, tours, destinations }: FooterProps) {
   const toursBase = locale === "es" ? `${base}/circuitos` : `${base}/tours`;
   const destBase = locale === "es" ? `${base}/destinos` : `${base}/destinations`;
   const contactBase = locale === "es" ? `${base}/contacto` : `${base}/contact`;
-  const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }));
+  const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }), locale);
 
   const fallbackTours = [
     { slug: "triangulo-de-oro", title: locale === "hi" ? "स्वर्ण त्रिभुज यात्रा" : locale === "en" ? "Golden Triangle" : "Tríangulo Dorado" },
@@ -74,7 +75,10 @@ export function Footer({ locale, settings, tours, destinations }: FooterProps) {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link href={base} className="footer-logo" aria-label={settings.brand_name || t.brand}>
-              <img
+              <Image
+                width={847}
+                height={453}
+                sizes="150px"
                 src={settings.logo_url || "/images/vamos-logo-transparent.png"}
                 alt={settings.brand_name || t.brand}
                 className="h-16 w-auto max-w-full object-contain"

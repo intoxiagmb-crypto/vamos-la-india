@@ -1,9 +1,15 @@
+from apps.core.translation_availability import destination_locales
 from rest_framework import serializers
 from apps.core.models import get_translation_with_fallback
 from .models import Destination
 
 
 class DestinationSerializer(serializers.ModelSerializer):
+    available_locales = serializers.SerializerMethodField()
+
+    def get_available_locales(self, obj):
+        return destination_locales(obj)
+
     name = serializers.SerializerMethodField()
     tagline = serializers.SerializerMethodField()
     description = serializers.SerializerMethodField()
@@ -15,6 +21,7 @@ class DestinationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Destination
         fields = [
+            "available_locales",
             "id",
             "slug",
             "country",
