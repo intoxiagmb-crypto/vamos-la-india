@@ -472,7 +472,7 @@ export function HeroBannerSlider({ locale }: { locale: Locale }) {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={`${current.id}-${locale}`}
-            initial={{ opacity: 0, y: 18 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: reducedMotion ? 0 : 0.5, ease: "easeOut" }}

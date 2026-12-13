@@ -1,3 +1,5 @@
+import { StructuredData } from "@/components/StructuredData";
+import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { getDestinations, getSettings, getTours } from "@/lib/api";
@@ -26,10 +28,13 @@ export default async function LocaleLayout({
     getDestinations(locale),
   ]);
 
-  const gaId = settings.google_analytics_id || process.env.NEXT_PUBLIC_GA_ID;
+  const configuredGaId = settings.google_analytics_id || process.env.NEXT_PUBLIC_GA_ID || "";
+  const gaId = /^G-[A-Z0-9]+$/.test(configuredGaId) ? configuredGaId : "";
 
   return (
     <div lang={locale}>
+      <StructuredData data={organizationSchema(settings)} />
+      <StructuredData data={websiteSchema()} />
       {gaId && (
         <>
           <Script

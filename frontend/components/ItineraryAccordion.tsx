@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Building2, Car, ChevronDown, MapPin, Utensils } from "lucide-react";
 import type { ItineraryDayItem, Locale } from "@/lib/types";
 import { getMessages } from "@/messages";
@@ -12,6 +12,7 @@ interface ItineraryAccordionProps {
 
 export function ItineraryAccordion({ days, locale }: ItineraryAccordionProps) {
   const t = getMessages(locale);
+  const id = useId();
   const [openDays, setOpenDays] = useState<number[]>(
     days.length > 0 ? [days[0].day_number] : []
   );
@@ -63,6 +64,7 @@ export function ItineraryAccordion({ days, locale }: ItineraryAccordionProps) {
                 type="button"
                 onClick={() => toggleDay(day.day_number)}
                 aria-expanded={isOpen}
+                aria-controls={`${id}-${day.day_number}`}
                 className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-ivory/60 transition"
               >
                 <div className="flex items-center gap-4 min-w-0">
@@ -93,8 +95,7 @@ export function ItineraryAccordion({ days, locale }: ItineraryAccordionProps) {
                 />
               </button>
 
-              {isOpen && (
-                <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-ivory space-y-4">
+              <div id={`${id}-${day.day_number}`} hidden={!isOpen} className="px-5 sm:px-6 pb-6 pt-2 border-t border-ivory space-y-4">
                   <p className="text-sm sm:text-base text-charcoal/90 leading-relaxed">
                     {day.description}
                   </p>
@@ -129,7 +130,6 @@ export function ItineraryAccordion({ days, locale }: ItineraryAccordionProps) {
                     )}
                   </div>
                 </div>
-              )}
             </div>
           );
         })}

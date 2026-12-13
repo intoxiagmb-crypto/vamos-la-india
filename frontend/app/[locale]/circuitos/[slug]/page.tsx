@@ -1,28 +1,23 @@
+import { notFound } from "next/navigation";
+import { parseLocale } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import { getTourDetail } from "@/lib/api";
 import type { Locale } from "@/lib/types";
 import { TourDetailContent } from "@/features/tours/TourDetailContent";
 
-export async function generateMetadata({
-  params,
-}: {
+export async function generateMetadata({ params }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale: raw, slug } = await params;
-  const locale: Locale = raw === "hi" ? "hi" : raw === "en" ? "en" : "es";
+  const locale = parseLocale(raw);
   const tour = await getTourDetail(slug, locale);
-  if (!tour) return { title: "Circuito | Vamos a La India" };
-  return {
-    title: `${tour.title} (${tour.duration_label}) | Vamos a La India`,
+  if (!tour) notFound();
+  return pageMetadata(locale, "tours", {
+    title: `${tour.title} · ${tour.duration_label}`,
     description: tour.short_description,
-    alternates: {
-      canonical: `/${locale}/${locale === "hi" ? "tours" : "circuitos"}/${slug}`,
-      languages: {
-        es: `/es/circuitos/${slug}`,
-        hi: `/hi/tours/${slug}`,
-      },
-    },
-  };
+    slug, image: tour.image,
+  });
 }
 
 export default async function CircuitoDetailPage({

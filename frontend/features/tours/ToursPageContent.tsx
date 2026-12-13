@@ -1,3 +1,5 @@
+import { StructuredData } from "@/components/StructuredData";
+import { tourListSchema, webPageSchema } from "@/lib/seo/schema";
 import { PageHero } from "@/components/TravelDesign";
 import { Suspense } from "react";
 import { getDestinations, getSettings, getTours } from "@/lib/api";
@@ -15,6 +17,8 @@ export async function ToursPageContent({ locale }: { locale: Locale }) {
 
   return (
     <div className="pb-20 bg-ivory min-h-screen">
+      <StructuredData data={webPageSchema(locale, "tours", "CollectionPage")} />
+      <StructuredData data={tourListSchema(tours, locale)} />
       <PageHero eyebrow={t.tours.eyebrow} title={t.tours.title} description={t.tours.subtitle} image="/images/himalaya.jpg" imageAlt="" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16">
 

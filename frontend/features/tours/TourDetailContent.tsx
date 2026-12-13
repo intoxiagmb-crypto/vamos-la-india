@@ -1,3 +1,7 @@
+import { StructuredData } from "@/components/StructuredData";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { tourSchema } from "@/lib/seo/schema";
+import { pagePath } from "@/lib/routes";
 import Image from "@/components/TravelImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -53,26 +57,10 @@ export async function TourDetailContent({
     })
   );
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TouristTrip",
-    name: tour.title,
-    description: tour.short_description,
-    touristType: "Cultural Travelers",
-    itinerary: tour.itinerary_days.map((d) => ({
-      "@type": "ListItem",
-      position: d.day_number,
-      name: d.title,
-      description: d.description,
-    })),
-  };
 
   return (
     <div className="bg-ivory min-h-screen pb-20">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <StructuredData data={tourSchema(tour, locale)} />
 
       {/* HERO */}
       <section className="page-hero detail-hero scallop-edge">
@@ -116,6 +104,11 @@ export async function TourDetailContent({
         </div>
       </section>
 
+      <Breadcrumbs locale={locale} items={[
+        { name: t.nav.home, href: pagePath(locale) },
+        { name: t.nav.tours, href: toursBase },
+        { name: tour.title, href: pagePath(locale, "tours", tour.slug) },
+      ]} />
       <div className="travel-container pt-16 space-y-14">
         {/* OVERVIEW + HIGHLIGHTS */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">

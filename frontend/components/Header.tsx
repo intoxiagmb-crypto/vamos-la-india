@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, ChevronRight, Globe, Menu, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { localizedPath } from "@/lib/routes";
 import type { Locale, WebsiteSettingsData } from "@/lib/types";
 import { getMessages } from "@/messages";
 import { buildWhatsAppMessage, buildWhatsAppUrl, logWhatsAppClick } from "@/lib/whatsapp";
@@ -32,6 +33,10 @@ export function Header({ locale, settings }: HeaderProps) {
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -67,33 +72,7 @@ export function Header({ locale, settings }: HeaderProps) {
     { label: t.nav.contact, href: contactBase },
   ];
 
-  const switchLocalePath = (targetLocale: Locale) => {
-    const routeMap: Record<string, string> = {
-      circuitos: "tours",
-      tours: "circuitos",
-      destinos: "destinations",
-      destinations: "destinos",
-      experiencias: "experiences",
-      experiences: "experiencias",
-      nosotros: "about",
-      about: "nosotros",
-      galeria: "gallery",
-      gallery: "galeria",
-      contacto: "contact",
-      contact: "contacto",
-    };
-    const parts = pathname.split("/").filter(Boolean);
-    if (parts.length === 0) return `/${targetLocale}`;
-    parts[0] = targetLocale;
-    if (parts[1] && routeMap[parts[1]]) {
-      if ((targetLocale === "hi" || targetLocale === "en") && ["circuitos", "destinos", "experiencias", "nosotros", "galeria", "contacto"].includes(parts[1])) {
-        parts[1] = routeMap[parts[1]];
-      } else if (targetLocale === "es" && ["tours", "destinations", "experiences", "about", "gallery", "contact"].includes(parts[1])) {
-        parts[1] = routeMap[parts[1]];
-      }
-    }
-    return `/${parts.join("/")}`;
-  };
+  const switchLocalePath = (targetLocale: Locale) => localizedPath(pathname, targetLocale);
 
   const waUrl = buildWhatsAppUrl(
     settings,

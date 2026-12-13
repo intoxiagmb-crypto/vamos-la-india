@@ -1,3 +1,8 @@
+import { StructuredData } from "@/components/StructuredData";
+import { webPageSchema } from "@/lib/seo/schema";
+import { guideCopy } from "@/lib/seo/guide-copy";
+import { pagePath } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import Image from "@/components/TravelImage";
 import Link from "next/link";
@@ -24,31 +29,9 @@ import { FadeInSection } from "@/components/FadeInSection";
 import { HeroSearchBar } from "@/components/HeroSearchBar";
 import { HeroBannerSlider } from "@/components/HeroBannerSlider";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: raw } = await params;
-  const locale: Locale = parseLocale(raw);
-  const isHi = locale === "hi";
-  const isEn = locale === "en";
-  return {
-    title: isHi
-      ? "Vamos a La India | भारत और नेपाल की सांस्कृतिक यात्राएँ"
-      : isEn
-      ? "Vamos a La India | Cultural Tours in India & Nepal"
-      : "Vamos a La India | Circuitos Culturales por India y Nepal",
-    description: isHi
-      ? "दिल्ली स्थित टूर ऑपरेटर। स्वर्ण त्रिभुज, वाराणसी, राजस्थान और नेपाल के प्रामाणिक सांस्कृतिक पैकेज।"
-      : isEn
-      ? "Delhi-based tour operator offering curated cultural journeys across the Golden Triangle, Varanasi, Rajasthan, South India, and Nepal."
-      : "Operador turístico con sede en Delhi, India. Descubre nuestros circuitos en español por el Tríangulo Dorado, Varanasi, Rajastán y Nepal.",
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { es: "/es", en: "/en", hi: "/hi" },
-    },
-  };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMetadata(parseLocale(locale), "home");
 }
 
 export default async function HomePage({
@@ -119,7 +102,13 @@ export default async function HomePage({
 
   return (
     <div className="bg-ivory">
+      <StructuredData data={webPageSchema(locale, "home")} />
       <HeroBannerSlider locale={locale} />
+      <section className="travel-container py-12">
+        <h2 className="font-serif text-2xl mb-4">{locale === "es" ? "Tu operador turístico en Delhi para India y Nepal" : locale === "hi" ? "भारत और नेपाल यात्रा के लिए दिल्ली स्थित टूर ऑपरेटर" : "Your Delhi-based tour operator for India and Nepal"}</h2>
+        <p className="max-w-4xl leading-relaxed text-muted">{guideCopy[locale].identity}</p>
+        <Link className="inline-block mt-5 underline underline-offset-4 font-semibold" href={pagePath(locale, "guide")}>{guideCopy[locale].link}</Link>
+      </section>
 
       <div id="explore" className="travel-container search-section">
         <HeroSearchBar locale={locale} destinations={destinations} />

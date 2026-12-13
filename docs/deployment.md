@@ -28,3 +28,9 @@
   - `NEXT_PUBLIC_SITE_URL=https://www.vamosalaindia.com`
   - `NEXT_PUBLIC_GA_ID` (optional)
 - Build command: `npm run build`
+
+## Search visibility configuration
+
+Read [the SEO launch plan](seo-launch-plan.md) before publishing. Confirm the real canonical domain; the domain above is an example, not verified ownership. Set `NEXT_PUBLIC_SITE_URL` and `SEO_INDEXABLE=true` in the **frontend production** environment and rebuild. Keep indexing disabled locally and on preview hosts. Add Search Console/Bing ownership tokens if using HTML verification, then verify ownership and submit `/sitemap.xml` in those services. Business contact settings must be populated in the production CMS.
+
+The frontend bundles its fonts locally and can use `NEXT_DIST_DIR=.next-seo-check` for isolated build verification without replacing the running development server's `.next` output.

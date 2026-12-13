@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { FAQItem } from "@/lib/types";
 
 export function FaqAccordion({ faqs }: { faqs: FAQItem[] }) {
+  const id = useId();
   const [openId, setOpenId] = useState<number | null>(faqs[0]?.id ?? null);
 
   return (
@@ -20,6 +21,7 @@ export function FaqAccordion({ faqs }: { faqs: FAQItem[] }) {
               type="button"
               onClick={() => setOpenId(isOpen ? null : faq.id)}
               aria-expanded={isOpen}
+              aria-controls={`${id}-${faq.id}`}
               className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-ivory/60 transition"
             >
               <span className="font-serif font-semibold text-base sm:text-lg text-charcoal">
@@ -31,11 +33,9 @@ export function FaqAccordion({ faqs }: { faqs: FAQItem[] }) {
                 }`}
               />
             </button>
-            {isOpen && (
-              <div className="px-6 pb-5 pt-1 text-sm text-muted leading-relaxed border-t border-ivory">
+            <div id={`${id}-${faq.id}`} hidden={!isOpen} className="px-6 pb-5 pt-1 text-sm text-muted leading-relaxed border-t border-ivory">
                 {faq.answer}
               </div>
-            )}
           </div>
         );
       })}

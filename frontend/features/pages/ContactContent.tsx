@@ -1,3 +1,5 @@
+import { StructuredData } from "@/components/StructuredData";
+import { webPageSchema } from "@/lib/seo/schema";
 import { PageHero } from "@/components/TravelDesign";
 import { Mail, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -14,6 +16,7 @@ export async function ContactContent({ locale }: { locale: Locale }) {
 
   return (
     <div className="pb-20 bg-ivory min-h-screen">
+      <StructuredData data={webPageSchema(locale, "contact", "ContactPage")} />
       <PageHero eyebrow={t.contact.eyebrow} title={t.contact.title} description={t.contact.subtitle} image="/images/himalaya.jpg" imageAlt="" />
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pt-16">
 

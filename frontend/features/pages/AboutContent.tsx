@@ -1,3 +1,5 @@
+import { StructuredData } from "@/components/StructuredData";
+import { webPageSchema } from "@/lib/seo/schema";
 import Image from "@/components/TravelImage";
 import { PageHero, TravelStamp } from "@/components/TravelDesign";
 import Link from "next/link";
@@ -15,6 +17,7 @@ export async function AboutContent({ locale }: { locale: Locale }) {
 
   return (
     <div className="pb-20 bg-ivory min-h-screen">
+      <StructuredData data={webPageSchema(locale, "about", "AboutPage")} />
       <PageHero eyebrow={t.intro.eyebrow} title={t.intro.title} image="/images/himalaya.jpg" imageAlt="" />
       <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-16 space-y-12">
 

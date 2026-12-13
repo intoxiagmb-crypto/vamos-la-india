@@ -1,0 +1,9 @@
+check_date,days_since_launch,source,country,language,device,page_or_query,metric,value,notes
+,,Search Console,,es,,Priority pages,indexed_url_count,,Baseline not measured
+,,Search Console,,es,,Non-branded queries,impressions,,Baseline not measured
+,,Search Console,,es,,Non-branded queries,clicks,,Baseline not measured
+,,Search Console,,es,,Vamos a La India,average_position,,Record country and device
+,,GA4 or enquiry records,,,,WhatsApp/contact,qualified_enquiries,,Verify actual tracking first
+,,PageSpeed Insights,,,,Homepage,LCP_ms,,Not measured
+,,PageSpeed Insights,,,,Tour detail,CLS,,Not measured
+,,Manual AI search check,,es,,Specific travel query,cited_page_url,,Record exact prompt and date; results vary

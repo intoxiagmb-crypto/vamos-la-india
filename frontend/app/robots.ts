@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
+import { INDEXABLE, absoluteUrl } from "@/lib/seo/config";
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  if (!INDEXABLE) return { rules: { userAgent: "*", disallow: "/" } };
+  const disallow = ["/api/", "/admin/"];
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    rules: [
+      { userAgent: "*", allow: "/", disallow },
+      { userAgent: "OAI-SearchBot", allow: "/", disallow },
+    ],
+    sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

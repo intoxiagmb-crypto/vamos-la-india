@@ -1,3 +1,7 @@
+import { StructuredData } from "@/components/StructuredData";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { destinationSchema } from "@/lib/seo/schema";
+import { pagePath } from "@/lib/routes";
 import Image from "@/components/TravelImage";
 import { notFound } from "next/navigation";
 import { ExternalLink, MapPin, MessageCircle } from "lucide-react";
@@ -33,6 +37,7 @@ export async function DestinationDetailContent({
 
   return (
     <div className="bg-ivory min-h-screen pb-20">
+      <StructuredData data={destinationSchema(dest, locale)} />
       <section className="page-hero detail-hero scallop-edge">
         <Image
           src={dest.image}
@@ -56,6 +61,11 @@ export async function DestinationDetailContent({
         </div>
       </section>
 
+      <Breadcrumbs locale={locale} items={[
+        { name: t.nav.home, href: pagePath(locale) },
+        { name: t.nav.destinations, href: pagePath(locale, "destinations") },
+        { name: dest.name, href: pagePath(locale, "destinations", dest.slug) },
+      ]} />
       <div className="travel-container pt-16 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 bg-white rounded-xl p-6 sm:p-8 border border-plum/20 shadow-soft space-y-5">

@@ -1,3 +1,5 @@
+import { pagePath } from "@/lib/routes";
+import { guideCopy } from "@/lib/seo/guide-copy";
 import Link from "next/link";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
@@ -50,6 +52,7 @@ export function Footer({ locale, settings, tours, destinations }: FooterProps) {
     { href: locale === "es" ? `${base}/experiencias` : `${base}/experiences`, label: t.nav.experiences },
     { href: locale === "es" ? `${base}/galeria` : `${base}/gallery`, label: t.nav.gallery },
     { href: contactBase, label: t.nav.contact },
+    { href: pagePath(locale, "guide"), label: guideCopy[locale].link },
   ];
 
   return (
