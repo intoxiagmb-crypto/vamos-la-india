@@ -9,6 +9,7 @@ export const routeSegments = {
   about: { es: "nosotros", en: "about", hi: "about" },
   gallery: { es: "galeria", en: "gallery", hi: "gallery" },
   contact: { es: "contacto", en: "contact", hi: "contact" },
+  blog: { es: "blog", en: "blog", hi: "blog" },
   guide: { es: "guia-de-viaje", en: "travel-guide", hi: "travel-guide" },
   privacy: { es: "legal/privacidad", en: "legal/privacidad", hi: "legal/privacidad" },
   terms: { es: "legal/terminos", en: "legal/terminos", hi: "legal/terminos" },

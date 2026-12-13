@@ -63,6 +63,9 @@ export function Header({ locale, settings }: HeaderProps) {
   const galleryBase = locale === "es" ? `${base}/galeria` : `${base}/gallery`;
   const contactBase = locale === "es" ? `${base}/contacto` : `${base}/contact`;
 
+  const blogBase = `${base}/blog`;
+  const blogLabel = locale === "hi" ? "ब्लॉग" : "Blog";
+
   const navItems = [
     { label: t.nav.home, href: base },
     { label: t.nav.about, href: aboutBase },
@@ -70,6 +73,7 @@ export function Header({ locale, settings }: HeaderProps) {
     { label: t.nav.destinations, href: destBase },
     { label: t.nav.experiences, href: expBase },
     { label: t.nav.gallery, href: galleryBase },
+    { label: blogLabel, href: blogBase },
     { label: t.nav.contact, href: contactBase },
   ];
 
@@ -105,6 +109,7 @@ export function Header({ locale, settings }: HeaderProps) {
           <nav className="header-links !flex-none" aria-label={t.mobile.moreInfo}>
             <Link href={aboutBase} aria-current={active(aboutBase) ? "page" : undefined}>{t.nav.about}</Link>
             <Link href={galleryBase} aria-current={active(galleryBase) ? "page" : undefined}>{t.nav.gallery}</Link>
+            <Link href={blogBase} aria-current={active(blogBase) ? "page" : undefined}>{blogLabel}</Link>
           </nav>
           <div className="header-language">
             <Globe size={13} aria-hidden="true" />

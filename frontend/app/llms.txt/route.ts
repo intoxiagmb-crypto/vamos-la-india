@@ -4,7 +4,7 @@ import { locales, pagePath } from "@/lib/routes";
 export function GET() {
   const lines = [`# ${BRAND}`, "", "> Cultural tours in India and Nepal. Published itineraries are proposals; availability and services require written confirmation.", "", "## Planning and tours", ""];
   for (const locale of locales) {
-    for (const page of ["home", "guide", "tours", "destinations", "contact"] as const) {
+    for (const page of ["home", "guide", "blog", "tours", "destinations", "contact"] as const) {
       lines.push(`- [${locale}: ${page}](${absoluteUrl(pagePath(locale, page))})`);
     }
   }
