@@ -11,7 +11,7 @@ export function ContactSection({ locale, settings, tours }: {
   tours: TourListItem[];
 }) {
   const t = getMessages(locale).contact;
-  const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }));
+  const waUrl = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }), locale);
 
   return (
     <section id="contact" className="contact-section" aria-labelledby="contact-section-heading" lang={locale}>

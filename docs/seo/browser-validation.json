@@ -1,0 +1,40 @@
+{
+  "stats": {
+    "startTime": "2026-12-13T20:18:25.484Z",
+    "duration": 4209.305,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "es: mobile layout, menu and rendered guide",
+      "status": "passed"
+    },
+    {
+      "title": "en: mobile layout, menu and rendered guide",
+      "status": "passed"
+    },
+    {
+      "title": "hi: mobile layout, menu and rendered guide",
+      "status": "passed"
+    },
+    {
+      "title": "consent, sanitized SPA page views and enquiry handoffs",
+      "status": "passed"
+    },
+    {
+      "title": "tour enquiry is an attempt, with no customer values in analytics",
+      "status": "passed"
+    },
+    {
+      "title": "desktop region page preserves layout and related routes",
+      "status": "passed"
+    },
+    {
+      "title": "CMS removal does not resurrect a bundled tour",
+      "status": "passed"
+    }
+  ]
+}

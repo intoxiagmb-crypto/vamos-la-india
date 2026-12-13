@@ -15,7 +15,7 @@ const config: Config = {
         petal: "#F5B9D6",
         ivory: "#FFF9EF",
         charcoal: "#30213F",
-        muted: "#716779",
+        muted: "#665A70",
       },
       fontFamily: {
         serif: ["var(--font-display)", "Georgia", "serif"],

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import Image from "@/components/TravelImage";
 import Link from "next/link";
-import { ArrowUpRight, Car, CheckCircle2, Compass, Globe, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, Car, CheckCircle2, Compass, Globe, ShieldCheck, Sparkles } from "lucide-react";
 import { SectionHeading, TravelStamp } from "@/components/TravelDesign";
 import {
   getAddons,
@@ -63,7 +63,7 @@ export default async function HomePage({
   const generalWaUrl = buildWhatsAppUrl(
     settings,
     buildWhatsAppMessage(settings, { locale })
-  );
+  , locale);
 
   const featuredDestinations = destinations.slice(0, 4);
 
@@ -129,7 +129,7 @@ export default async function HomePage({
             {featuredDestinations.map((dest, index) => (
               <Link key={dest.slug} href={`${destBase}/${dest.slug}`} className="destination-postcard group">
                 <div className="destination-postcard-image">
-                  <Image src={dest.image} alt={dest.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <Image src={dest.image} alt={dest.name} fill sizes="(max-width: 640px) 42vw, (max-width: 1024px) 45vw, 22vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   <span className="absolute top-3 left-3 text-[10px] font-bold bg-ivory text-plum px-2 py-1 border border-plum">{String(index + 1).padStart(2, "0")} / {dest.country}</span>
                 </div>
                 <div className="destination-postcard-copy"><div><h3>{dest.name}</h3><p>{dest.tours_count} {t.destinations.toursCount}</p></div><ArrowUpRight /></div>

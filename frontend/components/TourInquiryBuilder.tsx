@@ -47,7 +47,7 @@ export function TourInquiryBuilder({
     customerMessage: extraMessage.trim() || undefined,
   });
 
-  const waUrl = buildWhatsAppUrl(settings, previewMessage);
+  const waUrl = buildWhatsAppUrl(settings, previewMessage, locale);
 
   const formatAddonPrice = (addon: AddonItem) => {
     if (!addon.price) return t.tourDetail.consultPrice;
@@ -219,7 +219,9 @@ export function TourInquiryBuilder({
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => logWhatsAppClick(tour.slug, locale, "tour-detail-builder")}
+            data-tour-slug={tour.slug}
+            data-inquiry-source="tour-detail-builder"
+            onClick={() => { if (waUrl.startsWith("https://wa.me/")) logWhatsAppClick(tour.slug, locale, "tour-detail-builder"); }}
             className="inline-flex items-center justify-center gap-2 bg-plum hover:bg-plum-dark text-white px-7 py-3.5 rounded-full font-semibold text-sm shadow-md transition shrink-0"
           >
             <MessageCircle className="w-4 h-4 text-lime" />

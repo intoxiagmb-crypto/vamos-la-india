@@ -1,11 +1,15 @@
+import { TranslationNotice } from "@/components/TranslationNotice";
+import { detailPageSchema } from "@/lib/seo/schema";
 import { StructuredData } from "@/components/StructuredData";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { destinationSchema } from "@/lib/seo/schema";
 import { pagePath } from "@/lib/routes";
+import Link from "next/link";
+import { regionMembers } from "@/lib/seo/regions";
 import Image from "@/components/TravelImage";
 import { notFound } from "next/navigation";
 import { ExternalLink, MapPin, MessageCircle } from "lucide-react";
-import { getDestinationDetail, getSettings, getTours } from "@/lib/api";
+import { getDestinationDetail, getDestinations, getSettings, getTours } from "@/lib/api";
 import type { Locale } from "@/lib/types";
 import { getMessages } from "@/messages";
 import { buildWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -19,10 +23,11 @@ export async function DestinationDetailContent({
   locale: Locale;
 }) {
   const t = getMessages(locale);
-  const [dest, tours, settings] = await Promise.all([
+  const [dest, tours, settings, destinations] = await Promise.all([
     getDestinationDetail(slug, locale),
     getTours(locale, { destination: slug }),
     getSettings(),
+    getDestinations(locale),
   ]);
 
   if (!dest) notFound();
@@ -33,10 +38,11 @@ export async function DestinationDetailContent({
       locale,
       customerMessage: `${dest.name} (${dest.country})`,
     })
-  );
+  , locale);
 
   return (
     <div className="bg-ivory min-h-screen pb-20">
+      <StructuredData data={detailPageSchema(locale, "destinations", dest)} />
       <StructuredData data={destinationSchema(dest, locale)} />
       <section className="page-hero detail-hero scallop-edge">
         <Image
@@ -61,6 +67,7 @@ export async function DestinationDetailContent({
         </div>
       </section>
 
+      <TranslationNotice locale={locale} available={dest.available_locales || ["es"]} page="destinations" slug={slug} />
       <Breadcrumbs locale={locale} items={[
         { name: t.nav.home, href: pagePath(locale) },
         { name: t.nav.destinations, href: pagePath(locale, "destinations") },
@@ -100,7 +107,7 @@ export async function DestinationDetailContent({
               <p className="text-sm text-muted mb-4 flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-plum" />
                 <span>
-                  {dest.tours_count} {t.destinations.toursCount}
+                  {tours.length} {t.destinations.toursCount}
                 </span>
               </p>
               {dest.map_url && (
@@ -127,6 +134,10 @@ export async function DestinationDetailContent({
           </div>
         </div>
 
+        <nav aria-label={t.nav.destinations} className="paper-panel flex flex-wrap gap-4">
+          {destinations.filter((item) => regionMembers[slug]?.includes(item.slug) || regionMembers[item.slug]?.includes(slug)).map((item) => <Link className="underline" key={item.slug} href={pagePath(locale, "destinations", item.slug)}>{item.name}</Link>)}
+          <Link className="underline" href={pagePath(locale, "guide")}>{locale === "hi" ? "यात्रा की तैयारी" : locale === "es" ? "Prepara tu viaje" : "Plan your trip"}</Link>
+        </nav>
         {tours.length > 0 && (
           <section>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal mb-6">

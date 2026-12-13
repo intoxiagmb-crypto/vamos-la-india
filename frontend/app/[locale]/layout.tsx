@@ -1,7 +1,7 @@
 import { StructuredData } from "@/components/StructuredData";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { notFound } from "next/navigation";
-import Script from "next/script";
+import { Analytics } from "@/components/Analytics";
 import { getDestinations, getSettings, getTours } from "@/lib/api";
 import type { Locale } from "@/lib/types";
 import { TravelRibbon } from "@/components/TravelDesign";
@@ -28,24 +28,13 @@ export default async function LocaleLayout({
     getDestinations(locale),
   ]);
 
-  const configuredGaId = settings.google_analytics_id || process.env.NEXT_PUBLIC_GA_ID || "";
+  const configuredGaId = process.env.NEXT_PUBLIC_GA_ID || settings.google_analytics_id || "";
   const gaId = /^G-[A-Z0-9]+$/.test(configuredGaId) ? configuredGaId : "";
 
   return (
     <div lang={locale}>
       <StructuredData data={organizationSchema(settings)} />
       <StructuredData data={websiteSchema()} />
-      {gaId && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-            strategy="afterInteractive"
-          />
-          <Script id="ga-init" strategy="afterInteractive">
-            {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
-          </Script>
-        </>
-      )}
       <a href="#main-content" className="skip-link">{locale === "hi" ? "मुख्य सामग्री पर जाएं" : locale === "en" ? "Skip to content" : "Saltar al contenido"}</a>
       <TravelRibbon locale={locale} />
       <Header locale={locale} settings={settings} />
@@ -56,6 +45,7 @@ export default async function LocaleLayout({
         tours={tours}
         destinations={destinations}
       />
+      {gaId && <Analytics measurementId={gaId} locale={locale} />}
       <FloatingWhatsApp locale={locale} settings={settings} />
     </div>
   );

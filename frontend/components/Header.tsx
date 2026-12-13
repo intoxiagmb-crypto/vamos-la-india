@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "@/components/TravelImage";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, ChevronRight, Globe, Menu, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -77,7 +78,7 @@ export function Header({ locale, settings }: HeaderProps) {
   const waUrl = buildWhatsAppUrl(
     settings,
     buildWhatsAppMessage(settings, { locale })
-  );
+  , locale);
 
   const isLegal = pathname.includes("/legal/");
   const active = (href: string) => href === base ? pathname === base : pathname.startsWith(href);
@@ -91,7 +92,10 @@ export function Header({ locale, settings }: HeaderProps) {
           ))}
         </nav>
         <Link href={base} className="brand-wordmark" aria-label={settings.brand_name || t.brand}>
-          <img
+          <Image
+                width={847}
+                height={453}
+                sizes="150px"
             src={settings.logo_url || "/images/vamos-logo-transparent.png"}
             alt={settings.brand_name || t.brand}
             className="h-14 sm:h-[72px] w-auto object-contain drop-shadow-sm"
@@ -148,7 +152,7 @@ export function Header({ locale, settings }: HeaderProps) {
         </div>
         <div className="mobile-menu-contact">
           <Link href={contactBase} onClick={() => setMobileOpen(false)}>{t.mobile.planTrip}<ArrowUpRight size={18} aria-hidden="true" /></Link>
-          <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => { logWhatsAppClick(undefined, locale, "mobile-header"); setMobileOpen(false); }}>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => { if (waUrl.startsWith("https://wa.me/")) logWhatsAppClick(undefined, locale, "mobile-header"); setMobileOpen(false); }}>
             <WhatsAppIcon className="h-5 w-5 shrink-0" />{t.nav.whatsappCta}
           </a>
         </div>

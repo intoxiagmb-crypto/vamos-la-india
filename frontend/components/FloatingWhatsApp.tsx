@@ -14,7 +14,7 @@ interface FloatingWhatsAppProps {
 
 export function FloatingWhatsApp({ locale, settings }: FloatingWhatsAppProps) {
   const t = getMessages(locale);
-  const url = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }));
+  const url = buildWhatsAppUrl(settings, buildWhatsAppMessage(settings, { locale }), locale);
 
   return (
     <>
@@ -23,7 +23,7 @@ export function FloatingWhatsApp({ locale, settings }: FloatingWhatsAppProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t.nav.whatsappCta}
-        onClick={() => logWhatsAppClick(undefined, locale, "floating-button")}
+        onClick={() => { if (url.startsWith("https://wa.me/")) logWhatsAppClick(undefined, locale, "floating-button"); }}
         className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 bg-lime hover:bg-ivory text-plum border border-plum px-5 py-3.5 rounded-full shadow-soft transition-transform hover:scale-105 font-semibold text-sm"
       >
         <WhatsAppIcon className="w-6 h-6 shrink-0" />
@@ -38,7 +38,7 @@ export function FloatingWhatsApp({ locale, settings }: FloatingWhatsAppProps) {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => logWhatsAppClick(undefined, locale, "mobile-sticky")}
+          onClick={() => { if (url.startsWith("https://wa.me/")) logWhatsAppClick(undefined, locale, "mobile-sticky"); }}
           className="mobile-whatsapp"
         >
           <WhatsAppIcon className="w-5 h-5 shrink-0" />

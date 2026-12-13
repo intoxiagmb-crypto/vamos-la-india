@@ -27,11 +27,11 @@ export function TourCard({ tour, locale, settings }: TourCardProps) {
       tourCode: tour.code,
       duration: tour.duration_label,
     })
-  );
+  , locale);
 
   return (
     <article className="tour-card group">
-      <Link href={detailUrl} className="tour-card-image" aria-label={tour.title}>
+      <Link href={detailUrl} className="tour-card-image" aria-label={`${tour.code} ${tour.duration_label}: ${tour.title}`}>
         <Image src={tour.image || "/images/himalaya.jpg"} alt={tour.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
         <span className="tour-code">{tour.code}</span>
         <span className="tour-duration"><Clock size={12} />{tour.duration_label}</span>
@@ -43,7 +43,7 @@ export function TourCard({ tour, locale, settings }: TourCardProps) {
         {tour.highlights.length > 0 && <ul className="flex flex-wrap gap-1.5 mb-6">{tour.highlights.slice(0, 2).map((hl) => <li key={hl} className="text-[9px] border border-plum/15 rounded-full px-2.5 py-1 max-w-full truncate">{hl}</li>)}</ul>}
         <div className="tour-card-actions">
           <Link href={detailUrl} className="inline-flex items-center gap-2">{t.tours.viewDetails}<ArrowUpRight size={16} /></Link>
-          <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => logWhatsAppClick(tour.slug, locale, "tour-card")} className="inline-flex items-center gap-2 bg-plum text-ivory rounded-full px-3 py-2.5" aria-label={`${t.tours.inquireWhatsapp}: ${tour.title}`}><WhatsAppIcon className="w-4 h-4 shrink-0" /><span>{t.mobile.inquire}</span></a>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" data-tour-slug={tour.slug} data-inquiry-source="tour-card" onClick={() => { if (waUrl.startsWith("https://wa.me/")) logWhatsAppClick(tour.slug, locale, "tour-card"); }} className="inline-flex items-center gap-2 bg-plum text-ivory rounded-full px-3 py-2.5" aria-label={`${t.mobile.inquire}: ${tour.title}`}><WhatsAppIcon className="w-4 h-4 shrink-0" /><span>{t.mobile.inquire}</span></a>
         </div>
       </div>
     </article>

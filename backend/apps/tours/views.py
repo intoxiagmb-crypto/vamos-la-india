@@ -16,6 +16,7 @@ class TourListView(generics.ListAPIView):
             .prefetch_related(
                 "translations",
                 "highlights",
+                "itinerary_days__translations",
                 "destination_links__destination__translations",
             )
         )

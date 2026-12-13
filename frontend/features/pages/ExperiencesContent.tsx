@@ -62,7 +62,7 @@ export async function ExperiencesContent({ locale }: { locale: Locale }) {
                   locale,
                   customerMessage: addon.name,
                 })
-              );
+              , locale);
               return (
                 <div
                   key={addon.id}

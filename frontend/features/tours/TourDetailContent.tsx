@@ -1,3 +1,5 @@
+import { TranslationNotice } from "@/components/TranslationNotice";
+import { detailPageSchema } from "@/lib/seo/schema";
 import { StructuredData } from "@/components/StructuredData";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { tourSchema } from "@/lib/seo/schema";
@@ -55,11 +57,12 @@ export async function TourDetailContent({
       tourCode: tour.code,
       duration: tour.duration_label,
     })
-  );
+  , locale);
 
 
   return (
     <div className="bg-ivory min-h-screen pb-20">
+      <StructuredData data={detailPageSchema(locale, "tours", tour)} />
       <StructuredData data={tourSchema(tour, locale)} />
 
       {/* HERO */}
@@ -104,6 +107,7 @@ export async function TourDetailContent({
         </div>
       </section>
 
+      <TranslationNotice locale={locale} available={tour.available_locales || ["es"]} page="tours" slug={slug} />
       <Breadcrumbs locale={locale} items={[
         { name: t.nav.home, href: pagePath(locale) },
         { name: t.nav.tours, href: toursBase },

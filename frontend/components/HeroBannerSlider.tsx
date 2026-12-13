@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "@/components/TravelImage";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
@@ -415,7 +416,7 @@ export function HeroBannerSlider({ locale }: { locale: Locale }) {
       }}
     >
       {/* Animated Ken Burns Background */}
-      <AnimatePresence mode="sync">
+      <AnimatePresence mode="sync" initial={false}>
         <motion.div
           key={current.id}
           initial={{ opacity: 0, scale: 1.06 }}
@@ -424,7 +425,11 @@ export function HeroBannerSlider({ locale }: { locale: Locale }) {
           transition={{ duration: reducedMotion ? 0 : 1.15, ease: "easeOut" }}
           className="absolute inset-0"
         >
-          <img
+          <Image
+            fill
+            sizes="100vw"
+            quality={60}
+            priority={index === 0}
             src={current.image}
             alt={copy.location}
             fetchPriority={index === 0 ? "high" : "auto"}

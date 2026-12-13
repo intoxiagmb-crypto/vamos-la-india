@@ -1,0 +1,497 @@
+{
+  "note": "Incomplete translations remain accessible but must not appear in hreflang or sitemap. This detects copied prose, not translation quality.",
+  "issues": [
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "triangulo-de-oro",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "triangulo-de-oro-varanasi",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "viaje-clasico-mistico",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "majestuoso-rajasthan",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "triangulo-de-oro-nepal",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "triangulo-de-oro-amritsar",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "triangulo-de-oro-yoga-meditacion",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "safari-de-los-tigres",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "viaje-por-india-increible",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "viaje-norte-centro-varanasi",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "descubrir-esencia-de-la-india",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "real-rajasthan",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "language": "en",
+      "type": "tour",
+      "slug": "grandes-templos-con-playas",
+      "copied_days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "delhi",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "agra",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "jaipur",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "fatehpur-sikri",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "varanasi",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "orchha",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "khajuraho",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "mandawa",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "bikaner",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "jaisalmer",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "jodhpur",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "ranakpur",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "udaipur",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "kathmandu",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "amritsar",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "haridwar",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "rishikesh",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "ranthambore",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "mumbai",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "aurangabad",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "chennai",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "mahabalipuram",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "pondicherry",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "thanjavur",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "madurai",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "thekkady",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "alleppey",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "marari",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    },
+    {
+      "language": "en",
+      "type": "destination",
+      "slug": "cochin",
+      "copied_fields": [
+        "history",
+        "attractions_summary"
+      ]
+    }
+  ]
+}

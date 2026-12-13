@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const title = locale === "es" ? `Viajes a ${destination.name}: lugares y circuitos`
     : locale === "hi" ? `${destination.name}: पर्यटन स्थल और टूर`
     : `${destination.name} Tours & Places to Visit`;
-  return pageMetadata(locale, "destinations", { title, description: destination.description, slug, image: destination.image });
+  return pageMetadata(locale, "destinations", { title, description: destination.description, slug: destination.slug, image: destination.image, availableLocales: destination.available_locales || ["es"] });
 }
 
 import type { Locale } from "@/lib/types";

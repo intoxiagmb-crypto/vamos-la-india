@@ -1,5 +1,7 @@
 # Vamos a La India — SEO, GEO and AEO launch plan
 
+> Historical 13 December baseline. Superseded by the [14 December audit](seo/audit.md), [deployment report](seo/deployment-report.md) and [90-day plan](seo/90-day-plan.md). In particular, the earlier 162-URL sitemap and complete-English assumptions do not apply after translation validation.
+
 Prepared 13 December 2026. The 15-day schedule begins when the production site is live and ownership access is available. It is an execution and measurement window, not a promise of first place in Google, ChatGPT or any other search experience.
 
 ## What is implemented

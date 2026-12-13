@@ -1,3 +1,4 @@
+import { regionDestinations, regionMembers } from "./seo/regions";
 import type {
   AddonItem,
   DestinationItem,
@@ -9,6 +10,7 @@ import type {
   TourListItem,
   WebsiteSettingsData,
 } from "./types";
+import { fallbackLocales } from "./seo/translation-availability";
 import fallbackJson from "./fallback-data.json";
 
 const API_BASE =
@@ -26,14 +28,21 @@ type FallbackLocaleData = {
 const fallbackMap = fallbackJson as unknown as Record<Locale, FallbackLocaleData>;
 
 function getFallback(locale: Locale): FallbackLocaleData {
-  return fallbackMap[locale] || fallbackMap.es;
+  const data = fallbackMap[locale] || fallbackMap.es;
+  return { ...data,
+    tours: data.tours.map((tour) => ({ ...tour, available_locales: fallbackLocales(fallbackMap, "tourDetails", tour.slug) })),
+    tourDetails: Object.fromEntries(Object.entries(data.tourDetails).map(([slug, tour]) => [slug, { ...tour, available_locales: fallbackLocales(fallbackMap, "tourDetails", slug) }])),
+    destinations: data.destinations.map((destination) => ({ ...destination, available_locales: fallbackLocales(fallbackMap, "destinations", destination.slug) })),
+  };
 }
 
-async function fetchJson<T>(path: string, fallback: T): Promise<T> {
+async function fetchJson<T>(path: string, fallback: T, missing: T = fallback): Promise<T> {
   try {
     const res = await fetch(`${API_BASE}${path}`, {
-      next: { revalidate: 30 },
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(5000),
     });
+    if (res.status === 404 || res.status === 410) return missing;
     if (!res.ok) return fallback;
     return (await res.json()) as T;
   } catch {
@@ -45,6 +54,11 @@ export async function getTours(
   locale: Locale,
   params?: Record<string, string>
 ): Promise<TourListItem[]> {
+  if (params?.destination && regionMembers[params.destination]) {
+    const members = regionMembers[params.destination];
+    const rest = { ...params }; delete rest.destination;
+    return (await getTours(locale, rest)).filter((tour) => tour.destinations.some((destination) => members.includes(destination.slug)));
+  }
   const qs = new URLSearchParams({ language: locale, ...(params || {}) });
   let fb = getFallback(locale).tours;
   if (params?.destination) {
@@ -52,7 +66,7 @@ export async function getTours(
       t.destinations.some((d) => d.slug === params.destination)
     );
   }
-  return fetchJson<TourListItem[]>(`/tours/?${qs.toString()}`, fb);
+  return fetchJson<TourListItem[]>(`/tours/?${qs.toString()}`, fb, []);
 }
 
 export async function getTourDetail(
@@ -62,26 +76,29 @@ export async function getTourDetail(
   const fb = getFallback(locale).tourDetails[slug] || null;
   return fetchJson<TourDetailItem | null>(
     `/tours/${encodeURIComponent(slug)}/?language=${locale}`,
-    fb
+    fb, null
   );
 }
 
 export async function getDestinations(locale: Locale): Promise<DestinationItem[]> {
-  return fetchJson<DestinationItem[]>(
+  const items = await fetchJson<DestinationItem[]>(
     `/destinations/?language=${locale}`,
-    getFallback(locale).destinations
+    getFallback(locale).destinations, []
   );
+  return [...items, ...regionDestinations(locale).filter((region) => !items.some((item) => item.slug === region.slug))];
 }
 
 export async function getDestinationDetail(
   slug: string,
   locale: Locale
 ): Promise<DestinationItem | null> {
+  const region = regionDestinations(locale).find((item) => item.slug === slug);
+  if (region) return region;
   const fb =
     getFallback(locale).destinations.find((d) => d.slug === slug) || null;
   return fetchJson<DestinationItem | null>(
     `/destinations/${encodeURIComponent(slug)}/?language=${locale}`,
-    fb
+    fb, null
   );
 }
 

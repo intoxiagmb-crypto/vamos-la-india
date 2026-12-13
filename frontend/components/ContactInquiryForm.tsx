@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { useId, useRef, useState } from "react";
 import type { FormEvent, InputHTMLAttributes } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
@@ -22,6 +23,7 @@ const initialValues: ContactInquiryValues = {
 
 export function ContactInquiryForm({ locale, settings, tours }: ContactInquiryFormProps) {
   const t = getMessages(locale).contact;
+  const canEnquire = buildWhatsAppUrl(settings, "", locale).startsWith("https://wa.me/");
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState<ContactInquiryValues>(initialValues);
@@ -68,8 +70,12 @@ export function ContactInquiryForm({ locale, settings, tours }: ContactInquiryFo
       customerMessage: composedExtra,
     });
 
+    const target = buildWhatsAppUrl(settings, message, locale);
+    if (!target.startsWith("https://wa.me/")) return;
+    trackEvent("contact_form_submit", { language: locale, tour_slug: selectedTour?.slug, source: "contact-form" });
+    trackEvent("whatsapp_click", { language: locale, tour_slug: selectedTour?.slug, source: "contact-form" });
     logWhatsAppClick(selectedTour?.slug, locale, "contact-form");
-    window.open(buildWhatsAppUrl(settings, message), "_blank", "noopener,noreferrer");
+    window.open(target, "_blank", "noopener,noreferrer");
   }
 
   function fieldError(field: keyof ContactInquiryValues) {
@@ -145,12 +151,13 @@ export function ContactInquiryForm({ locale, settings, tours }: ContactInquiryFo
       </fieldset>
 
       <div className="inquiry-submit-area">
-        <button type="submit" className="inquiry-submit">
+        <button type="submit" disabled={!canEnquire} className="inquiry-submit disabled:opacity-50">
           <WhatsAppIcon className="h-5 w-5 shrink-0" />
           <span>{t.submit}</span>
           <ArrowUpRight size={18} className="shrink-0" aria-hidden="true" />
         </button>
         <p>{t.disclaimer}</p>
+        {!canEnquire && <p role="status">{locale === "es" ? "Las consultas por WhatsApp no están disponibles en este momento." : locale === "hi" ? "अभी WhatsApp पर पूछताछ उपलब्ध नहीं है।" : "WhatsApp enquiries are currently unavailable."}</p>}
       </div>
     </form>
   );

@@ -1,82 +1,85 @@
-import assert from "node:assert/strict";
-
-const base = (process.env.SEO_TEST_BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
-const origin = (process.env.SEO_EXPECTED_ORIGIN || "http://localhost:3000").replace(/\/$/, "");
-const indexable = process.env.SEO_EXPECT_INDEXABLE === "true";
-const locales = ["es", "en", "hi"];
-const paths = {
-  es: ["", "/circuitos", "/destinos", "/nosotros", "/contacto", "/guia-de-viaje", "/circuitos/chandigarh-shimla-manali", "/destinos/agra"],
-  en: ["", "/tours", "/destinations", "/about", "/contact", "/travel-guide", "/tours/chandigarh-shimla-manali", "/destinations/agra"],
-  hi: ["", "/tours", "/destinations", "/about", "/contact", "/travel-guide", "/tours/chandigarh-shimla-manali", "/destinations/agra"],
-};
-function attrs(tag) {
-  return Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1].toLowerCase(), m[2].replace(/&amp;/g, "&")]));
-}
-async function request(path, options = {}) {
-  return fetch(`${base}${path}`, { signal: AbortSignal.timeout(60000), headers: { "user-agent": "Googlebot" }, ...options });
-}
-let checked = 0;
-const titles = new Set();
-for (const locale of locales) {
-  for (let i = 0; i < paths[locale].length; i++) {
-    const path = `/${locale}${paths[locale][i]}`;
-    const res = await request(path);
-    assert.equal(res.status, 200, path);
-    const html = await res.text();
-    assert.equal(attrs(html.match(/<html\b[^>]*>/)?.[0] || "").lang, locale, `${path}: HTML language`);
-    const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
-    assert.ok(title && !titles.has(title), `${path}: missing or duplicated title`); titles.add(title);
-    const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map((m) => attrs(m[0]));
-    assert.ok(meta.find((m) => m.name === "description")?.content, `${path}: description`);
-    assert.equal(meta.find((m) => m.property === "og:url")?.content, `${origin}${path}`, `${path}: Open Graph URL`);
-    assert.ok(meta.some((m) => m.name === "twitter:card" && m.content === "summary_large_image"));
-    const robots = meta.find((m) => m.name === "robots")?.content || "";
-    assert.equal(robots.includes("noindex"), !indexable, `${path}: robots=${robots}`);
-    const links = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => attrs(m[0]));
-    assert.equal(links.find((l) => l.rel === "canonical")?.href, `${origin}${path}`, `${path}: canonical`);
-    for (const alternate of locales) {
-      assert.equal(links.find((l) => l.hreflang === alternate)?.href, `${origin}/${alternate}${paths[alternate][i]}`, `${path}: ${alternate} alternate`);
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const base = process.env.SEO_TEST_BASE_URL || 'http://127.0.0.1:3100';
+const origin = process.env.SEO_EXPECTED_ORIGIN || 'https://www.vamosalaindia.com';
+const indexable = process.env.SEO_EXPECT_INDEXABLE === 'true';
+const data = JSON.parse(fs.readFileSync(new URL('../lib/fallback-data.json', import.meta.url)));
+const locales = ['es','en','hi'];
+const segments = { es: ['', 'circuitos','destinos','experiencias','nosotros','galeria','contacto','guia-de-viaje'], en: ['', 'tours','destinations','experiences','about','gallery','contact','travel-guide'], hi: ['', 'tours','destinations','experiences','about','gallery','contact','travel-guide'] };
+const decode = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1].toLowerCase(), decode(m[2])]));
+const request = (path, options = {}) => fetch(`${base}${path}`, { signal: AbortSignal.timeout(60000), headers: {'user-agent':'Googlebot'}, ...options });
+const paths = locales.flatMap(l => [
+  ...segments[l].map(s => `/${l}${s ? `/${s}` : ''}`),
+  ...data[l].tours.map(t => `/${l}/${segments[l][1]}/${t.slug}`),
+  ...[...data[l].destinations.map(d => d.slug),'rajasthan','nepal'].map(s => `/${l}/${segments[l][2]}/${s}`),
+]);
+const records = new Map(), titles = new Set(), descriptions = new Set(), internalLinks = new Set();
+for (const path of paths) {
+  const res = await request(path); assert.equal(res.status, 200, path);
+  const html = await res.text();
+  const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map(m => attrs(m[0]));
+  const links = [...html.matchAll(/<link\b[^>]*>/g)].map(m => attrs(m[0]));
+  const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+  const description = meta.find(m => m.name === 'description')?.content;
+  assert.ok(title && !titles.has(title), `${path}: duplicate/missing title`); titles.add(title);
+  assert.ok(description && !descriptions.has(description), `${path}: duplicate/missing description`); descriptions.add(description);
+  assert.equal(attrs(html.match(/<html\b[^>]*>/)?.[0] || '').lang, path.split('/')[1]);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path}: H1`);
+  assert.equal(links.filter(l => l.rel === 'canonical').length, 1);
+  assert.equal(links.find(l => l.rel === 'canonical')?.href, `${origin}${path}`, `${path}: canonical`);
+  assert.equal(meta.find(m => m.property === 'og:url')?.content, `${origin}${path}`);
+  assert.ok(meta.some(m => m.name === 'twitter:card' && m.content === 'summary_large_image'));
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
+  assert.equal(schemas.filter(s => s['@type'] === 'TravelAgency').length, 1);
+  const ids = schemas.map(s => s['@id']).filter(Boolean); assert.equal(ids.length, new Set(ids).size);
+  for (const schema of schemas) {
+    assert.equal(schema['@context'], 'https://schema.org');
+    assert.ok(!schema.aggregateRating && !schema.review);
+    if (schema['@type'] === 'TouristTrip') {
+      const days = schema.itinerary.itemListElement;
+      assert.equal(schema.itinerary['@type'], 'ItemList');
+      assert.equal(new Set(days.map(d => d.position)).size, days.length);
+      const visible = decode(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ''));
+      for (const day of days) assert.ok(visible.includes(day.description), `${path}: day ${day.position} absent from HTML`);
     }
-    assert.equal(links.find((l) => l.hreflang === "x-default")?.href, `${origin}/es${paths.es[i]}`);
-    const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
-    assert.ok(schemas.some((s) => s["@type"] === "TravelAgency"), `${path}: organization`);
-    if (path.includes("chandigarh-shimla-manali")) {
-      const trip = schemas.find((s) => s["@type"] === "TouristTrip");
-      assert.equal(trip?.itinerary?.["@type"], "ItemList");
-      assert.equal(trip.itinerary.itemListElement.length, 8);
-      // Check actual rendered page content, excluding scripts/JSON data.
-      const content = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
-      assert.ok(content.includes(trip.itinerary.itemListElement[7].description), `${path}: collapsed day 8 is missing from HTML`);
-      assert.ok(schemas.some((s) => s["@type"] === "BreadcrumbList"));
-    }
-    assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path}: exactly one h1`);
-    checked++;
   }
-  console.log(`Checked ${locale}: ${paths[locale].length} pages`);
+  const noindex = meta.find(m => m.name === 'robots')?.content.includes('noindex');
+  if (!indexable) assert.ok(noindex, `${path}: preview indexing`);
+  records.set(path, {noindex, alternates: links.filter(l => l.hreflang)});
+  for (const match of html.matchAll(/<a\b[^>]*>/g)) {
+    const href = attrs(match[0]).href;
+    if (href?.startsWith('/') && !href.startsWith('//')) internalLinks.add(new URL(href, base).pathname);
+    assert.ok(!href?.startsWith('https://wa.me/?'), `${path}: no WhatsApp recipient`);
+  }
 }
-for (const [alias, target] of [["/es/tours", "/es/circuitos"], ["/en/circuitos/chandigarh-shimla-manali", "/en/tours/chandigarh-shimla-manali"], ["/hi/destinos/agra", "/hi/destinations/agra"], ["/en/guia-de-viaje", "/en/travel-guide"], ["/", "/es"]]) {
-  const res = await request(alias, { redirect: "manual" });
-  assert.equal(res.status, 308, `${alias}: permanent redirect`);
-  assert.equal(new URL(res.headers.get("location"), base).pathname, target);
+for (const [path, record] of records) {
+  if (!record.alternates.length) { if (indexable) assert.ok(record.noindex, `${path}: missing alternates`); continue; }
+  assert.ok(record.alternates.some(a => a.href === `${origin}${path}`));
+  for (const alternate of record.alternates) {
+    const target = records.get(new URL(alternate.href).pathname);
+    assert.ok(target, `${path}: nonexistent alternate`);
+    assert.ok(target.alternates.some(a => a.href === `${origin}${path}`), `${path}: nonreciprocal alternate`);
+    if (indexable) assert.ok(!target.noindex, `${path}: unindexable alternate`);
+  }
 }
-const robots = await (await request("/robots.txt")).text();
-const sitemap = await (await request("/sitemap.xml")).text();
-const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+for (const path of internalLinks) if (!records.has(path)) assert.equal((await request(path)).status, 200, `Broken link ${path}`);
+for (const [alias,target] of [['/es/tours','/es/circuitos'],['/en/circuitos/chandigarh-shimla-manali','/en/tours/chandigarh-shimla-manali'],['/hi/destinos/agra','/hi/destinations/agra'],['/en/guia-de-viaje','/en/travel-guide'],['/','/es']]) {
+  const res = await request(`${alias}?utm_source=audit`, {redirect:'manual'}); assert.equal(res.status,308,alias);
+  const location = new URL(res.headers.get('location'),base); assert.equal(location.pathname,target);
+  if (alias !== '/') assert.equal(location.search,'?utm_source=audit');
+}
+for (const path of ['/xx','/en/tours/not-a-real-tour','/hi/destinations/not-a-place']) assert.equal((await request(path)).status,404,path);
+const robots = await (await request('/robots.txt')).text();
+const sitemap = await (await request('/sitemap.xml')).text();
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 if (indexable) {
-  assert.ok(robots.includes("OAI-SearchBot"));
-  assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
-  assert.ok(urls.length >= 162, `Incomplete sitemap: ${urls.length}`);
-  assert.equal(new Set(urls).size, urls.length);
-  assert.ok(urls.includes(`${origin}/en/destinations/agra`));
-  assert.ok(urls.every((url) => url.startsWith(`${origin}/`)));
-  assert.ok(!sitemap.includes("<lastmod>"), "Do not fabricate modification dates");
-  assert.ok(sitemap.includes('hreflang="x-default"'));
-} else {
-  assert.ok(robots.includes("Disallow: /"));
-  assert.equal(urls.length, 0);
-}
-const missing = await request("/en/tours/not-a-real-tour");
-assert.equal(missing.status, 404, "Unknown tour should return 404");
-const legal = await (await request("/en/legal/privacidad")).text();
-assert.ok(/name="robots" content="noindex/.test(legal), "Legal stub must not be indexed");
-console.log(`SEO checks passed: ${checked} pages, five redirects, schemas, crawler rules, sitemap and missing tour.`);
+  assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`) && robots.includes('OAI-SearchBot'));
+  const eligible = [...records].filter(([,r]) => !r.noindex).map(([p]) => `${origin}${p}`);
+  assert.deepEqual(urls.sort(),eligible.sort(),'Sitemap must exactly match eligible pages');
+  assert.ok(!sitemap.includes('<lastmod>'));
+} else { assert.ok(robots.includes('Disallow: /')); assert.equal(urls.length,0); }
+for (const locale of locales) assert.ok(/name="robots" content="noindex/.test(await (await request(`/${locale}/legal/privacidad`)).text()));
+const result = {pages:records.size,internal_links:internalLinks.size,sitemap_urls:urls.length,indexable,unavailable_translations:[...records].filter(([,r]) => !r.alternates.length).map(([p])=>p)};
+console.log(JSON.stringify(result,null,2));
+if (process.env.SEO_REPORT_PATH) fs.writeFileSync(process.env.SEO_REPORT_PATH,JSON.stringify(result,null,2));
