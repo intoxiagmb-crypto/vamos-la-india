@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   applicationName: BRAND,
   robots: { index: INDEXABLE, follow: true },
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    google: "LrhnBBKLSE2BjBWbdEibF_ZK-ylYePlxYx-1WFmED1Y",
     other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   },
 };
