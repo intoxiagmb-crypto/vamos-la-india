@@ -9,8 +9,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
-  Building2,
-  Car,
   CheckCircle2,
   MapPin,
   MessageCircle,
@@ -112,36 +110,9 @@ export async function TourDetailContent({
         {/* OVERVIEW + HIGHLIGHTS */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 bg-white rounded-xl p-6 sm:p-8 border border-plum/20 shadow-soft">
-            <p className="text-base text-charcoal/90 leading-relaxed mb-6">
+            <p className="text-base text-charcoal/90 leading-relaxed">
               {tour.full_description || tour.short_description}
             </p>
-
-            {(tour.transport_info || tour.accommodation_info) && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-ivory">
-                {tour.transport_info && (
-                  <div className="bg-ivory rounded-xl p-4">
-                    <h3 className="font-serif font-bold text-sm text-plum flex items-center gap-2 mb-1.5">
-                      <Car className="w-4 h-4 text-plum" />
-                      {t.tourDetail.transportSection}
-                    </h3>
-                    <p className="text-xs text-charcoal/85 leading-relaxed">
-                      {tour.transport_info}
-                    </p>
-                  </div>
-                )}
-                {tour.accommodation_info && (
-                  <div className="bg-ivory rounded-xl p-4">
-                    <h3 className="font-serif font-bold text-sm text-plum flex items-center gap-2 mb-1.5">
-                      <Building2 className="w-4 h-4 text-plum" />
-                      {t.tourDetail.accommodationSection}
-                    </h3>
-                    <p className="text-xs text-charcoal/85 leading-relaxed">
-                      {tour.accommodation_info}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
 
           <div className="bg-sky rounded-xl p-6 sm:p-8 border border-plum/30 shadow-soft flex flex-col">

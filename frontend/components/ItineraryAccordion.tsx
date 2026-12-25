@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Building2, Car, ChevronDown, MapPin, Utensils } from "lucide-react";
+import { ChevronDown, MapPin } from "lucide-react";
 import type { ItineraryDayItem, Locale } from "@/lib/types";
 import { getMessages } from "@/messages";
 
@@ -95,41 +95,11 @@ export function ItineraryAccordion({ days, locale }: ItineraryAccordionProps) {
                 />
               </button>
 
-              <div id={`${id}-${day.day_number}`} hidden={!isOpen} className="px-5 sm:px-6 pb-6 pt-2 border-t border-ivory space-y-4">
-                  <p className="text-sm sm:text-base text-charcoal/90 leading-relaxed">
-                    {day.description}
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                    {day.transportation && (
-                      <div className="bg-ivory rounded-xl p-3 text-xs">
-                        <span className="font-semibold text-plum flex items-center gap-1.5 mb-1">
-                          <Car className="w-3.5 h-3.5 text-plum" />
-                          {t.tourDetail.transport}
-                        </span>
-                        <span className="text-charcoal/85">{day.transportation}</span>
-                      </div>
-                    )}
-                    {day.accommodation && day.accommodation !== "—" && (
-                      <div className="bg-ivory rounded-xl p-3 text-xs">
-                        <span className="font-semibold text-plum flex items-center gap-1.5 mb-1">
-                          <Building2 className="w-3.5 h-3.5 text-plum" />
-                          {t.tourDetail.accommodation}
-                        </span>
-                        <span className="text-charcoal/85">{day.accommodation}</span>
-                      </div>
-                    )}
-                    {day.meals && day.meals !== "—" && (
-                      <div className="bg-ivory rounded-xl p-3 text-xs">
-                        <span className="font-semibold text-plum flex items-center gap-1.5 mb-1">
-                          <Utensils className="w-3.5 h-3.5 text-plum" />
-                          {t.tourDetail.meals}
-                        </span>
-                        <span className="text-charcoal/85">{day.meals}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
+              <div id={`${id}-${day.day_number}`} hidden={!isOpen} className="px-5 sm:px-6 pb-6 pt-2 border-t border-ivory">
+                <p className="whitespace-pre-line text-sm sm:text-base text-charcoal/90 leading-relaxed">
+                  {day.description}
+                </p>
+              </div>
             </div>
           );
         })}

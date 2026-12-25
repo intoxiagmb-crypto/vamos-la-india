@@ -10,7 +10,10 @@ const blogPosts = JSON.parse(fs.readFileSync(new URL('../lib/blog/en.json', impo
 const segments = { es: ['', 'circuitos','destinos','experiencias','nosotros','galeria','contacto','guia-de-viaje'], en: ['', 'tours','destinations','experiences','about','gallery','contact','travel-guide'], hi: ['', 'tours','destinations','experiences','about','gallery','contact','travel-guide'] };
 const decode = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1].toLowerCase(), decode(m[2])]));
-const userAgent = process.env.SEO_TEST_USER_AGENT || 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
+// This audit parses raw HTML without running JavaScript. Request the blocking
+// metadata response used for HTML-only crawlers; Googlebot supports Next.js
+// streamed metadata and is checked in tests/metadata.spec.ts after rendering.
+const userAgent = process.env.SEO_TEST_USER_AGENT || 'Twitterbot/1.0';
 const request = (path, options = {}) => fetch(`${base}${path}`, { signal: AbortSignal.timeout(60000), headers: {'user-agent':userAgent}, ...options });
 const robotsResponse = await request('/robots.txt', { redirect: 'manual' });
 assert.equal(robotsResponse.status, 200, 'robots.txt status');

@@ -73,46 +73,116 @@ TOURS_PART1 = [
             ],
         },
         "itinerary": [
-            {
-                "day": 1,
-                "start": "delhi",
-                "end": "delhi",
-                "meals": "—",
-                "es": {
-                    "title": "Delhi – Llegada por vuelo",
-                    "description": "La bienvenida a nuestro bello país, la India, será por parte de nuestro representante en el aeropuerto para llevarlo al hotel. Usted recibirá los detalles de su tour así como la documentación pendiente. El primer día tomará un descanso. Noche en Delhi.",
-                    "activities": "Recibimiento en el aeropuerto, traslado al hotel, entrega de documentación y descanso.",
-                    "transportation": "Coche privado con representante",
-                    "accommodation": "Hotel en Delhi",
-                },
-                "hi": {
-                    "title": "दिल्ली – हवाई अड्डे पर आगमन",
-                    "description": "भारत में आपका स्वागत हमारे प्रतिनिधि द्वारा हवाई अड्डे पर किया जाएगा और आपको होटल ले जाया जाएगा। आपको यात्रा का विवरण और दस्तावेज़ प्रदान किए जाएंगे। पहले दिन आप विश्राम करेंगे। रात्रि विश्राम दिल्ली में।",
-                    "activities": "हवाई अड्डे पर स्वागत, होटल स्थानांतरण और विश्राम।",
-                    "transportation": "निजी कार",
-                    "accommodation": "दिल्ली में होटल",
-                },
-            },
-            {
-                "day": 2,
-                "start": "delhi",
-                "end": "delhi",
-                "meals": "Desayuno / नाश्ता",
-                "es": {
-                    "title": "Delhi",
-                    "description": "Después del desayuno tendrán un día completo para hacer la excursión en Delhi. Por la mañana visitaremos Jama Masjid, la mezquita de viernes más grande de la India, ubicada en pleno corazón de la Delhi Antigua; tendremos un paseo en rickshaw para conocer las calles de Chandni Chowk y enseguida conoceremos el Fuerte Rojo por fuera en la Vieja Delhi para tomar fotos. Más tarde, en Nueva Delhi, visitaremos Raj Ghat (memorial de Mahatma Gandhi), pasaremos por la zona diplomática para apreciar la belleza de Rashtrapati Bhavan (Casa del Presidente) y visitaremos la Puerta de la India, monumento construido en honor a los soldados que perdieron la vida en la guerra afgana. Continuaremos con la visita al Templo Sikh Gurudwara Bangla Sahib, un lugar de culto de los sikhs, y visitaremos también la Casa de Mahatma Gandhi. Al final, visita al Templo del Loto. Alojamiento en su hotel de Delhi.",
-                    "activities": "Jama Masjid, paseo en rickshaw en Chandni Chowk, Fuerte Rojo (exterior), Raj Ghat, Rashtrapati Bhavan, Puerta de la India, Gurudwara Bangla Sahib, Casa de Mahatma Gandhi y Templo del Loto.",
-                    "transportation": "Coche privado y rickshaw en Chandni Chowk",
-                    "accommodation": "Hotel en Delhi",
-                },
-                "hi": {
-                    "title": "दिल्ली – पूर्ण दिवसीय भ्रमण",
-                    "description": "नाश्ते के बाद दिल्ली भ्रमण का पूरा दिन। सुबह पुरानी दिल्ली में भारत की सबसे बड़ी मस्जिद जामा मस्जिद का दर्शन, चांदनी चौक की गलियों में रिक्शा की सवारी और लाल किले का बाहरी दर्शन। दोपहर में नई दिल्ली में राजघाट (महात्मा गांधी स्मारक), राष्ट्रपति भवन, इंडिया गेट, गुरुद्वारा बंगला साहिब, गांधी स्मृति और अंत में लोटस टेम्पल का भ्रमण। रात्रि विश्राम दिल्ली में।",
-                    "activities": "जामा मस्जिद, चांदनी चौक रिक्शा सवारी, लाल किला (बाहरी), राजघाट, राष्ट्रपति भवन, इंडिया गेट, गुरुद्वारा बंगला साहिब, गांधी स्मृति और लोटस टेम्पल।",
-                    "transportation": "निजी कार और रिक्शा",
-                    "accommodation": "दिल्ली में होटल",
-                },
-            },
+            {'day': 1,
+             'start': 'delhi',
+             'end': 'delhi',
+             'meals': '—',
+             'es': {'title': 'Delhi – Llegada al aeropuerto',
+                    'description': 'A su llegada al aeropuerto, nuestro representante le estará esperando para darle la '
+                                   'bienvenida y trasladarle a su hotel. Asimismo, le ayudará con el proceso de registro '
+                                   '(check-in).\n'
+                                   '\n'
+                                   'Una vez en el hotel, podrá descansar hasta el día siguiente. Alojamiento en su hotel '
+                                   'de Delhi.',
+                    'activities': 'Bienvenida en el aeropuerto, traslado al hotel, asistencia con el check-in y '
+                                  'descanso.',
+                    'transportation': 'Traslado del aeropuerto al hotel',
+                    'accommodation': 'Hotel en Delhi'},
+             'hi': {'title': 'दिल्ली – हवाई अड्डे पर आगमन',
+                    'description': 'हवाई अड्डे पर आपके आगमन पर हमारा प्रतिनिधि आपका स्वागत करने और आपको होटल तक पहुँचाने '
+                                   'के लिए प्रतीक्षा कर रहा होगा। वह होटल में चेक-इन की प्रक्रिया में भी आपकी सहायता '
+                                   'करेगा।\n'
+                                   '\n'
+                                   'होटल पहुँचने के बाद आप अगले दिन तक आराम कर सकते हैं। रात्रि विश्राम दिल्ली में आपके '
+                                   'होटल में होगा।',
+                    'activities': 'हवाई अड्डे पर स्वागत, होटल तक स्थानांतरण, चेक-इन में सहायता और विश्राम।',
+                    'transportation': 'हवाई अड्डे से होटल तक स्थानांतरण',
+                    'accommodation': 'दिल्ली में होटल'},
+             'en': {'title': 'Delhi – Airport arrival',
+                    'description': 'Upon your arrival at the airport, our representative will be waiting to welcome you '
+                                   'and transfer you to your hotel. They will also assist you with the check-in '
+                                   'process.\n'
+                                   '\n'
+                                   'Once at the hotel, you can rest until the following day. Overnight at your hotel in '
+                                   'Delhi.',
+                    'activities': 'Airport welcome, hotel transfer, check-in assistance and rest.',
+                    'transportation': 'Airport-to-hotel transfer',
+                    'accommodation': 'Hotel in Delhi'}},
+            {'day': 2,
+             'start': 'delhi',
+             'end': 'delhi',
+             'meals': 'Desayuno / नाश्ता',
+             'es': {'title': 'Delhi – Visitas por la ciudad',
+                    'description': 'Después del desayuno, comenzaremos nuestro recorrido visitando la impresionante '
+                                   'Mezquita Jama Masjid, una de las mezquitas más grandes de la India.\n'
+                                   '\n'
+                                   'A continuación, nuestro guía organizará un recorrido en rickshaw tradicional por las '
+                                   'estrechas y animadas calles de Chandni Chowk, donde podrá descubrir el auténtico '
+                                   'ambiente de la Vieja Delhi.\n'
+                                   '\n'
+                                   'Posteriormente, nos dirigiremos a Raj Ghat, donde visitaremos el memorial de Mahatma '
+                                   'Gandhi. Más tarde, visitaremos el hermoso Gurudwara Bangla Sahib, uno de los templos '
+                                   'sij más importantes de Delhi.\n'
+                                   '\n'
+                                   'Continuaremos nuestro recorrido en vehículo para admirar las majestuosas avenidas y '
+                                   'edificios emblemáticos de Nueva Delhi, como Rashtrapati Bhavan (Residencia '
+                                   'Presidencial), antigua residencia de los virreyes británicos, y la famosa Puerta de '
+                                   'la India (India Gate).\n'
+                                   '\n'
+                                   'Finalmente, visitaremos el impresionante Templo del Loto, conocido por su '
+                                   'extraordinaria arquitectura en forma de flor.\n'
+                                   '\n'
+                                   'Regreso al hotel y alojamiento en Delhi.',
+                    'activities': 'Jama Masjid, recorrido en rickshaw por Chandni Chowk, Raj Ghat, Gurudwara Bangla '
+                                  'Sahib, Rashtrapati Bhavan, Puerta de la India y Templo del Loto.',
+                    'transportation': 'Vehículo y rickshaw',
+                    'accommodation': 'Hotel en Delhi'},
+             'hi': {'title': 'दिल्ली – शहर का भ्रमण',
+                    'description': 'नाश्ते के बाद हम भारत की सबसे बड़ी मस्जिदों में से एक, भव्य जामा मस्जिद के दर्शन से '
+                                   'अपने भ्रमण की शुरुआत करेंगे।\n'
+                                   '\n'
+                                   'इसके बाद हमारे गाइड चांदनी चौक की सँकरी और चहल-पहल वाली गलियों में पारंपरिक रिक्शा '
+                                   'सवारी की व्यवस्था करेंगे, जहाँ आप पुरानी दिल्ली के असली माहौल का अनुभव कर सकेंगे।\n'
+                                   '\n'
+                                   'फिर हम राजघाट जाकर महात्मा गांधी के स्मारक का दर्शन करेंगे। इसके बाद दिल्ली के सबसे '
+                                   'महत्वपूर्ण सिख धार्मिक स्थलों में से एक, सुंदर गुरुद्वारा बंगला साहिब जाएँगे।\n'
+                                   '\n'
+                                   'हम वाहन से नई दिल्ली की भव्य सड़कों और प्रसिद्ध इमारतों को देखने के लिए आगे बढ़ेंगे। '
+                                   'इनमें राष्ट्रपति भवन, जो पहले ब्रिटिश वायसरायों का निवास था, और प्रसिद्ध इंडिया गेट '
+                                   'शामिल हैं।\n'
+                                   '\n'
+                                   'अंत में हम भव्य कमल मंदिर जाएँगे, जो फूल के आकार की अपनी अद्भुत वास्तुकला के लिए '
+                                   'प्रसिद्ध है।\n'
+                                   '\n'
+                                   'होटल वापसी और रात्रि विश्राम दिल्ली में होगा।',
+                    'activities': 'जामा मस्जिद, चांदनी चौक में रिक्शा सवारी, राजघाट, गुरुद्वारा बंगला साहिब, राष्ट्रपति '
+                                  'भवन, इंडिया गेट और कमल मंदिर।',
+                    'transportation': 'वाहन और रिक्शा',
+                    'accommodation': 'दिल्ली में होटल'},
+             'en': {'title': 'Delhi – City sightseeing',
+                    'description': 'After breakfast, we will begin our tour with a visit to the impressive Jama Masjid, '
+                                   'one of the largest mosques in India.\n'
+                                   '\n'
+                                   'Next, our guide will arrange a traditional rickshaw ride through the narrow, lively '
+                                   'streets of Chandni Chowk, where you can discover the authentic atmosphere of Old '
+                                   'Delhi.\n'
+                                   '\n'
+                                   'We will then head to Raj Ghat to visit the memorial to Mahatma Gandhi. Later, we '
+                                   'will visit the beautiful Gurudwara Bangla Sahib, one of the most important Sikh '
+                                   'temples in Delhi.\n'
+                                   '\n'
+                                   'We will continue our tour by vehicle to admire the majestic avenues and iconic '
+                                   'buildings of New Delhi, including Rashtrapati Bhavan (the Presidential Residence), '
+                                   'the former residence of the British viceroys, and the famous India Gate.\n'
+                                   '\n'
+                                   'Finally, we will visit the impressive Lotus Temple, known for its extraordinary '
+                                   'flower-shaped architecture.\n'
+                                   '\n'
+                                   'Return to the hotel and overnight in Delhi.',
+                    'activities': 'Jama Masjid, rickshaw ride through Chandni Chowk, Raj Ghat, Gurudwara Bangla Sahib, '
+                                  'Rashtrapati Bhavan, India Gate and Lotus Temple.',
+                    'transportation': 'Vehicle and rickshaw',
+                    'accommodation': 'Hotel in Delhi'}},
             {
                 "day": 3,
                 "start": "delhi",
@@ -297,46 +367,116 @@ TOURS_PART1 = [
             ],
         },
         "itinerary": [
-            {
-                "day": 1,
-                "start": "delhi",
-                "end": "delhi",
-                "meals": "—",
-                "es": {
-                    "title": "Delhi – (Llegada por vuelo)",
-                    "description": "La bienvenida a nuestro bello país la India será por parte de nuestro representante en el aeropuerto para llevarlo al hotel; usted recibirá los detalles de su tour así como la documentación pendiente. El primer día usted tomará un descanso. Noche en Delhi.",
-                    "activities": "Recibimiento en el aeropuerto, traslado al hotel y descanso.",
-                    "transportation": "Toyota Etios con aire acondicionado",
-                    "accommodation": "Hotel en Delhi",
-                },
-                "hi": {
-                    "title": "दिल्ली – (उड़ान द्वारा आगमन)",
-                    "description": "हमारे प्रतिनिधि द्वारा हवाई अड्डे पर आपका स्वागत किया जाएगा और आपको होटल ले जाया जाएगा। आपको यात्रा का विवरण और दस्तावेज़ दिए जाएंगे। पहले दिन आप विश्राम करेंगे। रात्रि विश्राम दिल्ली में।",
-                    "activities": "हवाई अड्डे पर स्वागत और होटल में विश्राम।",
-                    "transportation": "वातानुकूलित टोयोटा इटियोस",
-                    "accommodation": "दिल्ली में होटल",
-                },
-            },
-            {
-                "day": 2,
-                "start": "delhi",
-                "end": "delhi",
-                "meals": "Desayuno / नाश्ता",
-                "es": {
-                    "title": "Delhi",
-                    "description": "Después del desayuno tendrán un día completo para hacer la excursión en Delhi. Por la mañana visitaremos Jama Masjid, la mezquita de viernes más grande en la India, ubicada en pleno corazón de la Delhi antigua; tendremos paseo en Rickshaw para conocer las calles de Chandni Chowk; enseguida conoceremos el Fuerte Rojo por fuera de vieja Delhi para tomar fotos. Más tarde en Nueva Delhi visitaremos el Rajghat – memorial de Mahatma Gandhi; pasaremos por la zona diplomática para apreciar la belleza de Rashtrapati Bhawan (Casa del Presidente); visitaremos la Puerta de la India, monumento construido en honor de los soldados que perdieron la vida en la guerra afgana; visita al Templo Sikh Gurudwara Bangla Sahib, un lugar de culto de los sikhs, y visitaremos la Casa de Mahatma Gandhi también. Al final visita al Templo de la Flor de Loto. Alojamiento en su hotel de Delhi.",
-                    "activities": "Jama Masjid, Chandni Chowk en rickshaw, Fuerte Rojo (exterior), Rajghat, Rashtrapati Bhawan, Puerta de la India, Gurudwara Bangla Sahib, Casa de Mahatma Gandhi y Templo de la Flor de Loto.",
-                    "transportation": "Toyota Etios con aire acondicionado y rickshaw",
-                    "accommodation": "Hotel en Delhi",
-                },
-                "hi": {
-                    "title": "दिल्ली",
-                    "description": "नाश्ते के बाद दिल्ली भ्रमण का पूरा दिन। जामा मस्जिद, चांदनी चौक में रिक्शा की सवारी, लाल किले का बाहरी दर्शन, राजघाट, राष्ट्रपति भवन, इंडिया गेट, गुरुद्वारा बंगला साहिब, गांधी स्मृति और लोटस टेम्पल का भ्रमण। रात्रि विश्राम दिल्ली में।",
-                    "activities": "जामा मस्जिद, चांदनी चौक रिक्शा सवारी, राजघाट, इंडिया गेट, गुरुद्वारा बंगला साहिब और लोटस टेम्पल।",
-                    "transportation": "टोयोटा इटियोस और रिक्शा",
-                    "accommodation": "दिल्ली में होटल",
-                },
-            },
+            {'day': 1,
+             'start': 'delhi',
+             'end': 'delhi',
+             'meals': '—',
+             'es': {'title': 'Delhi – Llegada al aeropuerto',
+                    'description': 'A su llegada al aeropuerto, nuestro representante le estará esperando para darle la '
+                                   'bienvenida y trasladarle a su hotel. Asimismo, le ayudará con el proceso de registro '
+                                   '(check-in).\n'
+                                   '\n'
+                                   'Una vez en el hotel, podrá descansar hasta el día siguiente. Alojamiento en su hotel '
+                                   'de Delhi.',
+                    'activities': 'Bienvenida en el aeropuerto, traslado al hotel, asistencia con el check-in y '
+                                  'descanso.',
+                    'transportation': 'Traslado del aeropuerto al hotel',
+                    'accommodation': 'Hotel en Delhi'},
+             'hi': {'title': 'दिल्ली – हवाई अड्डे पर आगमन',
+                    'description': 'हवाई अड्डे पर आपके आगमन पर हमारा प्रतिनिधि आपका स्वागत करने और आपको होटल तक पहुँचाने '
+                                   'के लिए प्रतीक्षा कर रहा होगा। वह होटल में चेक-इन की प्रक्रिया में भी आपकी सहायता '
+                                   'करेगा।\n'
+                                   '\n'
+                                   'होटल पहुँचने के बाद आप अगले दिन तक आराम कर सकते हैं। रात्रि विश्राम दिल्ली में आपके '
+                                   'होटल में होगा।',
+                    'activities': 'हवाई अड्डे पर स्वागत, होटल तक स्थानांतरण, चेक-इन में सहायता और विश्राम।',
+                    'transportation': 'हवाई अड्डे से होटल तक स्थानांतरण',
+                    'accommodation': 'दिल्ली में होटल'},
+             'en': {'title': 'Delhi – Airport arrival',
+                    'description': 'Upon your arrival at the airport, our representative will be waiting to welcome you '
+                                   'and transfer you to your hotel. They will also assist you with the check-in '
+                                   'process.\n'
+                                   '\n'
+                                   'Once at the hotel, you can rest until the following day. Overnight at your hotel in '
+                                   'Delhi.',
+                    'activities': 'Airport welcome, hotel transfer, check-in assistance and rest.',
+                    'transportation': 'Airport-to-hotel transfer',
+                    'accommodation': 'Hotel in Delhi'}},
+            {'day': 2,
+             'start': 'delhi',
+             'end': 'delhi',
+             'meals': 'Desayuno / नाश्ता',
+             'es': {'title': 'Delhi – Visitas por la ciudad',
+                    'description': 'Después del desayuno, comenzaremos nuestro recorrido visitando la impresionante '
+                                   'Mezquita Jama Masjid, una de las mezquitas más grandes de la India.\n'
+                                   '\n'
+                                   'A continuación, nuestro guía organizará un recorrido en rickshaw tradicional por las '
+                                   'estrechas y animadas calles de Chandni Chowk, donde podrá descubrir el auténtico '
+                                   'ambiente de la Vieja Delhi.\n'
+                                   '\n'
+                                   'Posteriormente, nos dirigiremos a Raj Ghat, donde visitaremos el memorial de Mahatma '
+                                   'Gandhi. Más tarde, visitaremos el hermoso Gurudwara Bangla Sahib, uno de los templos '
+                                   'sij más importantes de Delhi.\n'
+                                   '\n'
+                                   'Continuaremos nuestro recorrido en vehículo para admirar las majestuosas avenidas y '
+                                   'edificios emblemáticos de Nueva Delhi, como Rashtrapati Bhavan (Residencia '
+                                   'Presidencial), antigua residencia de los virreyes británicos, y la famosa Puerta de '
+                                   'la India (India Gate).\n'
+                                   '\n'
+                                   'Finalmente, visitaremos el impresionante Templo del Loto, conocido por su '
+                                   'extraordinaria arquitectura en forma de flor.\n'
+                                   '\n'
+                                   'Regreso al hotel y alojamiento en Delhi.',
+                    'activities': 'Jama Masjid, recorrido en rickshaw por Chandni Chowk, Raj Ghat, Gurudwara Bangla '
+                                  'Sahib, Rashtrapati Bhavan, Puerta de la India y Templo del Loto.',
+                    'transportation': 'Vehículo y rickshaw',
+                    'accommodation': 'Hotel en Delhi'},
+             'hi': {'title': 'दिल्ली – शहर का भ्रमण',
+                    'description': 'नाश्ते के बाद हम भारत की सबसे बड़ी मस्जिदों में से एक, भव्य जामा मस्जिद के दर्शन से '
+                                   'अपने भ्रमण की शुरुआत करेंगे।\n'
+                                   '\n'
+                                   'इसके बाद हमारे गाइड चांदनी चौक की सँकरी और चहल-पहल वाली गलियों में पारंपरिक रिक्शा '
+                                   'सवारी की व्यवस्था करेंगे, जहाँ आप पुरानी दिल्ली के असली माहौल का अनुभव कर सकेंगे।\n'
+                                   '\n'
+                                   'फिर हम राजघाट जाकर महात्मा गांधी के स्मारक का दर्शन करेंगे। इसके बाद दिल्ली के सबसे '
+                                   'महत्वपूर्ण सिख धार्मिक स्थलों में से एक, सुंदर गुरुद्वारा बंगला साहिब जाएँगे।\n'
+                                   '\n'
+                                   'हम वाहन से नई दिल्ली की भव्य सड़कों और प्रसिद्ध इमारतों को देखने के लिए आगे बढ़ेंगे। '
+                                   'इनमें राष्ट्रपति भवन, जो पहले ब्रिटिश वायसरायों का निवास था, और प्रसिद्ध इंडिया गेट '
+                                   'शामिल हैं।\n'
+                                   '\n'
+                                   'अंत में हम भव्य कमल मंदिर जाएँगे, जो फूल के आकार की अपनी अद्भुत वास्तुकला के लिए '
+                                   'प्रसिद्ध है।\n'
+                                   '\n'
+                                   'होटल वापसी और रात्रि विश्राम दिल्ली में होगा।',
+                    'activities': 'जामा मस्जिद, चांदनी चौक में रिक्शा सवारी, राजघाट, गुरुद्वारा बंगला साहिब, राष्ट्रपति '
+                                  'भवन, इंडिया गेट और कमल मंदिर।',
+                    'transportation': 'वाहन और रिक्शा',
+                    'accommodation': 'दिल्ली में होटल'},
+             'en': {'title': 'Delhi – City sightseeing',
+                    'description': 'After breakfast, we will begin our tour with a visit to the impressive Jama Masjid, '
+                                   'one of the largest mosques in India.\n'
+                                   '\n'
+                                   'Next, our guide will arrange a traditional rickshaw ride through the narrow, lively '
+                                   'streets of Chandni Chowk, where you can discover the authentic atmosphere of Old '
+                                   'Delhi.\n'
+                                   '\n'
+                                   'We will then head to Raj Ghat to visit the memorial to Mahatma Gandhi. Later, we '
+                                   'will visit the beautiful Gurudwara Bangla Sahib, one of the most important Sikh '
+                                   'temples in Delhi.\n'
+                                   '\n'
+                                   'We will continue our tour by vehicle to admire the majestic avenues and iconic '
+                                   'buildings of New Delhi, including Rashtrapati Bhavan (the Presidential Residence), '
+                                   'the former residence of the British viceroys, and the famous India Gate.\n'
+                                   '\n'
+                                   'Finally, we will visit the impressive Lotus Temple, known for its extraordinary '
+                                   'flower-shaped architecture.\n'
+                                   '\n'
+                                   'Return to the hotel and overnight in Delhi.',
+                    'activities': 'Jama Masjid, rickshaw ride through Chandni Chowk, Raj Ghat, Gurudwara Bangla Sahib, '
+                                  'Rashtrapati Bhavan, India Gate and Lotus Temple.',
+                    'transportation': 'Vehicle and rickshaw',
+                    'accommodation': 'Hotel in Delhi'}},
             {
                 "day": 3,
                 "start": "delhi",
@@ -543,46 +683,116 @@ TOURS_PART1 = [
             ],
         },
         "itinerary": [
-            {
-                "day": 1,
-                "start": "delhi",
-                "end": "delhi",
-                "meals": "—",
-                "es": {
-                    "title": "Delhi – (Llegada por vuelo)",
-                    "description": "La bienvenida a nuestro bello país la India, será por parte de nuestro representante en el aeropuerto para llevarlo al hotel, usted recibirá los detalles de su tour así como la documentación pendiente. El primer día usted tomará un descanso. Noche en Delhi.",
-                    "activities": "Recibimiento en el aeropuerto, traslado al hotel y descanso.",
-                    "transportation": "Toyota Etios con aire acondicionado",
-                    "accommodation": "Hotel en Delhi",
-                },
-                "hi": {
-                    "title": "दिल्ली – (उड़ान द्वारा आगमन)",
-                    "description": "हमारे प्रतिनिधि द्वारा हवाई अड्डे पर स्वागत और होटल स्थानांतरण। पहले दिन विश्राम। रात्रि विश्राम दिल्ली में।",
-                    "activities": "हवाई अड्डे पर स्वागत और विश्राम।",
-                    "transportation": "वातानुकूलित टोयोटा इटियोस",
-                    "accommodation": "दिल्ली में होटल",
-                },
-            },
-            {
-                "day": 2,
-                "start": "delhi",
-                "end": "delhi",
-                "meals": "Desayuno / नाश्ता",
-                "es": {
-                    "title": "Delhi",
-                    "description": "Después del desayuno tendrán un día completo para hacer la excursión en Delhi. Por la mañana visitaremos Jama Masjid, la mezquita de viernes más grande en la India, ubicada en pleno corazón de la Delhi antigua, tendremos paseo en Rickshaw para conocer las calles de Chandni Chowk, enseguida conoceremos el Fuerte Rojo por fuera de vieja Delhi para tomar fotos. Más tarde en Nueva Delhi visitaremos el Rajghat – memorial de Mahatma Gandhi, pasaremos por zona diplomática para apreciar la belleza de Rashtrapati Bhawan (Casa del Presidente), visitaremos la Puerta de la India, monumento construido en honor de los soldados que perdieron la vida en la guerra de Afgana, visita al Templo de Sikh Gurudwara Bangla Sahib, un lugar de culto de los sikhs, y visitaremos la Casa de Mahatma Gandhi también, al final visita al Templo de flor de loto. Alojamiento en su hotel de Delhi.",
-                    "activities": "Jama Masjid, Chandni Chowk en rickshaw, Fuerte Rojo (exterior), Rajghat, Rashtrapati Bhawan, Puerta de la India, Gurudwara Bangla Sahib, Casa de Mahatma Gandhi y Templo del Loto.",
-                    "transportation": "Toyota Etios con aire acondicionado y rickshaw",
-                    "accommodation": "Hotel en Delhi",
-                },
-                "hi": {
-                    "title": "दिल्ली",
-                    "description": "नाश्ते के बाद जामा मस्जिद, चांदनी चौक में रिक्शा की सवारी, लाल किला (बाहरी), राजघाट, राष्ट्रपति भवन, इंडिया गेट, गुरुद्वारा बंगला साहिब, गांधी स्मृति और लोटस टेम्पल का पूर्ण दिवसीय भ्रमण। रात्रि विश्राम दिल्ली में।",
-                    "activities": "पुरानी और नई दिल्ली के प्रमुख दर्शनीय स्थल।",
-                    "transportation": "टोयोटा इटियोस और रिक्शा",
-                    "accommodation": "दिल्ली में होटल",
-                },
-            },
+            {'day': 1,
+             'start': 'delhi',
+             'end': 'delhi',
+             'meals': '—',
+             'es': {'title': 'Delhi – Llegada al aeropuerto',
+                    'description': 'A su llegada al aeropuerto, nuestro representante le estará esperando para darle la '
+                                   'bienvenida y trasladarle a su hotel. Asimismo, le ayudará con el proceso de registro '
+                                   '(check-in).\n'
+                                   '\n'
+                                   'Una vez en el hotel, podrá descansar hasta el día siguiente. Alojamiento en su hotel '
+                                   'de Delhi.',
+                    'activities': 'Bienvenida en el aeropuerto, traslado al hotel, asistencia con el check-in y '
+                                  'descanso.',
+                    'transportation': 'Traslado del aeropuerto al hotel',
+                    'accommodation': 'Hotel en Delhi'},
+             'hi': {'title': 'दिल्ली – हवाई अड्डे पर आगमन',
+                    'description': 'हवाई अड्डे पर आपके आगमन पर हमारा प्रतिनिधि आपका स्वागत करने और आपको होटल तक पहुँचाने '
+                                   'के लिए प्रतीक्षा कर रहा होगा। वह होटल में चेक-इन की प्रक्रिया में भी आपकी सहायता '
+                                   'करेगा।\n'
+                                   '\n'
+                                   'होटल पहुँचने के बाद आप अगले दिन तक आराम कर सकते हैं। रात्रि विश्राम दिल्ली में आपके '
+                                   'होटल में होगा।',
+                    'activities': 'हवाई अड्डे पर स्वागत, होटल तक स्थानांतरण, चेक-इन में सहायता और विश्राम।',
+                    'transportation': 'हवाई अड्डे से होटल तक स्थानांतरण',
+                    'accommodation': 'दिल्ली में होटल'},
+             'en': {'title': 'Delhi – Airport arrival',
+                    'description': 'Upon your arrival at the airport, our representative will be waiting to welcome you '
+                                   'and transfer you to your hotel. They will also assist you with the check-in '
+                                   'process.\n'
+                                   '\n'
+                                   'Once at the hotel, you can rest until the following day. Overnight at your hotel in '
+                                   'Delhi.',
+                    'activities': 'Airport welcome, hotel transfer, check-in assistance and rest.',
+                    'transportation': 'Airport-to-hotel transfer',
+                    'accommodation': 'Hotel in Delhi'}},
+            {'day': 2,
+             'start': 'delhi',
+             'end': 'delhi',
+             'meals': 'Desayuno / नाश्ता',
+             'es': {'title': 'Delhi – Visitas por la ciudad',
+                    'description': 'Después del desayuno, comenzaremos nuestro recorrido visitando la impresionante '
+                                   'Mezquita Jama Masjid, una de las mezquitas más grandes de la India.\n'
+                                   '\n'
+                                   'A continuación, nuestro guía organizará un recorrido en rickshaw tradicional por las '
+                                   'estrechas y animadas calles de Chandni Chowk, donde podrá descubrir el auténtico '
+                                   'ambiente de la Vieja Delhi.\n'
+                                   '\n'
+                                   'Posteriormente, nos dirigiremos a Raj Ghat, donde visitaremos el memorial de Mahatma '
+                                   'Gandhi. Más tarde, visitaremos el hermoso Gurudwara Bangla Sahib, uno de los templos '
+                                   'sij más importantes de Delhi.\n'
+                                   '\n'
+                                   'Continuaremos nuestro recorrido en vehículo para admirar las majestuosas avenidas y '
+                                   'edificios emblemáticos de Nueva Delhi, como Rashtrapati Bhavan (Residencia '
+                                   'Presidencial), antigua residencia de los virreyes británicos, y la famosa Puerta de '
+                                   'la India (India Gate).\n'
+                                   '\n'
+                                   'Finalmente, visitaremos el impresionante Templo del Loto, conocido por su '
+                                   'extraordinaria arquitectura en forma de flor.\n'
+                                   '\n'
+                                   'Regreso al hotel y alojamiento en Delhi.',
+                    'activities': 'Jama Masjid, recorrido en rickshaw por Chandni Chowk, Raj Ghat, Gurudwara Bangla '
+                                  'Sahib, Rashtrapati Bhavan, Puerta de la India y Templo del Loto.',
+                    'transportation': 'Vehículo y rickshaw',
+                    'accommodation': 'Hotel en Delhi'},
+             'hi': {'title': 'दिल्ली – शहर का भ्रमण',
+                    'description': 'नाश्ते के बाद हम भारत की सबसे बड़ी मस्जिदों में से एक, भव्य जामा मस्जिद के दर्शन से '
+                                   'अपने भ्रमण की शुरुआत करेंगे।\n'
+                                   '\n'
+                                   'इसके बाद हमारे गाइड चांदनी चौक की सँकरी और चहल-पहल वाली गलियों में पारंपरिक रिक्शा '
+                                   'सवारी की व्यवस्था करेंगे, जहाँ आप पुरानी दिल्ली के असली माहौल का अनुभव कर सकेंगे।\n'
+                                   '\n'
+                                   'फिर हम राजघाट जाकर महात्मा गांधी के स्मारक का दर्शन करेंगे। इसके बाद दिल्ली के सबसे '
+                                   'महत्वपूर्ण सिख धार्मिक स्थलों में से एक, सुंदर गुरुद्वारा बंगला साहिब जाएँगे।\n'
+                                   '\n'
+                                   'हम वाहन से नई दिल्ली की भव्य सड़कों और प्रसिद्ध इमारतों को देखने के लिए आगे बढ़ेंगे। '
+                                   'इनमें राष्ट्रपति भवन, जो पहले ब्रिटिश वायसरायों का निवास था, और प्रसिद्ध इंडिया गेट '
+                                   'शामिल हैं।\n'
+                                   '\n'
+                                   'अंत में हम भव्य कमल मंदिर जाएँगे, जो फूल के आकार की अपनी अद्भुत वास्तुकला के लिए '
+                                   'प्रसिद्ध है।\n'
+                                   '\n'
+                                   'होटल वापसी और रात्रि विश्राम दिल्ली में होगा।',
+                    'activities': 'जामा मस्जिद, चांदनी चौक में रिक्शा सवारी, राजघाट, गुरुद्वारा बंगला साहिब, राष्ट्रपति '
+                                  'भवन, इंडिया गेट और कमल मंदिर।',
+                    'transportation': 'वाहन और रिक्शा',
+                    'accommodation': 'दिल्ली में होटल'},
+             'en': {'title': 'Delhi – City sightseeing',
+                    'description': 'After breakfast, we will begin our tour with a visit to the impressive Jama Masjid, '
+                                   'one of the largest mosques in India.\n'
+                                   '\n'
+                                   'Next, our guide will arrange a traditional rickshaw ride through the narrow, lively '
+                                   'streets of Chandni Chowk, where you can discover the authentic atmosphere of Old '
+                                   'Delhi.\n'
+                                   '\n'
+                                   'We will then head to Raj Ghat to visit the memorial to Mahatma Gandhi. Later, we '
+                                   'will visit the beautiful Gurudwara Bangla Sahib, one of the most important Sikh '
+                                   'temples in Delhi.\n'
+                                   '\n'
+                                   'We will continue our tour by vehicle to admire the majestic avenues and iconic '
+                                   'buildings of New Delhi, including Rashtrapati Bhavan (the Presidential Residence), '
+                                   'the former residence of the British viceroys, and the famous India Gate.\n'
+                                   '\n'
+                                   'Finally, we will visit the impressive Lotus Temple, known for its extraordinary '
+                                   'flower-shaped architecture.\n'
+                                   '\n'
+                                   'Return to the hotel and overnight in Delhi.',
+                    'activities': 'Jama Masjid, rickshaw ride through Chandni Chowk, Raj Ghat, Gurudwara Bangla Sahib, '
+                                  'Rashtrapati Bhavan, India Gate and Lotus Temple.',
+                    'transportation': 'Vehicle and rickshaw',
+                    'accommodation': 'Hotel in Delhi'}},
             {
                 "day": 3,
                 "start": "delhi",
