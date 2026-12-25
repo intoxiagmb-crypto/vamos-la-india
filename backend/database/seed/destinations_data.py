@@ -92,7 +92,7 @@ DESTINATIONS = [
         "country": "India",
         "is_featured": True,
         "display_order": 5,
-        "hero_image_url": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1400&q=80",
+        "hero_image_url": "https://images.unsplash.com/photo-1752733904509-1d2b7a2bfb3b?auto=format&fit=crop&w=1400&q=80",
         "map_url": "https://maps.google.com/?q=Varanasi,India",
         "es": {
             "name": "Varanasi",

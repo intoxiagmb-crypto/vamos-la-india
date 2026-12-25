@@ -14,7 +14,6 @@ import {
   Play,
 } from "lucide-react";
 import type { Locale } from "@/lib/types";
-import { TravelStamp } from "./TravelDesign";
 import { getMessages } from "@/messages";
 
 interface SlideCopy {
@@ -141,7 +140,7 @@ const SLIDES: BannerSlide[] = [
   {
     id: "varanasi-ganges",
     image:
-      "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1752733904509-1d2b7a2bfb3b?auto=format&fit=crop&w=1800&q=85",
     hrefSlug: "triangulo-de-oro-varanasi",
     stampValue: "04",
     es: {
@@ -175,7 +174,7 @@ const SLIDES: BannerSlide[] = [
   {
     id: "jaisalmer-desert",
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1605424230827-2eba216261b2?auto=format&fit=crop&crop=bottom&w=1600&h=1000&q=85",
     hrefSlug: "majestuoso-rajasthan",
     stampValue: "05",
     es: {
@@ -446,31 +445,6 @@ export function HeroBannerSlider({ locale }: { locale: Locale }) {
       </AnimatePresence>
 
       <div className="landscape-shade" />
-
-      {/* Decorative Travel Stamps */}
-      <TravelStamp
-        value={current.stampValue}
-        label={
-          locale === "hi"
-            ? "10 अद्भुत झलकियाँ"
-            : locale === "en"
-            ? "10 WORLDS · ONE INDIA"
-            : "10 DESTINOS · UN VIAJE"
-        }
-        className="hero-stamp-top"
-      />
-      <TravelStamp
-        value="नमस्ते"
-        label={
-          locale === "hi"
-            ? "दिल से स्वागत"
-            : locale === "en"
-            ? "WELCOME TO INDIA"
-            : "BIENVENIDO A INDIA"
-        }
-        tone="petal"
-        className="hero-stamp-bottom [&_strong]:!text-2xl"
-      />
 
       {/* Animated Center Copy */}
       <div className="hero-copy">

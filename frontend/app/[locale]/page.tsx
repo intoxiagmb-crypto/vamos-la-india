@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import Image from "@/components/TravelImage";
 import Link from "next/link";
 import { ArrowUpRight, Car, CheckCircle2, Compass, Globe, ShieldCheck, Sparkles } from "lucide-react";
-import { SectionHeading, TravelStamp } from "@/components/TravelDesign";
+import { SectionHeading } from "@/components/TravelDesign";
 import {
   getAddons,
   getDestinations,
@@ -126,13 +126,12 @@ export default async function HomePage({
             <Link href={destBase} className="travel-link">{t.nav.destinations}<ArrowUpRight size={17} /></Link>
           </SectionHeading>
           <div className="home-destinations grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featuredDestinations.map((dest, index) => (
+            {featuredDestinations.map((dest) => (
               <Link key={dest.slug} href={`${destBase}/${dest.slug}`} className="destination-postcard group">
                 <div className="destination-postcard-image">
                   <Image src={dest.image} alt={dest.name} fill sizes="(max-width: 640px) 42vw, (max-width: 1024px) 45vw, 22vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <span className="absolute top-3 left-3 text-[10px] font-bold bg-ivory text-plum px-2 py-1 border border-plum">{String(index + 1).padStart(2, "0")} / {dest.country}</span>
                 </div>
-                <div className="destination-postcard-copy"><div><h3>{dest.name}</h3><p>{dest.tours_count} {t.destinations.toursCount}</p></div><ArrowUpRight /></div>
+                <div className="destination-postcard-copy"><div><h3>{dest.name}</h3></div><ArrowUpRight /></div>
               </Link>
             ))}
           </div>
@@ -143,7 +142,6 @@ export default async function HomePage({
         <FadeInSection className="travel-container journal-banner-inner">
           <div className="journal-photo">
             <Image src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1000&q=85" alt="Taj Mahal, Agra" fill sizes="(max-width: 768px) 90vw, 45vw" className="object-cover" />
-            <TravelStamp value="दिल से" label={locale === "hi" ? "दिल्ली से, आपके लिए" : locale === "en" ? "FROM DELHI, WITH LOVE" : "DE DELHI, CON AMOR"} tone="petal" className="[&_strong]:!text-2xl" />
           </div>
           <div>
             <p className="eyebrow"><span aria-hidden="true">✳</span> {t.intro.eyebrow}</p>

@@ -29,6 +29,8 @@
   - `NEXT_PUBLIC_GA_ID` (optional)
 - Build command: `npm run build`
 
+WhatsApp click-to-chat uses the public recipient **+91 75799 21702** and Spanish messages from `frontend/lib/agency-contact.ts`. These settings are bundled with the frontend and take precedence over CMS contact fields, so enquiries work even when the backend is unavailable. No WhatsApp API token or additional environment variable is needed. The link opens a prepared message; the visitor presses Send in WhatsApp. Update that module and redeploy to change the recipient or greeting.
+
 ## Search visibility configuration
 
 Read [the SEO launch plan](seo-launch-plan.md) before publishing. The requested canonical domain is `https://www.vamosalaindia.com`. Read the [current deployment report](seo/deployment-report.md) for the live noindex/localhost-canonical findings, release order and analytics configuration. Set `NEXT_PUBLIC_SITE_URL` and `SEO_INDEXABLE=true` in the **frontend production** environment and rebuild. Keep indexing disabled locally and on preview hosts. Add Search Console/Bing ownership tokens if using HTML verification, then verify ownership and submit `/sitemap.xml` in those services. Business contact settings must be populated in the production CMS.

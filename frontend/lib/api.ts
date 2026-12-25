@@ -12,6 +12,7 @@ import type {
 } from "./types";
 import { fallbackLocales } from "./seo/translation-availability";
 import fallbackJson from "./fallback-data.json";
+import { WHATSAPP_CONTACT } from "./agency-contact";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
@@ -128,24 +129,18 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
 }
 
 export async function getSettings(): Promise<WebsiteSettingsData> {
-  return fetchJson<WebsiteSettingsData>(`/settings/`, {
+  const settings = await fetchJson<WebsiteSettingsData>(`/settings/`, {
     brand_name: "Vamos a La India",
     logo_url: "",
     favicon_url: "",
-    whatsapp_country_code: "91",
-    whatsapp_number: "",
-    whatsapp_full_number: "",
+    ...WHATSAPP_CONTACT,
     email: "",
     office_address: "",
     default_language: "es",
-    whatsapp_template_es:
-      "Hola, estoy interesado en este paquete de viaje.\n\nPaquete: [TOUR_NAME]\nDuración: [DURATION]\nFecha de viaje: [TRAVEL_DATE]\nNúmero de viajeros: [TRAVELERS]\nExperiencias adicionales: [SELECTED_ADDONS]\n\nMe gustaría recibir más información y un presupuesto personalizado.\n\nGracias.",
     whatsapp_template_hi:
       "नमस्ते, मुझे इस ट्रैवल पैकेज में रुचि है।\n\nपैकेज: [TOUR_NAME]\nअवधि: [DURATION]\nयात्रा की तारीख: [TRAVEL_DATE]\nयात्रियों की संख्या: [TRAVELERS]\nअतिरिक्त अनुभव: [SELECTED_ADDONS]\n\nकृपया मुझे अधिक जानकारी और कस्टम कोटेशन भेजें।\n\nधन्यवाद।",
     whatsapp_template_en:
       "Hello, I am interested in this travel package.\n\nPackage: [TOUR_NAME]\nDuration: [DURATION]\nTravel Date: [TRAVEL_DATE]\nTravelers: [TRAVELERS]\nAdditional Experiences: [SELECTED_ADDONS]\n\nI would like to receive more information and a customized quote.\n\nThank you.",
-    general_message_es:
-      "Hola, me gustaría recibir información sobre sus viajes culturales por India y Nepal.",
     general_message_hi:
       "नमस्ते, मुझे भारत और नेपाल की सांस्कृतिक यात्राओं के बारे में जानकारी चाहिए।",
     general_message_en:
@@ -155,4 +150,7 @@ export async function getSettings(): Promise<WebsiteSettingsData> {
     facebook_url: "",
     youtube_url: "",
   });
+  // Keep every enquiry on the agency's verified frontend contact, including
+  // when a connected CMS still contains an old recipient or message template.
+  return { ...settings, ...WHATSAPP_CONTACT };
 }

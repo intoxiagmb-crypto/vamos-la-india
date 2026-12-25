@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/TravelDesign";
 import Image from "@/components/TravelImage";
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getDestinations } from "@/lib/api";
 import type { Locale } from "@/lib/types";
 import { getMessages } from "@/messages";
@@ -37,10 +37,6 @@ export async function DestinationsContent({ locale }: { locale: Locale }) {
                 <p className="text-sm text-muted leading-relaxed mb-4 line-clamp-3">
                   {dest.description}
                 </p>
-                <span className="mt-auto text-xs font-semibold text-plum flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-plum" />
-                  {dest.tours_count} {t.destinations.toursCount}
-                </span>
               </div>
             </Link>
           ))}

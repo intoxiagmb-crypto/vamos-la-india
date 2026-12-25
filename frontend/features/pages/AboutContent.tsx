@@ -1,7 +1,7 @@
 import { StructuredData } from "@/components/StructuredData";
 import { webPageSchema } from "@/lib/seo/schema";
 import Image from "@/components/TravelImage";
-import { PageHero, TravelStamp } from "@/components/TravelDesign";
+import { PageHero } from "@/components/TravelDesign";
 import Link from "next/link";
 import { Compass, MessageCircle, ShieldCheck } from "lucide-react";
 import { getSettings } from "@/lib/api";
@@ -24,7 +24,6 @@ export async function AboutContent({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="journal-photo">
             <Image src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1000&q=85" alt="Taj Mahal, Agra" fill sizes="(max-width: 768px) 90vw, 45vw" className="object-cover" />
-            <TravelStamp value="दिल से" label="DELHI · INDIA" tone="petal" className="[&_strong]:!text-2xl" />
           </div>
           <div className="space-y-5 text-sm leading-relaxed"><p className="eyebrow">INDIA &amp; NEPAL · VAMOS!</p><p>{t.intro.p1}</p><p className="text-muted">{t.intro.p2}</p></div>
         </div>
