@@ -410,9 +410,9 @@ FAQS = [
 GALLERY_IMAGES = [
     {
         "category": "agra",
-        "image_url": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
-        "alt_es": "Taj Mahal al amanecer en Agra",
-        "alt_hi": "आगरा में सूर्योदय के समय ताजमहल",
+        "image_url": "https://images.pexels.com/photos/2413613/pexels-photo-2413613.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        "alt_es": "Taj Mahal visto desde un arco en Agra",
+        "alt_hi": "आगरा में मेहराब से दिखता ताजमहल",
         "caption_es": "Taj Mahal — Agra",
         "caption_hi": "ताजमहल — आगरा",
         "tour_slug": "triangulo-de-oro",
@@ -440,7 +440,7 @@ GALLERY_IMAGES = [
     },
     {
         "category": "varanasi",
-        "image_url": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=80",
+        "image_url": "https://images.unsplash.com/photo-1752733904509-1d2b7a2bfb3b?auto=format&fit=crop&w=1200&q=80",
         "alt_es": "Ghats sagrados del río Ganges en Varanasi",
         "alt_hi": "वाराणसी में गंगा नदी के पावन घाट",
         "caption_es": "Ghats de Varanasi — Río Ganges",

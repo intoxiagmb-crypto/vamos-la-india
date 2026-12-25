@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "check:translations": "node scripts/check-translations.mjs",
-    "test:seo-config": "node --test scripts/seo-config.test.mjs"
+    "test:seo-config": "node --test scripts/seo-config.test.mjs",
+    "test:whatsapp": "node --test scripts/whatsapp.test.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.0.0",

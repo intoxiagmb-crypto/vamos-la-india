@@ -12,7 +12,6 @@ import {
   Building2,
   Car,
   CheckCircle2,
-  Clock,
   MapPin,
   MessageCircle,
   Sparkles,
@@ -86,10 +85,6 @@ export async function TourDetailContent({
           </Link>
 
           <div className="flex flex-wrap justify-center items-center gap-3 mb-5">
-            <span className="px-3 py-1 rounded-full bg-plum text-white text-xs font-semibold inline-flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-lime" />
-              {tour.duration_label}
-            </span>
             <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur text-ivory text-xs font-medium inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-lime" />
               {tour.destinations_summary}

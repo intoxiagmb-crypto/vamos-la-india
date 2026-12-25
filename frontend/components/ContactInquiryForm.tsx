@@ -49,15 +49,15 @@ export function ContactInquiryForm({ locale, settings, tours }: ContactInquiryFo
     }
 
     const selectedTour = tours.find((item) => item.slug === values.tourSlug);
+    const messageLabels = getMessages("es").contact;
     const composedExtra = [
       values.message.trim(),
-      `${t.countryLabel}: ${values.country.trim()}`,
-      values.email.trim() ? `${t.emailLabel}: ${values.email.trim()}` : "",
-      values.phone.trim() ? `${t.phoneLabel}: ${values.phone.trim()}` : "",
+      `${messageLabels.countryLabel}: ${values.country.trim()}`,
+      values.email.trim() ? `${messageLabels.emailLabel}: ${values.email.trim()}` : "",
+      values.phone.trim() ? `${messageLabels.phoneLabel}: ${values.phone.trim()}` : "",
     ].filter(Boolean).join("\n");
-    const dateLocale = locale === "hi" ? "hi-IN" : locale === "es" ? "es-ES" : "en-GB";
     const travelDate = values.travelDate
-      ? new Intl.DateTimeFormat(dateLocale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${values.travelDate}T00:00:00Z`))
+      ? new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${values.travelDate}T00:00:00Z`))
       : undefined;
     const message = buildWhatsAppMessage(settings, {
       locale,

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "@/components/TravelImage";
-import { ArrowUpRight, Clock, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import type { Locale, TourListItem, WebsiteSettingsData } from "@/lib/types";
 import { getMessages } from "@/messages";
@@ -31,10 +31,8 @@ export function TourCard({ tour, locale, settings }: TourCardProps) {
 
   return (
     <article className="tour-card group">
-      <Link href={detailUrl} className="tour-card-image" aria-label={`${tour.code} ${tour.duration_label}: ${tour.title}`}>
+      <Link href={detailUrl} className="tour-card-image" aria-label={tour.title}>
         <Image src={tour.image || "/images/himalaya.jpg"} alt={tour.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-        <span className="tour-code">{tour.code}</span>
-        <span className="tour-duration"><Clock size={12} />{tour.duration_label}</span>
       </Link>
       <div className="tour-card-body">
         <p className="flex items-start gap-1.5 text-[9px] uppercase tracking-wider text-muted font-semibold mb-3"><MapPin size={12} className="shrink-0" /><span>{tour.destinations_summary}</span></p>

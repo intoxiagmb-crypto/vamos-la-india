@@ -8,7 +8,7 @@ TOURS_PART2 = [
         "category": "desert",
         "is_featured": True,
         "display_order": 4,
-        "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+        "hero_image_url": "https://images.unsplash.com/photo-1605424230827-2eba216261b2?auto=format&fit=crop&crop=bottom&w=1600&h=1000&q=85",
         "destination_slugs": [
             "delhi", "mandawa", "bikaner", "jaisalmer", "jodhpur",
             "ranakpur", "udaipur", "jaipur", "fatehpur-sikri", "agra",

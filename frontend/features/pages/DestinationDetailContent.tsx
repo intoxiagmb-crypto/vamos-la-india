@@ -8,7 +8,7 @@ import Link from "next/link";
 import { regionMembers } from "@/lib/seo/regions";
 import Image from "@/components/TravelImage";
 import { notFound } from "next/navigation";
-import { ExternalLink, MapPin, MessageCircle } from "lucide-react";
+import { ExternalLink, MessageCircle } from "lucide-react";
 import { getDestinationDetail, getDestinations, getSettings, getTours } from "@/lib/api";
 import type { Locale } from "@/lib/types";
 import { getMessages } from "@/messages";
@@ -104,12 +104,6 @@ export async function DestinationDetailContent({
               <h3 className="font-serif text-xl font-bold text-charcoal mb-3">
                 {dest.name}
               </h3>
-              <p className="text-sm text-muted mb-4 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-plum" />
-                <span>
-                  {tours.length} {t.destinations.toursCount}
-                </span>
-              </p>
               {dest.map_url && (
                 <a
                   href={dest.map_url}

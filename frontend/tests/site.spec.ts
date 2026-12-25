@@ -26,7 +26,7 @@ test("consent, sanitized SPA page views and enquiry handoffs", async ({ page }) 
   await expect.poll(() => tagRequests).toBe(1);
   await expect.poll(() => page.evaluate(() => (window.dataLayer || []).map(x => Array.from(x as ArrayLike<unknown>)).filter(x => x[0] === 'event' && x[1] === 'page_view').length)).toBe(1);
   const form = page.locator('.inquiry-form');
-  // No valid recipient in fallback mode: the UI must not pretend that a lead can be sent.
+  // Contact settings should enable enquiries even when the backend is offline.
   if (await form.getByRole('button', { name: /WhatsApp/i }).isDisabled()) {
     await expect(form.getByRole('status')).toBeVisible();
   } else {
@@ -63,7 +63,7 @@ test('tour enquiry is an attempt, with no customer values in analytics', async (
   await page.locator('#inquiry-yourName').fill('Private Traveller');
   await page.locator('#inquiry-extraMessage').fill('Do not send this to analytics');
   const link = page.locator('[data-inquiry-source="tour-detail-builder"]');
-  await expect(link).toHaveAttribute('href', /^https:\/\/wa.me\/15555550100\?text=/);
+  await expect(link).toHaveAttribute('href', /^https:\/\/wa.me\/917579921702\?text=/);
   await link.tap();
   await expect.poll(() => page.evaluate(() => (window.dataLayer || []).map(x => Array.from(x as ArrayLike<unknown>)).filter(x => x[0] === "event" && x[1] === "whatsapp_click").length)).toBe(1);
   const events = await page.evaluate(() => (window.dataLayer || []).map(x => Array.from(x as ArrayLike<unknown>)).filter(x => x[0] === 'event'));
