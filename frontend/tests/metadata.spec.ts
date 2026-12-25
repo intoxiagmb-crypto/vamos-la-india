@@ -11,12 +11,13 @@ test("Googlebot receives and renders canonical metadata on dynamic detail pages"
     for (const path of ["/es/circuitos/chandigarh-shimla-manali", "/en/tours/triangulo-de-oro", "/hi/destinations/varanasi"]) {
       const response = await page.goto(`${base}${path}`, { waitUntil: "domcontentloaded" });
       expect(response?.status()).toBe(200);
-      // React hoists streamed metadata into head when the document is rendered.
-      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", `${origin}${path}`);
+      // Next.js can append streamed metadata to body. Googlebot reads the full DOM:
+      // https://nextjs.org/docs/15/app/api-reference/functions/generate-metadata#streaming-metadata
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${origin}${path}`);
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
-      await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute("content", `${origin}${path}`);
-      await expect(page.locator('head meta[name="google-site-verification"]')).toHaveAttribute("content", "LrhnBBKLSE2BjBWbdEibF_ZK-ylYePlxYx-1WFmED1Y");
-      await expect(page.locator('head meta[name="robots"]')).toHaveCount(1);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", `${origin}${path}`);
+      await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute("content", "LrhnBBKLSE2BjBWbdEibF_ZK-ylYePlxYx-1WFmED1Y");
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
     }
   } finally {
     await context.close();
